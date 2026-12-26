@@ -88,11 +88,15 @@ export const AccountMenu = ({ isSettings, setIsSettings }: Props) => {
   );
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div className="relative flex items-center" ref={dropdownRef}>
       <button
+        type="button"
+        aria-label="Account menu"
+        aria-expanded={isOpen}
         onClick={() => {
           setIsOpen((prev) => !prev);
         }}
+        className="flex items-center justify-center rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-950"
       >
         <img
           src={
@@ -100,15 +104,15 @@ export const AccountMenu = ({ isSettings, setIsSettings }: Props) => {
             "https://heroui-assets.nyc3.cdn.digitaloceanspaces.com/avatars/blue.jpg"
           }
           alt="Profile"
-          className="size-7 rounded-full cursor-pointer"
+          className="block size-7 rounded-full"
         />
       </button>
       {isOpen && (
         <motion.div
-          className="absolute right-0 mt-2 w-56 backdrop-blur-md border border-blue-950/15 rounded-md shadow-xl shadow-blue-950/15 z-50 overflow-hidden"
-          initial={{ y: -25 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 1, ease: cubicBezier(0, 1, 0, 1) }}
+          className="absolute top-full right-0 mt-2 w-56 bg-white/90 backdrop-blur-md border border-blue-950/15 rounded-md shadow-xl shadow-blue-950/15 z-50 overflow-hidden"
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: cubicBezier(0, 1, 0, 1) }}
         >
           {user ? (
             <div className="flex flex-col">

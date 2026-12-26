@@ -21,3 +21,25 @@
   -webkit-user-select: none;
   user-select: none;
 }
+
+/* Homepage progressive-enhancement scroll-driven reveals (compositor-only) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes ortho-scroll-reveal {
+      from {
+        opacity: 0.45;
+        translate: 0 28px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .scroll-reveal {
+      animation: ortho-scroll-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
