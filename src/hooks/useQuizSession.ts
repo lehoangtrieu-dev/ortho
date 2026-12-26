@@ -13,6 +13,91 @@ import { useAuth } from "../lib/auth";
 import { loadSettings, getLocalSettings } from "../lib/settings";
 import { triggerCorrectConfetti } from "../lib/confetti";
 
+export type QuizMode = "drag" | "type";
+
+function hashString(str: string): number {
+  let hash = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    hash ^= str.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+function createSeededRandom(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffleWithRng<T>(items: T[], rng: () => number): T[] {
+  const arr = [...items];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function matchInitialCase(word: string, reference: string): string {
+  if (!word) return word;
+  if (/^[A-Z]/.test(reference)) {
+    return word[0].toUpperCase() + word.slice(1);
+  }
+  return word;
+}
+
+function buildDragOptions(
+  currentCard: DictionaryEntry | undefined,
+  answer: string,
+  wordPool: DictionaryEntry[],
+  allWords: string[],
+  seed: number,
+): string[] {
+  if (!currentCard || !answer) return [];
+
+  const rng = createSeededRandom(seed);
+  const excluded = new Set<string>([
+    answer.trim().toLowerCase(),
+    currentCard.w.trim().toLowerCase(),
+    ...(currentCard.syn ?? []).map((s) => s.trim().toLowerCase()),
+  ]);
+
+  const distractors: string[] = [];
+  const collectUnique = (candidates: string[]) => {
+    const shuffled = shuffleWithRng(candidates, rng);
+    for (const word of shuffled) {
+      if (distractors.length >= 4) break;
+      const normalized = word.trim().toLowerCase();
+      if (!normalized || excluded.has(normalized)) continue;
+      excluded.add(normalized);
+      distractors.push(matchInitialCase(word.trim(), answer));
+    }
+  };
+
+  // Prefer words from the loaded word list with the same part of speech
+  const samePosCandidates = wordPool
+    .filter((entry) => entry.pos === currentCard.pos)
+    .map((entry) => entry.w);
+  collectUnique(samePosCandidates);
+
+  // Fall back to any word in the loaded word list
+  if (distractors.length < 4) {
+    collectUnique(wordPool.map((entry) => entry.w));
+  }
+
+  // Final fallback to the full dictionary index
+  if (distractors.length < 4) {
+    collectUnique(allWords);
+  }
+
+  return shuffleWithRng([answer, ...distractors], rng);
+}
+
 export function useQuizSession(levelsParam?: CEFRLevel[]) {
   const { user, loading: authLoading } = useAuth();
   const [settings, setSettings] = useState(getLocalSettings);
@@ -42,6 +127,9 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
     setSettings(getLocalSettings());
     setCompletedIds([]);
     setCurrentIndex(0);
+    setInput("");
+    setStatus("unanswered");
+    setAnsweredMode(null);
     queryClient.resetQueries({ queryKey: ["vocab"] });
   };
 
@@ -91,7 +179,7 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
   }, []);
 
   const {
-    data: vocab,
+    data: vocabData,
     isLoading,
     isFetching,
   } = useQuery({
@@ -143,7 +231,7 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
 
       const allData = results.flat();
 
-      return await buildDailySubset(
+      const dailyVocab = await buildDailySubset(
         allData,
         levels,
         settings.newWordsPerDay,
@@ -151,11 +239,20 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
         user?.uid,
         currentTopic,
       );
+
+      return {
+        dailyVocab,
+        wordPool: allData,
+        allWords: Object.keys(wordsIndex),
+        sessionSeed: Math.floor(Math.random() * 0x7fffffff),
+      };
     },
     enabled: !authLoading && settingsLoaded && isLoaded,
     staleTime: 1000 * 60 * 60,
     structuralSharing: false,
   });
+
+  const vocab = vocabData?.dailyVocab;
 
   const [completedIds, setCompletedIds] = useState<string[]>([]);
 
@@ -169,6 +266,7 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
   const [status, setStatus] = useState<"unanswered" | "correct" | "incorrect">(
     "unanswered",
   );
+  const [answeredMode, setAnsweredMode] = useState<QuizMode | null>(null);
 
   const cardIndex =
     activeVocab.length > 0 ? currentIndex % activeVocab.length : 0;
@@ -176,14 +274,42 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
     activeVocab.length > 0 ? Math.floor(currentIndex / activeVocab.length) : 0;
 
   const currentCard = activeVocab[cardIndex];
+  const currentCardProgress = cardProgress.find(
+    (item) =>
+      item.wordId === currentCard?.id && item.level === currentCard?.level,
+  );
   const examples = currentCard?.ex ?? [];
   const sentence = examples.length > 0 ? examples[round % examples.length] : "";
   const answer = sentence.match(/\[(.*?)\]/)?.[1] ?? "";
+
+  // Drag & drop only on the very first time seeing a word (no prior cardProgress entry);
+  // preserve the mode during answer feedback until moving on.
+  const quizMode: QuizMode =
+    status === "unanswered"
+      ? !currentCardProgress
+        ? "drag"
+        : "type"
+      : (answeredMode ?? "type");
+
+  const dragOptions = useMemo(() => {
+    if (quizMode !== "drag" || !currentCard || !vocabData) return [];
+    const cardSeed = hashString(
+      `${vocabData.sessionSeed}-${currentCard.level}-${currentCard.id}-${round}`,
+    );
+    return buildDragOptions(
+      currentCard,
+      answer,
+      vocabData.wordPool,
+      vocabData.allWords,
+      cardSeed,
+    );
+  }, [quizMode, currentCard, answer, round, vocabData]);
 
   const handleAction = () => {
     if (!currentCard) return;
 
     if (status === "unanswered") {
+      setAnsweredMode(quizMode);
       const isCorrect =
         input.trim().toLowerCase() === answer.trim().toLowerCase();
       const quality = isCorrect ? 5 : 0;
@@ -223,6 +349,7 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
     } else {
       setInput("");
       setStatus("unanswered");
+      setAnsweredMode(null);
       if (status === "correct") {
         setCompletedIds((prev) => [...prev, getWordKey(currentCard)]);
       } else {
@@ -236,6 +363,7 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
     setCurrentIndex(0);
     setInput("");
     setStatus("unanswered");
+    setAnsweredMode(null);
   };
 
   return {
@@ -254,12 +382,12 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
     levels,
     sentence,
     answer,
+    round,
+    quizMode,
+    dragOptions,
     status,
     completedIds,
-    cardProgress: cardProgress.find(
-      (item) =>
-        item.wordId === currentCard?.id && item.level === currentCard?.level,
-    ),
+    cardProgress: currentCardProgress,
     input,
     setInput,
     handleAction,

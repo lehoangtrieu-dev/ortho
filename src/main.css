@@ -8,3 +8,16 @@
 .font-sans {
   font-family: var(--font-sans);
 }
+
+.drag-chip {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.is-dragging-word,
+.is-dragging-word * {
+  cursor: grabbing !important;
+  -webkit-user-select: none;
+  user-select: none;
+}

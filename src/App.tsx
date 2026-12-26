@@ -5,6 +5,7 @@ import { SessionBumper } from "./components/SessionBumper";
 import { Navbar } from "./components/Navbar";
 import { CompletionScreen } from "./components/CompletionScreen";
 import { FillInTheBlank } from "./components/FillInTheBlank";
+import { DragAndDrop } from "./components/DragAndDrop";
 import { WordHeader } from "./components/WordHeader";
 import { ExampleList } from "./components/ExampleList";
 import { TagGroup } from "./components/TagGroup";
@@ -23,6 +24,9 @@ export const App = () => {
     levels,
     sentence,
     answer,
+    round,
+    quizMode,
+    dragOptions,
     status,
     completedIds,
     cardProgress,
@@ -80,19 +84,34 @@ export const App = () => {
           ) : (
             <>
               <div className="w-full text-center px-2">
-                <FillInTheBlank
-                  key={status}
-                  sentence={sentence}
-                  answer={answer}
-                  status={status}
-                  input={input}
-                  setInput={setInput}
-                  onSubmit={handleAction}
-                />
-                {status === "unanswered" && (
-                  <div className="w-full flex justify-center items-center gap-4 mt-2">
-                    <TagGroup items={currentWord.syn} />
-                  </div>
+                {quizMode === "drag" ? (
+                  <DragAndDrop
+                    key={`${currentWord.level}-${currentWord.id}-${round}`}
+                    sentence={sentence}
+                    answer={answer}
+                    options={dragOptions}
+                    status={status}
+                    input={input}
+                    setInput={setInput}
+                    onSubmit={handleAction}
+                  />
+                ) : (
+                  <>
+                    <FillInTheBlank
+                      key={status}
+                      sentence={sentence}
+                      answer={answer}
+                      status={status}
+                      input={input}
+                      setInput={setInput}
+                      onSubmit={handleAction}
+                    />
+                    {status === "unanswered" && (
+                      <div className="w-full flex justify-center items-center gap-4 mt-2">
+                        <TagGroup items={currentWord.syn} />
+                      </div>
+                    )}
+                  </>
                 )}
                 {status !== "unanswered" && (
                   <WordHeader
@@ -113,7 +132,15 @@ export const App = () => {
                   </div>
                 </div>
               )}
-              <Button status={status} onClick={handleAction} />
+              <Button
+                status={status}
+                ready={
+                  status === "unanswered" &&
+                  quizMode === "drag" &&
+                  input.trim().length > 0
+                }
+                onClick={handleAction}
+              />
             </>
           )}
         </div>
