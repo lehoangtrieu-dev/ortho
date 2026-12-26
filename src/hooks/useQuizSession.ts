@@ -51,6 +51,18 @@ function matchInitialCase(word: string, reference: string): string {
   return word;
 }
 
+function normalizeAnswer(text: string): string {
+  return text.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+function isMultiWordText(text: string): boolean {
+  return text.trim().includes(" ");
+}
+
+function isInformalIdiom(card?: DictionaryEntry): boolean {
+  return Boolean(card?.pos.toLowerCase().includes("informal"));
+}
+
 function buildDragOptions(
   currentCard: DictionaryEntry | undefined,
   answer: string,
@@ -62,35 +74,72 @@ function buildDragOptions(
 
   const rng = createSeededRandom(seed);
   const excluded = new Set<string>([
-    answer.trim().toLowerCase(),
-    currentCard.w.trim().toLowerCase(),
-    ...(currentCard.syn ?? []).map((s) => s.trim().toLowerCase()),
+    normalizeAnswer(answer),
+    normalizeAnswer(currentCard.w),
+    ...(currentCard.syn ?? []).map((s) => normalizeAnswer(s)),
   ]);
+
+  const targetIsMultiWord =
+    isMultiWordText(answer) || isMultiWordText(currentCard.w);
 
   const distractors: string[] = [];
   const collectUnique = (candidates: string[]) => {
     const shuffled = shuffleWithRng(candidates, rng);
     for (const word of shuffled) {
       if (distractors.length >= 4) break;
-      const normalized = word.trim().toLowerCase();
+      const normalized = normalizeAnswer(word);
       if (!normalized || excluded.has(normalized)) continue;
       excluded.add(normalized);
       distractors.push(matchInitialCase(word.trim(), answer));
     }
   };
 
-  // Prefer words from the loaded word list with the same part of speech
-  const samePosCandidates = wordPool
-    .filter((entry) => entry.pos === currentCard.pos)
-    .map((entry) => entry.w);
-  collectUnique(samePosCandidates);
+  if (targetIsMultiWord) {
+    // Keep multi-word cards paired with multi-word distractors so chip length never gives away the answer
+    collectUnique(
+      wordPool
+        .filter(
+          (entry) =>
+            entry.pos === currentCard.pos && isMultiWordText(entry.w),
+        )
+        .map((entry) => entry.w),
+    );
+    if (distractors.length < 4) {
+      collectUnique(
+        wordPool
+          .filter((entry) => isMultiWordText(entry.w))
+          .map((entry) => entry.w),
+      );
+    }
+    if (distractors.length < 4) {
+      collectUnique(allWords.filter((w) => isMultiWordText(w)));
+    }
+  } else {
+    // Single-word cards draw from single-word candidates (same POS preferred)
+    collectUnique(
+      wordPool
+        .filter(
+          (entry) =>
+            entry.pos === currentCard.pos && !isMultiWordText(entry.w),
+        )
+        .map((entry) => entry.w),
+    );
+    if (distractors.length < 4) {
+      collectUnique(
+        wordPool
+          .filter((entry) => !isMultiWordText(entry.w))
+          .map((entry) => entry.w),
+      );
+    }
+    if (distractors.length < 4) {
+      collectUnique(allWords.filter((w) => !isMultiWordText(w)));
+    }
+  }
 
-  // Fall back to any word in the loaded word list
+  // Final safety fallback if a custom pool is tiny
   if (distractors.length < 4) {
     collectUnique(wordPool.map((entry) => entry.w));
   }
-
-  // Final fallback to the full dictionary index
   if (distractors.length < 4) {
     collectUnique(allWords);
   }
@@ -282,11 +331,11 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
   const sentence = examples.length > 0 ? examples[round % examples.length] : "";
   const answer = sentence.match(/\[(.*?)\]/)?.[1] ?? "";
 
-  // Drag & drop only on the very first time seeing a word (no prior cardProgress entry);
-  // preserve the mode during answer feedback until moving on.
+  // Informal idioms stay in Drag & Drop mode on every review; all other words use
+  // Drag & Drop only on first sight (no prior cardProgress), then Fill in the Blank.
   const quizMode: QuizMode =
     status === "unanswered"
-      ? !currentCardProgress
+      ? !currentCardProgress || isInformalIdiom(currentCard)
         ? "drag"
         : "type"
       : (answeredMode ?? "type");
@@ -310,8 +359,7 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
 
     if (status === "unanswered") {
       setAnsweredMode(quizMode);
-      const isCorrect =
-        input.trim().toLowerCase() === answer.trim().toLowerCase();
+      const isCorrect = normalizeAnswer(input) === normalizeAnswer(answer);
       const quality = isCorrect ? 5 : 0;
       setStatus(isCorrect ? "correct" : "incorrect");
       if (isCorrect) {

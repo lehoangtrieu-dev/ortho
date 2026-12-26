@@ -11664,5 +11664,1193 @@
       "Both drafts share identical phrasing; [presumably], the writers consulted the exact same reference text.",
       "The speaker repeated an outdated statistic and was [presumably] unaware of the published correction."
     ]
+  },
+  {
+    "id": 430,
+    "w": "brush up on",
+    "level": "B2",
+    "ipa": "/brʌʃ ʌp ɒn/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "brush up on grammar",
+      "brush up on vocabulary",
+      "brush up on basic maths"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[brush up on] [a language/skill/subject]",
+    "defn": "To quickly review and improve knowledge or skills you have not practised recently.",
+    "syn": [
+      "refresh",
+      "review",
+      "revise"
+    ],
+    "ex": [
+      "Before starting her university degree, Maria spent August trying to [brush up on] her French grammar.",
+      "Students should [brush up on] core statistical formulas before sitting the final economics examination.",
+      "After a two-year study break, Liam [brushed up on] his academic writing skills through an online course."
+    ]
+  },
+  {
+    "id": 431,
+    "w": "narrow down",
+    "level": "B2",
+    "ipa": "/ˈnærəʊ daʊn/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "narrow down a topic",
+      "narrow down university choices",
+      "narrow down research questions"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[narrow down] [a list/topic/options] to [something]",
+    "defn": "To reduce a broad list of topics, choices, or options to a smaller, more focused set.",
+    "syn": [
+      "reduce",
+      "limit",
+      "whittle down"
+    ],
+    "ex": [
+      "Your dissertation proposal is too broad, so you need to [narrow down] your main research question.",
+      "Careful reading of recent journals helps postgraduate students [narrow down] potential themes for their thesis.",
+      "With help from a career adviser, Sam [narrowed down] his university choices to just three institutions."
+    ]
+  },
+  {
+    "id": 432,
+    "w": "phase out",
+    "level": "B2",
+    "ipa": "/feɪz aʊt/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "phase out fossil fuels",
+      "phase out single-use plastics",
+      "phase out coal power"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[phase out] [coal/plastics/petrol cars] over [time]",
+    "defn": "To gradually stop using, producing, or allowing something harmful over a period of time.",
+    "syn": [
+      "gradually eliminate",
+      "discontinue",
+      "wind down"
+    ],
+    "ex": [
+      "Several European nations have pledged to [phase out] coal power stations completely within ten years.",
+      "Supermarkets are working to [phase out] single-use plastic bags in favour of biodegradable alternatives.",
+      "The new environmental policy gradually [phased out] toxic agricultural pesticides to protect local bees."
+    ]
+  },
+  {
+    "id": 433,
+    "w": "wipe out",
+    "level": "B2",
+    "ipa": "/waɪp aʊt/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "wipe out a species",
+      "wipe out coral reefs",
+      "wipe out local wildlife"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[wipe out] [a species/habitat/population]",
+    "defn": "To completely destroy or eliminate a species, habitat, or ecosystem.",
+    "syn": [
+      "eradicate",
+      "destroy completely",
+      "exterminate"
+    ],
+    "ex": [
+      "Unchecked deforestation could soon [wipe out] dozens of rare rainforest species before scientists even study them.",
+      "Conservationists warn that rising ocean temperatures may [wipe out] fragile coral reefs across the Pacific.",
+      "A sudden oil spill along the coast nearly [wiped out] the entire colony of nesting seabirds."
+    ]
+  },
+  {
+    "id": 434,
+    "w": "burn out",
+    "level": "B2",
+    "ipa": "/bɜːn aʊt/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "burn out quickly",
+      "burn out from stress",
+      "burn out early"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[someone] [burn out] from [stress/overtraining]",
+    "defn": "To become physically and mentally exhausted from prolonged stress, overwork, or excessive training.",
+    "syn": [
+      "collapse from exhaustion",
+      "become exhausted",
+      "overwork oneself"
+    ],
+    "ex": [
+      "Young athletes who train without regular rest days often [burn out] before reaching peak fitness.",
+      "Doctors working seventy-hour weeks without proper sleep can easily [burn out] and suffer severe anxiety.",
+      "After months of intense marathon preparation and poor recovery, Daniel [burned out] completely."
+    ]
+  },
+  {
+    "id": 435,
+    "w": "wear off",
+    "level": "B2",
+    "ipa": "/weər ɒf/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "painkillers wear off",
+      "let the anaesthetic wear off",
+      "caffeine starts to wear off"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[the effect of medication/caffeine] [wear off]",
+    "defn": "To gradually lose strength or effect, especially regarding medication, pain, or stimulants.",
+    "syn": [
+      "fade away",
+      "subside",
+      "diminish"
+    ],
+    "ex": [
+      "The dentist warned that my jaw might ache once the local anaesthetic begins to [wear off].",
+      "Take another dose of painkillers after six hours if the initial relief starts to [wear off].",
+      "After the afternoon caffeine boost [wore off], Maya felt even more fatigued than before."
+    ]
+  },
+  {
+    "id": 436,
+    "w": "roll out",
+    "level": "B2",
+    "ipa": "/rəʊl aʊt/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "roll out 5G networks",
+      "roll out a software update",
+      "roll out new technology"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[company/government] [roll out] [a system/update/service]",
+    "defn": "To officially introduce and deploy a new technology, product, or system to users.",
+    "syn": [
+      "launch",
+      "deploy",
+      "introduce"
+    ],
+    "ex": [
+      "Telecom providers plan to [roll out] high-speed fibre networks to rural towns next spring.",
+      "The software firm will [roll out] an automated security patch to fix the browser vulnerability.",
+      "Last month, the laboratory [rolled out] a new diagnostic device capable of detecting viruses rapidly."
+    ]
+  },
+  {
+    "id": 437,
+    "w": "double-edged sword",
+    "level": "B2",
+    "ipa": "/ˌdʌbl edʒd ˈsɔːd/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "prove a double-edged sword",
+      "a technological double-edged sword",
+      "act as a double-edged sword"
+    ],
+    "pos": "phrase",
+    "pat": "[technology/AI] is a [double-edged sword]",
+    "defn": "Something that brings significant advantages while simultaneously creating serious risks or drawbacks.",
+    "syn": [
+      "mixed blessing",
+      "two-sided issue",
+      "blessing and a curse"
+    ],
+    "ex": [
+      "Artificial intelligence is a [double-edged sword], boosting medical research while threatening millions of routine jobs.",
+      "Smartphone connectivity often proves a [double-edged sword], offering instant information at the cost of personal privacy.",
+      "Gene-editing tools can be [double-edged swords] because they cure inherited diseases yet raise ethical concerns."
+    ]
+  },
+  {
+    "id": 438,
+    "w": "take over",
+    "level": "B2",
+    "ipa": "/teɪk ˈəʊvə/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "take over a company",
+      "take over as CEO",
+      "take over daily operations"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[company/person] [take over] [a business/role]",
+    "defn": "To gain control of or responsibility for a company, department, or leadership role.",
+    "syn": [
+      "acquire",
+      "assume control of",
+      "succeed"
+    ],
+    "ex": [
+      "A multinational retail chain offered fifty million pounds to [take over] the struggling local supermarket.",
+      "When the founder retires in June, the operations director will [take over] the entire division.",
+      "After the rival bank [took over] the firm, several overlapping management positions were restructured."
+    ]
+  },
+  {
+    "id": 439,
+    "w": "lay off",
+    "level": "B2",
+    "ipa": "/leɪ ɒf/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "lay off factory workers",
+      "lay off hundreds of staff",
+      "forced to lay off"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[company] [lay off] [workers/employees]",
+    "defn": "To dismiss employees from their jobs because a company lacks work or needs to cut costs.",
+    "syn": [
+      "make redundant",
+      "dismiss",
+      "let go"
+    ],
+    "ex": [
+      "Facing declining quarterly sales, the car manufacturer had to [lay off] three hundred assembly-line workers.",
+      "Executives promised not to [lay off] permanent staff despite the temporary slowdown in client orders.",
+      "During the economic recession, the airline [laid off] nearly a quarter of its cabin crew."
+    ]
+  },
+  {
+    "id": 440,
+    "w": "bring about",
+    "level": "B2",
+    "ipa": "/brɪŋ əˈbaʊt/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "bring about social change",
+      "bring about meaningful reform",
+      "bring about lasting equality"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[campaign/policy] [bring about] [change/reform]",
+    "defn": "To cause a major social, political, or cultural change or outcome to happen.",
+    "syn": [
+      "cause",
+      "trigger",
+      "lead to"
+    ],
+    "ex": [
+      "Grassroots community campaigns can [bring about] lasting improvements in affordable housing for low-income families.",
+      "Many citizens hope the newly proposed welfare bill will [bring about] greater social equality.",
+      "Rapid urbanisation over the past century [brought about] dramatic shifts in traditional family structures."
+    ]
+  },
+  {
+    "id": 441,
+    "w": "stem from",
+    "level": "B2",
+    "ipa": "/stem frɒm/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "stem from poverty",
+      "stem from inequality",
+      "stem from lack of education"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[social problem] [stem from] [a root cause]",
+    "defn": "To originate from or be caused directly by an underlying social condition or problem.",
+    "syn": [
+      "arise from",
+      "originate in",
+      "result from"
+    ],
+    "ex": [
+      "Sociologists argue that high youth unemployment rates often [stem from] unequal access to vocational training.",
+      "Rising homelessness in major cities appears to [stem from] soaring rent prices and stagnant wages.",
+      "Deep mistrust between neighbourhood groups [stemmed from] decades of neglected public infrastructure."
+    ]
+  },
+  {
+    "id": 442,
+    "w": "vicious circle",
+    "level": "B2",
+    "ipa": "/ˌvɪʃəs ˈsɜːkl/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "break the vicious circle",
+      "trapped in a vicious circle",
+      "a vicious circle of poverty"
+    ],
+    "pos": "phrase",
+    "pat": "trapped in a [vicious circle] of [poverty/debt]",
+    "defn": "A harmful sequence in which one social problem causes another, which then worsens the original problem.",
+    "syn": [
+      "downward spiral",
+      "self-perpetuating cycle",
+      "negative feedback loop"
+    ],
+    "ex": [
+      "Without affordable childcare, many single parents remain trapped in a [vicious circle] of debt and unemployment.",
+      "Community scholarships aim to break the [vicious circle] where poor schooling leads directly to lifelong poverty.",
+      "Chronic underfunding and rising crime often create [vicious circles] that devastate marginalised urban neighbourhoods."
+    ]
+  },
+  {
+    "id": 443,
+    "w": "point out",
+    "level": "B2",
+    "ipa": "/pɔɪnt aʊt/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "point out an error",
+      "point out key facts",
+      "point out media bias"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[journalist/speaker] [point out] [a fact/error/that ...]",
+    "defn": "To draw a reader's or audience's attention to a specific fact, error, or detail.",
+    "syn": [
+      "highlight",
+      "indicate",
+      "draw attention to"
+    ],
+    "ex": [
+      "Media critics were quick to [point out] several factual inaccuracies in the viral news report.",
+      "During the televised debate, the moderator tried to [point out] the contradiction in his statement.",
+      "In her editorial column, Sarah [pointed out] that clickbait headlines frequently distort complex stories."
+    ]
+  },
+  {
+    "id": 444,
+    "w": "cover up",
+    "level": "B2",
+    "ipa": "/ˌkʌvər ˈʌp/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "cover up a scandal",
+      "cover up the truth",
+      "cover up leaked information"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[officials/company] [cover up] [a scandal/mistake]",
+    "defn": "To hide a mistake, scandal, or unpleasant truth from the public and the press.",
+    "syn": [
+      "conceal",
+      "hide",
+      "suppress"
+    ],
+    "ex": [
+      "Investigative reporters uncovered leaked emails proving the company tried to [cover up] its data breach.",
+      "It is much harder to [cover up] a public scandal in the era of citizen journalism.",
+      "The press secretary denied allegations that the agency had [covered up] embarrassing details of the incident."
+    ]
+  },
+  {
+    "id": 445,
+    "w": "soak up",
+    "level": "B2",
+    "ipa": "/səʊk ʌp/",
+    "top": [
+      "CUL"
+    ],
+    "col": [
+      "soak up the atmosphere",
+      "soak up local culture",
+      "soak up the sunshine"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[travellers] [soak up] [the atmosphere/culture]",
+    "defn": "To fully enjoy and absorb the atmosphere, sights, or cultural experiences of a place.",
+    "syn": [
+      "absorb",
+      "take in",
+      "immerse oneself in"
+    ],
+    "ex": [
+      "Backpackers love wandering through Lisbon's narrow streets to [soak up] the vibrant historic atmosphere.",
+      "We spent an entire afternoon at the bustling night market trying to [soak up] the local culture.",
+      "Sitting at a riverside café in Kyoto, the tourists happily [soaked up] the peaceful autumn scenery."
+    ]
+  },
+  {
+    "id": 446,
+    "w": "blend in",
+    "level": "B2",
+    "ipa": "/blend ɪn/",
+    "top": [
+      "CUL"
+    ],
+    "col": [
+      "blend in with locals",
+      "dress to blend in",
+      "effortlessly blend in"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[travellers] [blend in] with [the locals/crowd]",
+    "defn": "To look or behave like the local people so that you do not stand out as an outsider.",
+    "syn": [
+      "fit in",
+      "merge",
+      "go unnoticed"
+    ],
+    "ex": [
+      "Experienced solo travellers dress modestly and avoid flashy cameras so they can [blend in] with local residents.",
+      "Learning a few polite greetings helps visitors [blend in] more naturally when exploring rural villages.",
+      "By shopping at neighbourhood bakeries and riding the metro, Clara quickly [blended in] with Parisian commuters."
+    ]
+  },
+  {
+    "id": 447,
+    "w": "draw on",
+    "level": "B2",
+    "ipa": "/drɔː ɒn/",
+    "top": [
+      "ART"
+    ],
+    "col": [
+      "draw on classical traditions",
+      "draw on folk motifs",
+      "draw on Gothic architecture"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[artist/architect] [draw on] [tradition/inspiration]",
+    "defn": "To use past traditions, styles, or personal experiences as inspiration or source material for creative work.",
+    "syn": [
+      "utilise",
+      "tap into",
+      "be inspired by"
+    ],
+    "ex": [
+      "Modern Japanese architects frequently [draw on] traditional wooden joinery techniques when designing sustainable public buildings.",
+      "The young sculptor plans to [draw on] ancient Greek mythology for her upcoming gallery exhibition.",
+      "For the cathedral's stained-glass windows, the designer [drew on] bold geometric patterns from Islamic art."
+    ]
+  },
+  {
+    "id": 448,
+    "w": "crack down on",
+    "level": "B2",
+    "ipa": "/kræk daʊn ɒn/",
+    "top": [
+      "LAW"
+    ],
+    "col": [
+      "crack down on tax evasion",
+      "crack down on cybercrime",
+      "crack down on corruption"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[authorities/police] [crack down on] [crime/offenders]",
+    "defn": "To take strict, forceful legal action to stop or punish illegal or undesirable behaviour.",
+    "syn": [
+      "clamp down on",
+      "enforce strictly",
+      "suppress"
+    ],
+    "ex": [
+      "The justice ministry announced tougher fines to [crack down on] corporate tax evasion nationwide.",
+      "City police launched a joint task force to [crack down on] illegal street racing after dark.",
+      "Last year, customs officers [cracked down on] counterfeit goods entering the country through major ports."
+    ]
+  },
+  {
+    "id": 449,
+    "w": "abide by",
+    "level": "B2",
+    "ipa": "/əˈbaɪd baɪ/",
+    "top": [
+      "LAW"
+    ],
+    "col": [
+      "abide by the law",
+      "abide by safety regulations",
+      "abide by court rulings"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[citizens/companies] [abide by] [rules/regulations/laws]",
+    "defn": "To accept and strictly obey a law, rule, regulation, or formal legal decision.",
+    "syn": [
+      "comply with",
+      "obey",
+      "adhere to"
+    ],
+    "ex": [
+      "All licensed restaurants must [abide by] strict municipal hygiene regulations or face immediate closure.",
+      "Both parties signed a formal contract promising to [abide by] the arbitrator's final legal decision.",
+      "Every registered political candidate [abided by] the newly introduced limits on campaign donations."
+    ]
+  },
+  {
+    "id": 450,
+    "w": "account for",
+    "level": "B2",
+    "ipa": "/əˈkaʊnt fɔː/",
+    "top": [
+      "DAT"
+    ],
+    "col": [
+      "account for the largest share",
+      "account for 40 per cent",
+      "account for half of"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[category] [account for] [percentage/share] of [total]",
+    "defn": "To represent or make up a particular proportion or percentage of a total amount.",
+    "syn": [
+      "constitute",
+      "make up",
+      "represent"
+    ],
+    "ex": [
+      "According to the pie chart, renewable sources now [account for] nearly thirty per cent of national electricity.",
+      "Online retail purchases are projected to [account for] over half of all holiday spending next year.",
+      "In the 2020 survey, international tourists [accounted for] almost two-thirds of total museum ticket sales."
+    ]
+  },
+  {
+    "id": 451,
+    "w": "taper off",
+    "level": "B2",
+    "ipa": "/ˈteɪpər ɒf/",
+    "top": [
+      "DAT"
+    ],
+    "col": [
+      "gradually taper off",
+      "sales taper off",
+      "taper off after a peak"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[growth/sales/demand] [taper off] after [peak]",
+    "defn": "To gradually decrease in rate, volume, or intensity after reaching a peak.",
+    "syn": [
+      "decline gradually",
+      "tail off",
+      "diminish"
+    ],
+    "ex": [
+      "After peaking sharply in July, seasonal ice-cream sales typically begin to [taper off] throughout September.",
+      "Economists expect housing price growth to [taper off] once higher mortgage interest rates take effect.",
+      "Daily app downloads surged during the launch week before they steadily [tapered off] in November."
+    ]
+  },
+  {
+    "id": 452,
+    "w": "strike a balance",
+    "level": "B2",
+    "ipa": "/straɪk ə ˈbæləns/",
+    "top": [
+      "COH"
+    ],
+    "col": [
+      "strike a balance between",
+      "struggle to strike a balance",
+      "strike a careful balance"
+    ],
+    "pos": "phrase",
+    "pat": "[strike a balance] between [A] and [B]",
+    "defn": "To find a fair, sensible compromise between two competing priorities or opposing viewpoints.",
+    "syn": [
+      "find middle ground",
+      "reach a compromise",
+      "reconcile"
+    ],
+    "ex": [
+      "A persuasive essay should [strike a balance] between presenting statistical evidence and explaining practical examples.",
+      "Well-structured essays try to [strike a balance] between outlining opposing viewpoints and supporting the central claim.",
+      "In her concluding paragraph, the author [struck a balance] between summarising key flaws and recommending realistic solutions."
+    ]
+  },
+  {
+    "id": 453,
+    "w": "take into account",
+    "level": "B2",
+    "ipa": "/teɪk ˈɪntuː əˈkaʊnt/",
+    "top": [
+      "COH"
+    ],
+    "col": [
+      "take into account all factors",
+      "take into account the context",
+      "fail to take into account"
+    ],
+    "pos": "phrase",
+    "pat": "[take into account] [a factor/circumstance/viewpoint]",
+    "defn": "To consider a particular factor, detail, or circumstance when forming a judgement or argument.",
+    "syn": [
+      "consider",
+      "factor in",
+      "bear in mind"
+    ],
+    "ex": [
+      "Before drawing a firm conclusion, writers must [take into account] both supporting evidence and notable limitations.",
+      "A thorough discussion should [take into account] alternative perspectives rather than focusing on one narrow viewpoint.",
+      "When comparing the two arguments, the reviewer carefully [took into account] the historical context of each claim."
+    ]
+  },
+  {
+    "id": 454,
+    "w": "burn the midnight oil",
+    "level": "B2",
+    "ipa": "/bɜːn ðə ˈmɪdnaɪt ɔɪl/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "burn the midnight oil before exams",
+      "burn the midnight oil on a thesis",
+      "burn the midnight oil studying"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[burn the midnight oil] [to finish / studying for sth]",
+    "defn": "To stay up very late studying or working hard, especially before an academic deadline or exam.",
+    "syn": [
+      "study late into the night",
+      "work into the small hours",
+      "pull a late-night study session"
+    ],
+    "ex": [
+      "With my essay due at dawn, I had to [burn the midnight oil] in the library.",
+      "Many university students [burn the midnight oil] the night before major medical exams.",
+      "She [burned the midnight oil] all semester, drinking coffee at 2 a.m. to revise her thesis."
+    ]
+  },
+  {
+    "id": 455,
+    "w": "learn the ropes",
+    "level": "B2",
+    "ipa": "/lɜːn ðə rəʊps/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "quickly learn the ropes",
+      "help freshmen learn the ropes",
+      "take time to learn the ropes"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[learn the ropes] [of a new course/lab/routine]",
+    "defn": "To understand the basic procedures and practical skills needed for a new course, school, or learning environment.",
+    "syn": [
+      "master the basics",
+      "get the hang of things",
+      "find one's feet"
+    ],
+    "ex": [
+      "First-year students need a few weeks to [learn the ropes] of university research and referencing.",
+      "Our senior lab tutor helped the new biology students [learn the ropes] during orientation week.",
+      "After shadowing experienced teachers for a month, Marco finally [learned the ropes] of classroom management."
+    ]
+  },
+  {
+    "id": 456,
+    "w": "tip of the iceberg",
+    "level": "B2",
+    "ipa": "/tɪp əv ði ˈaɪsbɜːɡ/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "just the tip of the iceberg",
+      "only the tip of the iceberg",
+      "merely the tip of the iceberg"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[be] [only/just the] [tip of the iceberg]",
+    "defn": "Only a small, visible part of a much larger and more serious environmental problem.",
+    "syn": [
+      "a small fraction of the problem",
+      "the visible surface of a bigger issue",
+      "just the beginning"
+    ],
+    "ex": [
+      "Floating plastic bags are just the [tip of the iceberg] compared to hidden ocean microplastics.",
+      "Scientists warn that melting glaciers are only the [tip of the iceberg] of global climate damage.",
+      "The dead fish washing ashore represent merely the [tip of the iceberg] for this polluted river."
+    ]
+  },
+  {
+    "id": 457,
+    "w": "drop in the ocean",
+    "level": "B2",
+    "ipa": "/drɒp ɪn ði ˈəʊʃən/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "just a drop in the ocean",
+      "a tiny drop in the ocean",
+      "feel like a drop in the ocean"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[be/seem like] [just a] [drop in the ocean]",
+    "defn": "An amount or effort so tiny that it makes almost no difference to a massive environmental issue.",
+    "syn": [
+      "a negligible amount",
+      "a tiny fraction",
+      "barely a dent in the problem"
+    ],
+    "ex": [
+      "Planting twenty trees feels like a [drop in the ocean] when millions are logged every year.",
+      "Reducing plastic straws is just a [drop in the ocean] compared to massive industrial packaging waste.",
+      "Cutting my home electricity use seems like a [drop in the ocean] beside global industrial emissions."
+    ]
+  },
+  {
+    "id": 458,
+    "w": "kick back",
+    "level": "B2",
+    "ipa": "/kɪk bæk/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "kick back and unwind",
+      "kick back after a workout",
+      "time to kick back"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[kick back] [and relax / after exercise]",
+    "defn": "To relax completely and stop worrying, especially to recover from physical exertion or mental stress.",
+    "syn": [
+      "unwind",
+      "take it easy",
+      "chill out"
+    ],
+    "ex": [
+      "After running a tough half-marathon, I love to [kick back] on the sofa and rest.",
+      "Doctors say you should [kick back] every evening to lower your stress levels and sleep better.",
+      "She [kicked back] in a warm bath to soothe her aching muscles after gym training."
+    ]
+  },
+  {
+    "id": 459,
+    "w": "fit as a fiddle",
+    "level": "B2",
+    "ipa": "/fɪt əz ə ˈfɪdəl/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "stay fit as a fiddle",
+      "feel fit as a fiddle",
+      "look fit as a fiddle"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[be/feel/stay] [fit as a fiddle]",
+    "defn": "In excellent physical health, full of energy, and completely free from illness.",
+    "syn": [
+      "in peak physical condition",
+      "in the pink of health",
+      "remarkably healthy"
+    ],
+    "ex": [
+      "Despite turning seventy last month, my grandfather swims daily and remains [fit as a fiddle].",
+      "After three weeks of physical therapy and clean eating, I feel [fit as a fiddle] again.",
+      "The doctor checked Lena's blood pressure and smiled, declaring her [fit as a fiddle] for the marathon."
+    ]
+  },
+  {
+    "id": 460,
+    "w": "ahead of the curve",
+    "level": "B2",
+    "ipa": "/əˈhed əv ðə kɜːv/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "stay ahead of the curve",
+      "keep ahead of the curve",
+      "be ahead of the curve"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[stay/keep/be] [ahead of the curve] [in tech/science]",
+    "defn": "More advanced or innovative than others in adopting new technologies or scientific developments.",
+    "syn": [
+      "at the cutting edge",
+      "leading the field",
+      "a step ahead of rivals"
+    ],
+    "ex": [
+      "Tech startups invest heavily in artificial intelligence just to stay [ahead of the curve].",
+      "By adopting quantum encryption early, the research lab stayed well [ahead of the curve].",
+      "Software engineers attend global coding conferences every year to keep [ahead of the curve]."
+    ]
+  },
+  {
+    "id": 461,
+    "w": "make ends meet",
+    "level": "B2",
+    "ipa": "/meɪk endz miːt/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "struggle to make ends meet",
+      "barely make ends meet",
+      "work overtime to make ends meet"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[struggle/manage to] [make ends meet] [on a salary]",
+    "defn": "To earn just enough money from work to pay for basic living expenses.",
+    "syn": [
+      "cover basic expenses",
+      "get by financially",
+      "pay the bills"
+    ],
+    "ex": [
+      "With inflation rising, many part-time retail workers struggle to [make ends meet] each month.",
+      "Jake took a second freelance job so his family could [make ends meet] comfortably.",
+      "Small cafe owners barely [made ends meet] when commercial rent doubled last quarter."
+    ]
+  },
+  {
+    "id": 462,
+    "w": "think outside the box",
+    "level": "B2",
+    "ipa": "/θɪŋk ˌaʊtˈsaɪd ðə bɒks/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "encourage staff to think outside the box",
+      "need to think outside the box",
+      "think outside the box to solve"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[think outside the box] [to solve/create sth]",
+    "defn": "To approach a workplace or business challenge in a creative, original, and unconventional way.",
+    "syn": [
+      "think creatively",
+      "break conventional patterns",
+      "come up with fresh ideas"
+    ],
+    "ex": [
+      "Our marketing manager urged the team to [think outside the box] for the new campaign.",
+      "Traditional sales tactics failed, so the startup had to [think outside the box] to grow.",
+      "By [thinking outside the box], the young entrepreneur turned factory waste into profitable eco-packaging."
+    ]
+  },
+  {
+    "id": 463,
+    "w": "see eye to eye",
+    "level": "B2",
+    "ipa": "/siː aɪ tuː aɪ/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "rarely see eye to eye",
+      "fail to see eye to eye",
+      "see eye to eye on politics"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[not] [see eye to eye] [with sb on sth]",
+    "defn": "To share the same opinion or fully agree with someone on a social or personal matter.",
+    "syn": [
+      "agree completely",
+      "share the same view",
+      "be on the same page"
+    ],
+    "ex": [
+      "Older and younger generations rarely [see eye to eye] on how social media affects communities.",
+      "Community leaders must [see eye to eye] on affordable housing before the local crisis worsens.",
+      "Although the two charities [saw eye to eye] on poverty relief, they disagreed about funding."
+    ]
+  },
+  {
+    "id": 464,
+    "w": "get out of hand",
+    "level": "B2",
+    "ipa": "/ɡet aʊt əv hænd/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "quickly get out of hand",
+      "let protests get out of hand",
+      "things get out of hand"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[a situation/problem] [get out of hand]",
+    "defn": "To become chaotic, uncontrollable, or too serious to manage in a social situation.",
+    "syn": [
+      "spiral out of control",
+      "become unmanageable",
+      "go too far"
+    ],
+    "ex": [
+      "The peaceful street demonstration began to [get out of hand] after angry counter-protesters arrived.",
+      "Online bullying among teenagers can easily [get out of hand] without active moderation from platforms.",
+      "City rents [got out of hand] so fast that thousands of working families were displaced."
+    ]
+  },
+  {
+    "id": 465,
+    "w": "read between the lines",
+    "level": "B2",
+    "ipa": "/riːd bɪˈtwiːn ðə laɪnz/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "have to read between the lines",
+      "carefully read between the lines",
+      "learn to read between the lines"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[read between the lines] [of a report/statement]",
+    "defn": "To understand a hidden meaning or unspoken message in an article, speech, or conversation.",
+    "syn": [
+      "infer the hidden meaning",
+      "pick up on subtle clues",
+      "sense what is unsaid"
+    ],
+    "ex": [
+      "The press release sounded optimistic, but journalists could [read between the lines] and spot trouble.",
+      "Viewers must [read between the lines] when watching biased news reports funded by corporate sponsors.",
+      "By [reading between the lines] of her polite email, I noticed she declined our interview."
+    ]
+  },
+  {
+    "id": 466,
+    "w": "hit the headlines",
+    "level": "B2",
+    "ipa": "/hɪt ðə ˈhedlaɪnz/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "hit the headlines worldwide",
+      "suddenly hit the headlines",
+      "hit the headlines overnight"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[a story/scandal] [hit the headlines] [globally/overnight]",
+    "defn": "To suddenly become a major news story reported widely across newspapers, television, and online media.",
+    "syn": [
+      "make front-page news",
+      "dominate the news",
+      "break into the media spotlight"
+    ],
+    "ex": [
+      "The leaked celebrity interview is bound to [hit the headlines] on every major news channel.",
+      "A viral video of the journalist's blunder [hit the headlines] across three continents overnight.",
+      "Whenever a major data leak [hits the headlines], public trust in social platforms drops sharply."
+    ]
+  },
+  {
+    "id": 467,
+    "w": "off the beaten track",
+    "level": "B2",
+    "ipa": "/ɒf ðə ˈbiːtən træk/",
+    "top": [
+      "CUL"
+    ],
+    "col": [
+      "explore off the beaten track",
+      "villages off the beaten track",
+      "venture off the beaten track"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[travel/stay/be] [off the beaten track]",
+    "defn": "Located in a quiet, remote area far away from crowded tourist destinations and main routes.",
+    "syn": [
+      "away from tourist crowds",
+      "remote and unspoiled",
+      "out of the way"
+    ],
+    "ex": [
+      "We rented scooters to explore mountain villages far [off the beaten track] in northern Vietnam.",
+      "Tourists seeking authentic local food often prefer tiny family inns [off the beaten track].",
+      "Because this coastal temple sits [off the beaten track], it stays peaceful even in summer."
+    ]
+  },
+  {
+    "id": 468,
+    "w": "hit the road",
+    "level": "B2",
+    "ipa": "/hɪt ðə rəʊd/",
+    "top": [
+      "CUL"
+    ],
+    "col": [
+      "hit the road early",
+      "ready to hit the road",
+      "hit the road at dawn"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[hit the road] [at dawn / for a destination]",
+    "defn": "To set off on a journey, especially by car, bus, or motorcycle.",
+    "syn": [
+      "set off on a journey",
+      "head out",
+      "get going"
+    ],
+    "ex": [
+      "Let's pack our backpacks tonight so we can [hit the road] before sunrise tomorrow.",
+      "After grabbing hot coffee at the hostel, the tourists [hit the road] toward the coast.",
+      "Before [hitting the road] for our cross-country trip, we checked the campervan's tyres and maps."
+    ]
+  },
+  {
+    "id": 469,
+    "w": "back to the drawing board",
+    "level": "B2",
+    "ipa": "/bæk tə ðə ˈdrɔːɪŋ bɔːd/",
+    "top": [
+      "ART"
+    ],
+    "col": [
+      "go back to the drawing board",
+      "head back to the drawing board",
+      "be back to the drawing board"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[go/be] [back to the drawing board] [after a failed design]",
+    "defn": "Returning to the very beginning of a design or creative project after an earlier plan fails.",
+    "syn": [
+      "start from scratch",
+      "begin all over again",
+      "rethink the whole plan"
+    ],
+    "ex": [
+      "When the city rejected our museum blueprint, the architects went [back to the drawing board].",
+      "The clay sculpture cracked in the kiln, forcing the artist [back to the drawing board].",
+      "After the roof design failed safety checks, it was [back to the drawing board] immediately."
+    ]
+  },
+  {
+    "id": 470,
+    "w": "stand the test of time",
+    "level": "B2",
+    "ipa": "/stænd ðə test əv taɪm/",
+    "top": [
+      "ART"
+    ],
+    "col": [
+      "stand the test of time beautifully",
+      "built to stand the test of time",
+      "truly stand the test of time"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[an artwork/building] [stand the test of time]",
+    "defn": "To remain admired, relevant, or structurally strong for decades or centuries after being created.",
+    "syn": [
+      "endure for generations",
+      "remain timeless",
+      "last through the ages"
+    ],
+    "ex": [
+      "Only truly original paintings [stand the test of time] and inspire visitors centuries later.",
+      "Roman stone bridges have [stood the test of time] far better than many concrete structures.",
+      "Minimalist furniture may look trendy today, yet few pieces will [stand the test of time]."
+    ]
+  },
+  {
+    "id": 471,
+    "w": "in hot water",
+    "level": "B2",
+    "ipa": "/ɪn hɒt ˈwɔːtə/",
+    "top": [
+      "LAW"
+    ],
+    "col": [
+      "land in hot water",
+      "get in hot water",
+      "find oneself in hot water"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[be/land/get] [in hot water] [with the law/authorities]",
+    "defn": "In serious legal, political, or official trouble and facing punishment or strong criticism.",
+    "syn": [
+      "in serious trouble",
+      "facing legal penalties",
+      "under fire"
+    ],
+    "ex": [
+      "The senator landed [in hot water] after auditors uncovered undeclared campaign donations from lobbyists.",
+      "Drivers who ignore court summonses quickly end up [in hot water] with local magistrates.",
+      "The ministry is [in hot water] over allegations that officials violated strict public tender laws."
+    ]
+  },
+  {
+    "id": 472,
+    "w": "above board",
+    "level": "B2",
+    "ipa": "/əˌbʌv ˈbɔːd/",
+    "top": [
+      "LAW"
+    ],
+    "col": [
+      "completely above board",
+      "keep everything above board",
+      "strictly above board"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[be/keep everything] [above board]",
+    "defn": "Completely honest, legal, and transparent, with nothing hidden from the public or regulators.",
+    "syn": [
+      "legitimate and transparent",
+      "completely legal",
+      "open and honest"
+    ],
+    "ex": [
+      "Independent inspectors verified that the local election count was completely [above board] and fair.",
+      "Public officials must keep every government contract [above board] to prevent bribery and corruption.",
+      "The lawyer assured the judge that her client's tax filings were strictly [above board]."
+    ]
+  },
+  {
+    "id": 473,
+    "w": "silver lining",
+    "level": "B2",
+    "ipa": "/ˌsɪlvə ˈlaɪnɪŋ/",
+    "top": [
+      "COH"
+    ],
+    "col": [
+      "find a silver lining",
+      "see the silver lining",
+      "every cloud has a silver lining"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[there is a] [silver lining] [to a setback/situation]",
+    "defn": "A hopeful or positive aspect that emerges from an otherwise disappointing or difficult situation.",
+    "syn": [
+      "a bright side",
+      "a positive aspect",
+      "a hopeful takeaway"
+    ],
+    "ex": [
+      "Although the project failed initially, there was a clear [silver lining]: we learned vital lessons.",
+      "Despite losing the debate, we should look for the [silver lining] rather than dwelling on defeat.",
+      "Even during harsh setbacks, finding small [silver linings] helps us frame our arguments more constructively."
+    ]
   }
 ]

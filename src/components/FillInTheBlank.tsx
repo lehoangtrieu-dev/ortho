@@ -25,6 +25,12 @@ export const FillInTheBlank = ({
   onSubmit,
 }: Props) => {
   const [beforeText, afterText] = sentence.split(/\[.*?\]/);
+  const words = answer.trim().split(/\s+/).filter(Boolean);
+  const placeholder =
+    words.length > 1
+      ? words.map((word) => `${word[0] ?? ""}..`).join(" ")
+      : (answer[0] ?? "");
+  const maxLength = Math.max(18, answer.length + 8);
 
   return (
     <div className="w-full text-center leading-normal">
@@ -32,9 +38,9 @@ export const FillInTheBlank = ({
 
       <span className={`inline-block leading-tight mx-2 ${inputStyle[status]}`}>
         <Input
-          placeholder={answer[0]}
+          placeholder={placeholder}
           status={status}
-          maxLength={18}
+          maxLength={maxLength}
           input={input}
           setInput={setInput}
           onSubmit={onSubmit}

@@ -10504,5 +10504,1166 @@
       "Reviewers struggled to understand how such a contradiction could [conceivably] happen in a vetted policy brief.",
       "No impartial reader could [conceivably] be convinced by a treatise relying solely on circular reasoning."
     ]
+  },
+  {
+    "id": 387,
+    "w": "delve into",
+    "level": "C1",
+    "ipa": "/delv ˈɪntuː/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "delve into primary sources",
+      "delve into the literature",
+      "delve into complex theories"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[delve into] [a subject/archive/question]",
+    "defn": "To examine or investigate an academic subject, historical source, or complex topic thoroughly to uncover deeper meaning.",
+    "syn": [
+      "investigate thoroughly",
+      "probe deeply into",
+      "explore in depth"
+    ],
+    "ex": [
+      "Doctoral candidates must [delve into] archival manuscripts to uncover evidence overlooked by earlier historians.",
+      "Rather than skimming the textbook, the seminar [delved into] the philosophical foundations of modern pedagogy.",
+      "This interdisciplinary module encourages undergraduates to [delve into] cognitive psychology before designing classroom experiments."
+    ]
+  },
+  {
+    "id": 388,
+    "w": "flesh out",
+    "level": "C1",
+    "ipa": "/fleʃ aʊt/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "flesh out an essay outline",
+      "flesh out a thesis",
+      "flesh out key arguments"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[flesh out] [an outline/argument/proposal]",
+    "defn": "To add substantive details, evidence, or examples to make an initial academic outline, essay plan, or hypothesis more complete.",
+    "syn": [
+      "elaborate on",
+      "develop fully",
+      "expand with detail"
+    ],
+    "ex": [
+      "Before submitting your dissertation draft, you need to [flesh out] your theoretical framework with empirical examples.",
+      "The tutor advised students to [flesh out] their skeletal essay plans by incorporating peer-reviewed counterarguments.",
+      "During the supervision session, Maya [fleshed out] her rough research hypothesis into a rigorous methodology."
+    ]
+  },
+  {
+    "id": 389,
+    "w": "eat away at",
+    "level": "C1",
+    "ipa": "/iːt əˈweɪ æt/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "eat away at coastlines",
+      "eat away at topsoil",
+      "eat away at glacial ice"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[eat away at] [coastlines/ecosystems/biodiversity]",
+    "defn": "To gradually erode, corrode, or diminish a natural landform, ecosystem, or environmental resource over time.",
+    "syn": [
+      "gradually erode",
+      "wear down",
+      "steadily diminish"
+    ],
+    "ex": [
+      "Rising tides and relentless storm surges continue to [eat away at] vulnerable limestone cliffs along the coast.",
+      "Decades of acid rain have gradually [eaten away at] the fragile root systems of ancient alpine forests.",
+      "Warming ocean currents [eat away at] the underside of Antarctic ice shelves, accelerating global sea-level rise."
+    ]
+  },
+  {
+    "id": 390,
+    "w": "point of no return",
+    "level": "C1",
+    "ipa": "/ˌpɔɪnt əv ˌnəʊ rɪˈtɜːn/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "reach the point of no return",
+      "pass a point of no return",
+      "approach the point of no return"
+    ],
+    "pos": "phrase",
+    "pat": "reach/pass the [point of no return]",
+    "defn": "A critical ecological threshold beyond which environmental damage becomes irreversible and natural systems cannot recover.",
+    "syn": [
+      "tipping point",
+      "irreversible threshold",
+      "critical limit"
+    ],
+    "ex": [
+      "Climatologists warn that unchecked permafrost thaw could push global warming past the [point of no return].",
+      "Extensive deforestation may push the Amazon rainforest past a [point of no return], triggering irreversible dieback.",
+      "Marine biologists fear coral bleaching is nearing a [point of no return] from which reef ecosystems cannot recover."
+    ]
+  },
+  {
+    "id": 391,
+    "w": "ward off",
+    "level": "C1",
+    "ipa": "/wɔːd ɒf/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "ward off seasonal flu",
+      "ward off infections",
+      "ward off chronic disease"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[ward off] [illness/infection/fatigue]",
+    "defn": "To prevent or protect the body from developing an illness, infection, or physical ailment.",
+    "syn": [
+      "fend off",
+      "keep at bay",
+      "prevent"
+    ],
+    "ex": [
+      "Regular aerobic exercise strengthens the immune system and helps [ward off] seasonal respiratory infections.",
+      "Nutritionists recommend diets rich in antioxidants to [ward off] cellular inflammation and age-related cardiovascular decline.",
+      "Consistent sleep hygiene [wards off] chronic exhaustion and lowers the risk of stress-induced metabolic disorders."
+    ]
+  },
+  {
+    "id": 392,
+    "w": "flare up",
+    "level": "C1",
+    "ipa": "/fleər ʌp/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "cause asthma to flare up",
+      "old injuries flare up",
+      "symptoms flare up suddenly"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[condition/pain/symptoms] [flare up]",
+    "defn": "For a chronic medical condition, injury, or painful symptom to suddenly reappear or worsen acutely.",
+    "syn": [
+      "erupt suddenly",
+      "worsen acutely",
+      "recur unexpectedly"
+    ],
+    "ex": [
+      "High pollen counts during spring frequently cause dormant allergic asthma to [flare up] overnight.",
+      "His old hamstring tendonitis [flared up] sharply after he resumed high-intensity sprint training too soon.",
+      "Dermatologists observe that stress-triggered eczema tends to [flare up] even when patients follow topical treatments diligently."
+    ]
+  },
+  {
+    "id": 393,
+    "w": "usher in",
+    "level": "C1",
+    "ipa": "/ˌʌʃər ˈɪn/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "usher in a new era",
+      "usher in quantum computing",
+      "usher in medical breakthroughs"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[usher in] [a new era/age/wave] of [technology]",
+    "defn": "To mark the beginning of a transformative scientific era, technological paradigm, or major period of innovation.",
+    "syn": [
+      "herald",
+      "inaugurate",
+      "bring about"
+    ],
+    "ex": [
+      "Advances in generative neural networks are expected to [usher in] a transformative era of automated diagnostics.",
+      "The invention of the transistor [ushered in] the digital age by making compact, affordable computers feasible.",
+      "Commercial nuclear fusion could ultimately [usher in] an epoch of virtually limitless, carbon-free electricity generation."
+    ]
+  },
+  {
+    "id": 394,
+    "w": "pave the way",
+    "level": "C1",
+    "ipa": "/ˌpeɪv ðə ˈweɪ/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "pave the way for breakthroughs",
+      "pave the way for spaceflight",
+      "pave the way for gene therapy"
+    ],
+    "pos": "phrase",
+    "pat": "[pave the way] for [innovation/discovery/adoption]",
+    "defn": "To create the scientific foundation or technical conditions that make a subsequent breakthrough or innovation possible.",
+    "syn": [
+      "lay the groundwork",
+      "clear the path",
+      "make possible"
+    ],
+    "ex": [
+      "Early mRNA stability experiments helped [pave the way] for rapid vaccine development during global pandemics.",
+      "Mapping the human genome [paved the way] for precision oncology and tailored genetic screening tools.",
+      "Breakthroughs in solid-state battery chemistry could [pave the way] for long-haul electric aviation within a decade."
+    ]
+  },
+  {
+    "id": 395,
+    "w": "shore up",
+    "level": "C1",
+    "ipa": "/ʃɔːr ʌp/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "shore up capital reserves",
+      "shore up investor confidence",
+      "shore up a balance sheet"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[shore up] [finances/confidence/market share]",
+    "defn": "To reinforce, stabilize, or support a struggling business, financial reserve, or market position against decline.",
+    "syn": [
+      "bolster",
+      "reinforce",
+      "prop up"
+    ],
+    "ex": [
+      "The struggling retailer sold underperforming assets to [shore up] its depleted cash reserves before quarterly earnings.",
+      "Executives announced a targeted restructuring plan to [shore up] wavering investor confidence following the merger.",
+      "Emergency credit lines [shored up] regional banks during the liquidity crunch, averting widespread corporate insolvencies."
+    ]
+  },
+  {
+    "id": 396,
+    "w": "cash in on",
+    "level": "C1",
+    "ipa": "/kæʃ ɪn ɒn/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "cash in on booming demand",
+      "cash in on a trend",
+      "cash in on market volatility"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[cash in on] [a trend/boom/opportunity]",
+    "defn": "To exploit a trending market condition, surge in demand, or competitor's setback to generate substantial financial profit.",
+    "syn": [
+      "capitalize on",
+      "profit from",
+      "exploit commercially"
+    ],
+    "ex": [
+      "Agile e-commerce startups quickly moved to [cash in on] surging consumer demand for remote-work equipment.",
+      "Several luxury brands [cashed in on] the nostalgia boom by reissuing limited-edition designs at inflated prices.",
+      "Opportunistic consultancy firms sought to [cash in on] strict compliance deadlines by doubling their retainer fees."
+    ]
+  },
+  {
+    "id": 397,
+    "w": "do away with",
+    "level": "C1",
+    "ipa": "/duː əˈweɪ wɪð/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "do away with outdated norms",
+      "do away with systemic barriers",
+      "do away with tuition fees"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[do away with] [a practice/barrier/system]",
+    "defn": "To completely abolish, eliminate, or end an entrenched social practice, discriminatory barrier, or outdated institution.",
+    "syn": [
+      "abolish",
+      "eliminate completely",
+      "eradicate"
+    ],
+    "ex": [
+      "Civic reformers campaigned relentlessly to [do away with] discriminatory housing covenants that perpetuated urban segregation.",
+      "Progressive welfare initiatives aim to [do away with] structural poverty rather than merely alleviating its symptoms.",
+      "Several Nordic municipalities have [done away with] traditional means-testing to reduce social stigma among low-income residents."
+    ]
+  },
+  {
+    "id": 398,
+    "w": "level playing field",
+    "level": "C1",
+    "ipa": "/ˌlevəl ˈpleɪɪŋ fiːld/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "create a level playing field",
+      "ensure a level playing field",
+      "compete on a level playing field"
+    ],
+    "pos": "phrase",
+    "pat": "create/ensure a [level playing field] for [groups]",
+    "defn": "A fair social or economic situation in which all individuals or groups have equal opportunities and none holds an unfair advantage.",
+    "syn": [
+      "equal opportunity",
+      "fair competition",
+      "equitable conditions"
+    ],
+    "ex": [
+      "Universal childcare subsidies help establish a [level playing field] so working parents can pursue careers equally.",
+      "Without blind recruitment practices, first-generation applicants rarely compete on a [level playing field] against well-connected peers.",
+      "Advocates argue that equitable broadband access is vital to guarantee a [level playing field] for rural communities."
+    ]
+  },
+  {
+    "id": 399,
+    "w": "gloss over",
+    "level": "C1",
+    "ipa": "/ɡlɒs ˈəʊvə/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "gloss over inconvenient facts",
+      "gloss over key flaws",
+      "gloss over public criticism"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[gloss over] [details/contradictions/failures]",
+    "defn": "To deliberately minimize, ignore, or treat a controversial fact or flaw superficially in reporting or public discourse.",
+    "syn": [
+      "brush aside",
+      "skim over",
+      "downplay"
+    ],
+    "ex": [
+      "Critics accused the press release of attempting to [gloss over] serious data-privacy breaches with upbeat slogans.",
+      "The documentary [glossed over] the broadcaster's editorial bias, devoting barely thirty seconds to dissenting viewpoints.",
+      "Responsible journalists refuse to [gloss over] conflicting witness accounts simply to craft a neater headline."
+    ]
+  },
+  {
+    "id": 400,
+    "w": "latch onto",
+    "level": "C1",
+    "ipa": "/lætʃ ˈɒntuː/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "latch onto a soundbite",
+      "latch onto viral rumors",
+      "latch onto a narrative"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[latch onto] [a phrase/rumor/story]",
+    "defn": "To eagerly seize upon a remark, rumor, or emerging narrative and amplify it intensely in media coverage or public debate.",
+    "syn": [
+      "seize upon",
+      "fixate on",
+      "jump on"
+    ],
+    "ex": [
+      "Tabloid columnists were quick to [latch onto] the minister's unguarded remark, turning it into a week-long scandal.",
+      "Social media algorithms often [latch onto] sensationalized claims, amplifying outrage far faster than verified corrections.",
+      "Podcast commentators immediately [latched onto] the leaked memo as proof of deep divisions within the newsroom."
+    ]
+  },
+  {
+    "id": 401,
+    "w": "watershed moment",
+    "level": "C1",
+    "ipa": "/ˈwɔːtəʃed ˈməʊmənt/",
+    "top": [
+      "CUL"
+    ],
+    "col": [
+      "mark a watershed moment",
+      "a cultural watershed moment",
+      "prove a watershed moment"
+    ],
+    "pos": "phrase",
+    "pat": "mark/represent a [watershed moment] in [cultural/tourism history]",
+    "defn": "A decisive turning point that permanently reshapes cultural traditions, heritage practices, or the direction of global tourism.",
+    "syn": [
+      "turning point",
+      "defining milestone",
+      "historic juncture"
+    ],
+    "ex": [
+      "Venice's introduction of day-tripper entry fees marked a [watershed moment] in European efforts to curb overtourism.",
+      "The repatriation of looted temple sculptures represented a [watershed moment] for international museum ethics and cultural heritage.",
+      "Hosting the World Expo proved a [watershed moment] that transformed the quiet port city into a global destination."
+    ]
+  },
+  {
+    "id": 402,
+    "w": "hark back to",
+    "level": "C1",
+    "ipa": "/hɑːk bæk tuː/",
+    "top": [
+      "ART"
+    ],
+    "col": [
+      "hark back to Gothic styles",
+      "hark back to antiquity",
+      "hark back to modernist ideals"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[hark back to] [an era/tradition/aesthetic]",
+    "defn": "To evoke, resemble, or intentionally draw stylistic inspiration from an earlier artistic movement or architectural era.",
+    "syn": [
+      "evoke",
+      "recall",
+      "echo past styles"
+    ],
+    "ex": [
+      "The museum's vaulted stone colonnades [hark back to] classical Roman basilicas while integrating contemporary glass acoustics.",
+      "Her monochrome woodcuts deliberately [hark back to] nineteenth-century Japanese printmaking through bold lines and negative space.",
+      "The pavilion's ornate wrought-iron arches [harked back to] Art Nouveau craftsmanship, contrasting sharply with neighboring steel towers."
+    ]
+  },
+  {
+    "id": 403,
+    "w": "strip away",
+    "level": "C1",
+    "ipa": "/strɪp əˈweɪ/",
+    "top": [
+      "ART"
+    ],
+    "col": [
+      "strip away ornamentation",
+      "strip away decorative excess",
+      "strip away traditional conventions"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[strip away] [ornament/layers/artifice]",
+    "defn": "To remove unnecessary ornamentation, decorative layers, or superficial conventions to reveal raw structural form or pure artistic essence.",
+    "syn": [
+      "pare down",
+      "remove excess",
+      "peel back"
+    ],
+    "ex": [
+      "Minimalist architects sought to [strip away] baroque ornamentation, leaving only clean concrete planes and natural light.",
+      "By [stripping away] conventional perspective and vibrant color, the sculptor forced viewers to focus on raw texture.",
+      "Conservators carefully [strip away] centuries of darkened varnish to expose the Renaissance painter's luminous original pigments."
+    ]
+  },
+  {
+    "id": 404,
+    "w": "clamp down on",
+    "level": "C1",
+    "ipa": "/klæmp daʊn ɒn/",
+    "top": [
+      "LAW"
+    ],
+    "col": [
+      "clamp down on tax evasion",
+      "clamp down on illicit trade",
+      "clamp down on corruption"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[clamp down on] [crime/evasion/violations]",
+    "defn": "To enforce strict legal measures or regulatory action to suppress illegal, abusive, or non-compliant activities.",
+    "syn": [
+      "crack down on",
+      "suppress strictly",
+      "curb forcefully"
+    ],
+    "ex": [
+      "Regulators introduced severe financial penalties to [clamp down on] offshore money laundering across shell companies.",
+      "The ministry pledged to [clamp down on] unlicensed lobbying by mandating public disclosure of all campaign donations.",
+      "Border authorities [clamped down on] counterfeit pharmaceutical imports after a joint investigation uncovered widespread smuggling."
+    ]
+  },
+  {
+    "id": 405,
+    "w": "strike down",
+    "level": "C1",
+    "ipa": "/straɪk daʊn/",
+    "top": [
+      "LAW"
+    ],
+    "col": [
+      "strike down a statute",
+      "strike down an unconstitutional law",
+      "strike down a municipal ban"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[court/judges] [strike down] [a law/ruling/measure]",
+    "defn": "For a higher court or judicial body to officially declare a statute, regulation, or executive order invalid and unenforceable.",
+    "syn": [
+      "invalidate",
+      "overturn",
+      "annul legally"
+    ],
+    "ex": [
+      "The Supreme Court voted unanimously to [strike down] the surveillance statute as a violation of constitutional privacy.",
+      "Appellate judges [struck down] the regional zoning ordinance, ruling that lawmakers had exceeded their statutory authority.",
+      "Constitutional tribunals retain the power to [strike down] emergency decrees that infringe upon fundamental civil liberties."
+    ]
+  },
+  {
+    "id": 406,
+    "w": "hinge on",
+    "level": "C1",
+    "ipa": "/hɪndʒ ɒn/",
+    "top": [
+      "DAT"
+    ],
+    "col": [
+      "hinge on demographic shifts",
+      "hinge on accurate sampling",
+      "hinge on inflation metrics"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[forecast/outcome/trend] [hinge on] [a variable/factor]",
+    "defn": "For a statistical projection, trend forecast, or analytical conclusion to depend entirely on a single decisive variable or condition.",
+    "syn": [
+      "depend critically on",
+      "rest upon",
+      "turn on"
+    ],
+    "ex": [
+      "Long-term population forecasts [hinge on] whether urban fertility rates stabilize over the next two decades.",
+      "The reliability of the longitudinal dataset [hinges on] eliminating selection bias across all participating cohorts.",
+      "Analysts noted that next quarter's inflation projections [hinge on] volatile energy indices rather than wage growth."
+    ]
+  },
+  {
+    "id": 407,
+    "w": "bottom out",
+    "level": "C1",
+    "ipa": "/ˌbɒtəm ˈaʊt/",
+    "top": [
+      "DAT"
+    ],
+    "col": [
+      "prices bottom out",
+      "birth rates bottom out",
+      "output begins to bottom out"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[metric/index/rate] [bottom out] at [lowest value]",
+    "defn": "For a declining metric, index, or statistical trend to reach its lowest point before stabilizing or beginning to rise.",
+    "syn": [
+      "hit rock bottom",
+      "reach a trough",
+      "level off at a low"
+    ],
+    "ex": [
+      "After six consecutive quarters of contraction, regional manufacturing output finally appeared to [bottom out] in March.",
+      "Housing transaction volumes [bottomed out] at a decade-low trough before rebounding sharply during the autumn.",
+      "Demographers project that declining rural enrolment figures will [bottom out] at forty thousand before slowly stabilizing."
+    ]
+  },
+  {
+    "id": 408,
+    "w": "boil down to",
+    "level": "C1",
+    "ipa": "/bɔɪl daʊn tuː/",
+    "top": [
+      "COH"
+    ],
+    "col": [
+      "boil down to a choice",
+      "boil down to one principle",
+      "boil down to semantics"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[complex issue/debate] [boil down to] [core factor]",
+    "defn": "To be reducible in essence to one fundamental issue, central argument, or core principle when complex details are distilled.",
+    "syn": [
+      "come down to",
+      "amount essentially to",
+      "reduce to"
+    ],
+    "ex": [
+      "Despite lengthy policy annexes, the entire debate ultimately [boils down to] how societies weigh liberty against security.",
+      "When stripped of technical jargon, opposing theoretical essays often [boil down to] competing assumptions about human motivation.",
+      "In closing, the disagreement does not [boil down to] minor figures; it reflects fundamentally incompatible ethical premises."
+    ]
+  },
+  {
+    "id": 409,
+    "w": "by and large",
+    "level": "C1",
+    "ipa": "/ˌbaɪ ənd ˈlɑːdʒ/",
+    "top": [
+      "COH"
+    ],
+    "col": [
+      "agree by and large",
+      "effective by and large",
+      "accurate by and large"
+    ],
+    "pos": "phrase",
+    "pat": "[By and large], [general conclusion] (despite minor exceptions)",
+    "defn": "Taking all aspects into account; generally or on the whole, despite minor exceptions.",
+    "syn": [
+      "on the whole",
+      "for the most part",
+      "broadly speaking"
+    ],
+    "ex": [
+      "[By and large], the committee's recommendations were well received, notwithstanding several pointed reservations over implementation timelines.",
+      "Although regional disparities persist, respondents [by and large] expressed growing satisfaction with the revised framework.",
+      "The longitudinal synthesis concludes that, [by and large], early intervention yields durable gains despite occasional short-term setbacks."
+    ]
+  },
+  {
+    "id": 410,
+    "w": "food for thought",
+    "level": "C1",
+    "ipa": "/fuːd fə ˈθɔːt/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "provide food for thought",
+      "plenty of food for thought",
+      "offer food for thought"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[give/provide] [food for thought]",
+    "defn": "Something stimulating that encourages serious reflection or deeper consideration during study or academic discussion.",
+    "syn": [
+      "something to ponder",
+      "mental stimulation",
+      "material for reflection"
+    ],
+    "ex": [
+      "The professor's provocative lecture on AI grading gave our seminar plenty of [food for thought].",
+      "Reading two conflicting historical essays offered real [food for thought] ahead of Friday's tutorial.",
+      "Her unexpected question about exam fairness left the whole lecture hall with [food for thought]."
+    ]
+  },
+  {
+    "id": 411,
+    "w": "play devil's advocate",
+    "level": "C1",
+    "ipa": "/pleɪ ˌdev.əlz ˈæd.və.kət/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "play devil's advocate in class",
+      "like to play devil's advocate",
+      "play devil's advocate during debates"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[subject] [play devil's advocate] [in a debate/discussion]",
+    "defn": "To argue an opposing or unpopular viewpoint intentionally in order to test ideas and spark rigorous debate.",
+    "syn": [
+      "challenge an argument",
+      "argue the opposite side",
+      "take a contrarian stance"
+    ],
+    "ex": [
+      "Our tutor loves to [play devil's advocate] during ethics seminars to sharpen our critical thinking.",
+      "Let me [play devil's advocate] for a moment and challenge your thesis on rote memorisation.",
+      "Even when agreeing with students, the mentor [played devil's advocate] so they would defend their essays."
+    ]
+  },
+  {
+    "id": 412,
+    "w": "weather the storm",
+    "level": "C1",
+    "ipa": "/ˌweð.ə ðə ˈstɔːm/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "manage to weather the storm",
+      "struggle to weather the storm",
+      "weather the storm together"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[ecosystems/species] [weather the storm]",
+    "defn": "To survive and endure a period of severe environmental hardship, crisis, or ecological disruption without collapsing.",
+    "syn": [
+      "ride out a crisis",
+      "endure tough conditions",
+      "survive a difficult period"
+    ],
+    "ex": [
+      "Deep-rooted coastal wetlands help fragile ecosystems [weather the storm] during years of severe climate stress.",
+      "Without cooler currents, bleached coral reefs can barely [weather the storm] of relentless ocean warming.",
+      "Hardy alpine species somehow [weathered the storm] after three consecutive seasons of brutal drought."
+    ]
+  },
+  {
+    "id": 413,
+    "w": "turn the tide",
+    "level": "C1",
+    "ipa": "/ˌtɜːn ðə ˈtaɪd/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "turn the tide on pollution",
+      "help turn the tide",
+      "turn the tide against deforestation"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[policy/action] [turn the tide] [on/against + problem]",
+    "defn": "To reverse a negative ecological trend and shift a worsening environmental situation toward recovery.",
+    "syn": [
+      "reverse the trend",
+      "shift the momentum",
+      "change the course"
+    ],
+    "ex": [
+      "Strict marine reserves could finally [turn the tide] on overfishing across the depleted southern reefs.",
+      "Grassroots reforestation drives are starting to [turn the tide] against rapid soil erosion in the valley.",
+      "Banning single-use plastics in coastal towns [turned the tide] after decades of worsening beach litter."
+    ]
+  },
+  {
+    "id": 414,
+    "w": "burn the candle at both ends",
+    "level": "C1",
+    "ipa": "/ˌbɜːn ðə ˈkæn.dəl ət bəʊθ ˈendz/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "keep burning the candle at both ends",
+      "never burn the candle at both ends",
+      "burn the candle at both ends for months"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[subject] [burn the candle at both ends]",
+    "defn": "To exhaust yourself physically and mentally by staying up very late and waking very early without adequate rest.",
+    "syn": [
+      "overwork yourself",
+      "run yourself ragged",
+      "push yourself to exhaustion"
+    ],
+    "ex": [
+      "If you keep staying up past midnight and training at dawn, you will [burn the candle at both ends].",
+      "Doctors warn that people who [burn the candle at both ends] weaken their immune systems quickly.",
+      "After months of [burning the candle at both ends], Maya finally collapsed with chronic fatigue."
+    ]
+  },
+  {
+    "id": 415,
+    "w": "clean bill of health",
+    "level": "C1",
+    "ipa": "/ˌkliːn bɪl əv ˈhelθ/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "get a clean bill of health",
+      "given a clean bill of health",
+      "receive a clean bill of health"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[get/receive/be given] a [clean bill of health]",
+    "defn": "An official medical confirmation from a doctor that someone is completely healthy and free from illness or injury.",
+    "syn": [
+      "medical clearance",
+      "all-clear from a doctor",
+      "proof of full recovery"
+    ],
+    "ex": [
+      "After six months of knee physiotherapy, the marathon runner finally got a [clean bill of health].",
+      "My annual blood tests came back spotless, so the GP gave me a [clean bill of health].",
+      "You need a [clean bill of health] from a cardiologist before entering that ultra-endurance race."
+    ]
+  },
+  {
+    "id": 416,
+    "w": "game changer",
+    "level": "C1",
+    "ipa": "/ˈɡeɪm ˌtʃeɪn.dʒə/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "a total game changer",
+      "prove to be a game changer",
+      "a genuine game changer"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[innovation/discovery] is a [game changer] [for + field]",
+    "defn": "A groundbreaking scientific discovery or technological innovation that fundamentally transforms how an entire field operates.",
+    "syn": [
+      "major breakthrough",
+      "turning point",
+      "revolutionary innovation"
+    ],
+    "ex": [
+      "Solid-state batteries that charge in five minutes could be a total [game changer] for electric aviation.",
+      "This portable DNA sequencer proved a genuine [game changer] for biologists working in remote rainforests.",
+      "Quantum sensors are fast becoming [game changers] in how physicists detect tiny gravitational shifts."
+    ]
+  },
+  {
+    "id": 417,
+    "w": "reinvent the wheel",
+    "level": "C1",
+    "ipa": "/ˌriː.ɪnˌvent ðə ˈwiːl/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "no need to reinvent the wheel",
+      "avoid reinventing the wheel",
+      "refuse to reinvent the wheel"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[avoid/no need to] [reinvent the wheel]",
+    "defn": "To waste time and effort building a technical solution or system from scratch when a proven one already exists.",
+    "syn": [
+      "start from scratch unnecessarily",
+      "duplicate existing work",
+      "redo solved work"
+    ],
+    "ex": [
+      "Why [reinvent the wheel] by coding a new encryption library when reliable open-source tools already exist?",
+      "Our robotics lab reused proven navigation firmware so we wouldn't [reinvent the wheel] before testing.",
+      "Instead of [reinventing the wheel], the software team adapted a tested algorithm for their diagnostic app."
+    ]
+  },
+  {
+    "id": 418,
+    "w": "cut corners",
+    "level": "C1",
+    "ipa": "/ˌkʌt ˈkɔː.nəz/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "refuse to cut corners",
+      "cut corners to save money",
+      "tempted to cut corners"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[company/staff] [cut corners] [on + task/quality]",
+    "defn": "To do a job hastily or cheaply by skipping proper steps, usually sacrificing quality or workplace safety to save time or money.",
+    "syn": [
+      "take risky shortcuts",
+      "skimp on quality",
+      "do a slapdash job"
+    ],
+    "ex": [
+      "Startups that [cut corners] on product testing often face costly recalls and furious clients later.",
+      "Even under a tight quarterly deadline, our project manager refuses to [cut corners] on safety checks.",
+      "By [cutting corners] during factory inspections, the supplier saved pennies today but lost our contract."
+    ]
+  },
+  {
+    "id": 419,
+    "w": "go the extra mile",
+    "level": "C1",
+    "ipa": "/ˌɡəʊ ði ˌek.strə ˈmaɪl/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "willing to go the extra mile",
+      "always go the extra mile",
+      "go the extra mile for clients"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[employee/company] [go the extra mile] [for + person/goal]",
+    "defn": "To put in additional effort beyond your regular job duties to deliver outstanding service or exceed expectations.",
+    "syn": [
+      "go above and beyond",
+      "make an extra effort",
+      "exceed expectations"
+    ],
+    "ex": [
+      "Clients stay loyal to agencies whose account managers consistently [go the extra mile] during crises.",
+      "In a competitive job market, showing you will [go the extra mile] helps you earn promotions.",
+      "Sam [went the extra mile] by staying late to translate the sales pitch for overseas buyers."
+    ]
+  },
+  {
+    "id": 420,
+    "w": "elephant in the room",
+    "level": "C1",
+    "ipa": "/ˌel.ɪ.fənt ɪn ðə ˈruːm/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "address the elephant in the room",
+      "ignore the elephant in the room",
+      "the glaring elephant in the room"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[address/ignore] the [elephant in the room]",
+    "defn": "A glaring, controversial social problem that everyone is aware of but deliberately avoids discussing openly.",
+    "syn": [
+      "unspoken issue",
+      "glaring taboo",
+      "obvious problem everyone avoids"
+    ],
+    "ex": [
+      "Housing affordability was the glaring [elephant in the room] that nobody mentioned at the community forum.",
+      "We can't tackle urban poverty honestly until we address the [elephant in the room]: widening wealth inequality.",
+      "During the panel on youth crime, generational unemployment remained the uncomfortable [elephant in the room]."
+    ]
+  },
+  {
+    "id": 421,
+    "w": "throw in the towel",
+    "level": "C1",
+    "ipa": "/ˌθrəʊ ɪn ðə ˈtaʊ.əl/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "refuse to throw in the towel",
+      "ready to throw in the towel",
+      "tempted to throw in the towel"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[activist/group] [throw in the towel] [on + cause]",
+    "defn": "To give up on a difficult social cause, campaign, or struggle after facing repeated setbacks and exhaustion.",
+    "syn": [
+      "give up",
+      "admit defeat",
+      "call it quits"
+    ],
+    "ex": [
+      "Despite losing their charity grant, the local shelter volunteers refused to [throw in the towel].",
+      "After years of stalled petitions for cleaner neighbourhoods, some tired campaigners wanted to [throw in the towel].",
+      "When funding for the youth centre collapsed, organisers almost [threw in the towel] before residents stepped in."
+    ]
+  },
+  {
+    "id": 422,
+    "w": "take with a grain of salt",
+    "level": "C1",
+    "ipa": "/ˌteɪk wɪð ə ˌɡreɪn əv ˈsɔːlt/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "something to take with a grain of salt",
+      "best taken with a grain of salt",
+      "always take with a grain of salt"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[rumours/claims] should be [taken with a grain of salt]",
+    "defn": "To view a claim, rumour, or media report sceptically rather than accepting it as completely accurate or truthful.",
+    "syn": [
+      "view sceptically",
+      "doubt partially",
+      "question the accuracy of"
+    ],
+    "ex": [
+      "Viral celebrity gossip on social media is something seasoned readers always [take with a grain of salt].",
+      "Anonymous leaks posted on online forums are claims journalists generally [take with a grain of salt].",
+      "Sensational clickbait headlines should always be [taken with a grain of salt] until reputable outlets verify them."
+    ]
+  },
+  {
+    "id": 423,
+    "w": "add fuel to the fire",
+    "level": "C1",
+    "ipa": "/ˌæd ˌfjuː.əl tə ðə ˈfaɪə/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "only add fuel to the fire",
+      "avoid adding fuel to the fire",
+      "bound to add fuel to the fire"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[comment/headline] [add fuel to the fire]",
+    "defn": "To make an already heated public controversy, online argument, or PR crisis significantly worse through provocative words or coverage.",
+    "syn": [
+      "worsen the conflict",
+      "inflame tensions",
+      "escalate the row"
+    ],
+    "ex": [
+      "Publishing unverified rumours during a heated media scandal will only [add fuel to the fire].",
+      "The spokesperson kept calm on air so she wouldn't [add fuel to the fire] after the leak.",
+      "His sarcastic post on social media [added fuel to the fire], turning a minor gaffe into outrage."
+    ]
+  },
+  {
+    "id": 424,
+    "w": "live out of a suitcase",
+    "level": "C1",
+    "ipa": "/ˌlɪv ˌaʊt əv ə ˈsuːt.keɪs/",
+    "top": [
+      "CUL"
+    ],
+    "col": [
+      "tired of living out of a suitcase",
+      "live out of a suitcase for months",
+      "hate to live out of a suitcase"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[traveller/guide] [live out of a suitcase]",
+    "defn": "To travel so constantly from place to place that you never unpack fully or stay anywhere long enough to feel settled.",
+    "syn": [
+      "travel nonstop",
+      "stay constantly on the move",
+      "never unpack properly"
+    ],
+    "ex": [
+      "After six months as a travel writer, I grew exhausted trying to [live out of a suitcase].",
+      "Tour guides often [live out of a suitcase] all summer, hopping between hotels across three countries.",
+      "Elena loves backpacking, yet [living out of a suitcase] eventually made her miss her own wardrobe."
+    ]
+  },
+  {
+    "id": 425,
+    "w": "fish out of water",
+    "level": "C1",
+    "ipa": "/ˌfɪʃ ˌaʊt əv ˈwɔː.tə/",
+    "top": [
+      "CUL"
+    ],
+    "col": [
+      "feel like a fish out of water",
+      "look like a fish out of water",
+      "a total fish out of water"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[feel/look] like a [fish out of water] [in + place]",
+    "defn": "Someone who feels awkward, unsettled, or completely out of place in an unfamiliar culture, country, or social setting.",
+    "syn": [
+      "feel out of place",
+      "culture-shocked newcomer",
+      "misfit in unfamiliar surroundings"
+    ],
+    "ex": [
+      "Unable to speak Japanese at the rural festival, I felt like a [fish out of water].",
+      "Most backpackers feel like a [fish out of water] during their first dizzying week abroad.",
+      "As a city-born tourist at a quiet highland homestay, Tom looked like a [fish out of water]."
+    ]
+  },
+  {
+    "id": 426,
+    "w": "work in progress",
+    "level": "C1",
+    "ipa": "/ˌwɜːk ɪn ˈprəʊ.ɡres/",
+    "top": [
+      "ART"
+    ],
+    "col": [
+      "still a work in progress",
+      "remain a work in progress",
+      "an ongoing work in progress"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[artwork/building] is still a [work in progress]",
+    "defn": "A creative artwork, design, or architectural project that is still being developed and is not yet finished.",
+    "syn": [
+      "unfinished piece",
+      "evolving creation",
+      "ongoing project"
+    ],
+    "ex": [
+      "The towering cathedral facade remains a [work in progress] more than a century after construction began.",
+      "Please excuse the bare canvas edges—this oil mural is still very much a [work in progress].",
+      "Visitors toured the sculptor's messy studio to view several plaster [works in progress] before opening night."
+    ]
+  },
+  {
+    "id": 427,
+    "w": "set in stone",
+    "level": "C1",
+    "ipa": "/ˌset ɪn ˈstəʊn/",
+    "top": [
+      "ART"
+    ],
+    "col": [
+      "nothing is set in stone",
+      "far from set in stone",
+      "hardly set in stone"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[plans/designs] are not [set in stone]",
+    "defn": "Permanently fixed and impossible to alter, often referring to architectural blueprints, exhibition plans, or design choices.",
+    "syn": [
+      "carved in granite",
+      "permanently fixed",
+      "unchangeable"
+    ],
+    "ex": [
+      "The museum's initial blueprints aren't [set in stone] yet, so the architects still welcome structural tweaks.",
+      "Nothing about the gallery's autumn exhibition layout is [set in stone] until the curator approves lighting.",
+      "Once concrete foundations dry, the pavilion's floor plan is practically [set in stone] and costly to alter."
+    ]
+  },
+  {
+    "id": 428,
+    "w": "move the goalposts",
+    "level": "C1",
+    "ipa": "/ˌmuːv ðə ˈɡəʊl.pəʊsts/",
+    "top": [
+      "LAW"
+    ],
+    "col": [
+      "constantly move the goalposts",
+      "accused of moving the goalposts",
+      "unfairly move the goalposts"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[officials/regulators] [move the goalposts] [on + policy/applicants]",
+    "defn": "To unfairly change the legal requirements, criteria, or regulations partway through a process, making compliance much harder.",
+    "syn": [
+      "change the rules mid-process",
+      "shift the criteria unfairly",
+      "alter the standards"
+    ],
+    "ex": [
+      "Visa applicants complained that immigration officials constantly [move the goalposts] whenever people nearly meet the requirements.",
+      "Lawmakers shouldn't [move the goalposts] on tax exemptions halfway through the financial year.",
+      "Critics argued the ministry [moved the goalposts] by raising licensing thresholds right before the deadline."
+    ]
+  },
+  {
+    "id": 429,
+    "w": "bend the rules",
+    "level": "C1",
+    "ipa": "/ˌbend ðə ˈruːlz/",
+    "top": [
+      "LAW"
+    ],
+    "col": [
+      "refuse to bend the rules",
+      "willing to bend the rules",
+      "bend the rules for someone"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[official/court] [bend the rules] [for + person/case]",
+    "defn": "To stretch, relax, or loosely interpret official laws or regulations to suit a particular case without blatantly breaking them.",
+    "syn": [
+      "stretch the regulations",
+      "make an exception",
+      "relax strict guidelines"
+    ],
+    "ex": [
+      "Strict judges refuse to [bend the rules] for wealthy defendants, insisting everyone faces the same law.",
+      "Border officers occasionally [bend the rules] on minor paperwork errors during humanitarian emergencies.",
+      "The council faced an ethics inquiry after officials [bent the rules] to fast-track a friend's permit."
+    ]
   }
 ]

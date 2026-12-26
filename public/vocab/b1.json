@@ -11100,5 +11100,1004 @@
       "All essays must be submitted online unless [otherwise] stated in the course guidelines.",
       "We must follow the report format strictly, because we lose points if we do [otherwise]."
     ]
+  },
+  {
+    "id": 411,
+    "w": "keep up with",
+    "level": "B1",
+    "ipa": "/kiːp ʌp wɪð/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "keep up with homework",
+      "keep up with the class",
+      "keep up with lectures"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[keep up with] [a course/studies/classmates]",
+    "defn": "to progress or learn at the same speed as a class, course, or schedule",
+    "syn": [
+      "stay level with",
+      "match the pace of",
+      "stay on top of"
+    ],
+    "ex": [
+      "After missing two maths lessons, Maya studied hard to [keep up with] her classmates.",
+      "The university course moves quickly, so students must read daily to [keep up with] lectures.",
+      "Tom wrote careful notes every afternoon and easily [kept up with] all his weekly assignments."
+    ]
+  },
+  {
+    "id": 412,
+    "w": "drop out",
+    "level": "B1",
+    "ipa": "/drɒp aʊt/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "drop out of university",
+      "drop out of school",
+      "drop out early"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[drop out] (of [a course/college])",
+    "defn": "to leave a school, college, or course before finishing it",
+    "syn": [
+      "leave early",
+      "quit a course",
+      "withdraw from study"
+    ],
+    "ex": [
+      "Liam could not afford the tuition fees, so he decided to [drop out] of college.",
+      "Several students found the engineering degree too demanding and [dropped out] after their first term.",
+      "Our teacher offers extra tutoring so struggling learners will not [drop out] before graduation."
+    ]
+  },
+  {
+    "id": 413,
+    "w": "run out of",
+    "level": "B1",
+    "ipa": "/rʌn aʊt əv/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "run out of water",
+      "run out of fossil fuels",
+      "run out of energy"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[run out of] [water/oil/resources]",
+    "defn": "to use all of a natural resource or supply so that none is left",
+    "syn": [
+      "use up completely",
+      "exhaust supplies of",
+      "have none left of"
+    ],
+    "ex": [
+      "During the long summer drought, several farming villages nearly [ran out of] fresh drinking water.",
+      "Scientists warn that the planet will eventually [run out of] oil if consumption stays high.",
+      "If coastal towns [run out of] clean water, local wildlife and crops will suffer badly."
+    ]
+  },
+  {
+    "id": 414,
+    "w": "die out",
+    "level": "B1",
+    "ipa": "/daɪ aʊt/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "slowly die out",
+      "species die out",
+      "risk dying out"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[a species/plant] [dies out]",
+    "defn": "to become completely extinct so that no members of a species remain alive",
+    "syn": [
+      "become extinct",
+      "disappear completely",
+      "vanish forever"
+    ],
+    "ex": [
+      "Many rare rainforest birds could [die out] completely if loggers destroy their nesting trees.",
+      "Dinosaurs [died out] millions of years ago after a sudden change in Earth's climate.",
+      "Conservation parks protect endangered tigers so these magnificent wild animals do not [die out]."
+    ]
+  },
+  {
+    "id": 415,
+    "w": "cut down on",
+    "level": "B1",
+    "ipa": "/kʌt daʊn ɒn/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "cut down on sugar",
+      "cut down on caffeine",
+      "cut down on fast food"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[cut down on] [sugar/salt/junk food]",
+    "defn": "to reduce the amount of an unhealthy food, drink, or habit",
+    "syn": [
+      "reduce intake of",
+      "consume less of",
+      "limit"
+    ],
+    "ex": [
+      "My doctor advised me to [cut down on] salty snacks to lower my blood pressure.",
+      "Since [cutting down on] sugary drinks, David has lost weight and feels much more energetic.",
+      "Athletes often [cut down on] fried meals before a marathon to keep their bodies light."
+    ]
+  },
+  {
+    "id": 416,
+    "w": "get over",
+    "level": "B1",
+    "ipa": "/ɡet ˈəʊvə/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "get over a cold",
+      "get over the flu",
+      "get over an injury"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[get over] [a cold/the flu/an injury]",
+    "defn": "to recover from an illness, injury, or medical problem and feel healthy again",
+    "syn": [
+      "recover from",
+      "heal from",
+      "bounce back from"
+    ],
+    "ex": [
+      "Rest and warm soup helped Anna [get over] her bad winter flu within five days.",
+      "It took the runner two months of gentle stretching to [get over] his knee injury.",
+      "After taking antibiotics for a week, Ben finally [got over] his painful chest infection."
+    ]
+  },
+  {
+    "id": 417,
+    "w": "log in",
+    "level": "B1",
+    "ipa": "/lɒɡ ɪn/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "log in securely",
+      "log in with a password",
+      "log in to an account"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[log in] (to [an account/website/system])",
+    "defn": "to enter a username and password to gain access to a computer system or website",
+    "syn": [
+      "sign in",
+      "enter an account",
+      "access a system"
+    ],
+    "ex": [
+      "Type your email address and secret password here to [log in] to the online portal.",
+      "I could not [log in] to my laptop because I had forgotten my security code.",
+      "She [logged in] using fingerprint recognition and immediately opened her cloud documents."
+    ]
+  },
+  {
+    "id": 418,
+    "w": "back up",
+    "level": "B1",
+    "ipa": "/bæk ʌp/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "back up files",
+      "back up data",
+      "back up your phone"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[back up] [files/photos/data] (to [the cloud/a drive])",
+    "defn": "to make an extra copy of digital files so they are safe if a device fails",
+    "syn": [
+      "copy safely",
+      "save a duplicate of",
+      "archive data"
+    ],
+    "ex": [
+      "Always [back up] your important documents to an external hard drive before updating the system.",
+      "My phone automatically [backs up] all new photos to cloud storage every night while charging.",
+      "Luckily, Leo [backed up] his files yesterday, so the sudden computer crash lost nothing."
+    ]
+  },
+  {
+    "id": 419,
+    "w": "out of order",
+    "level": "B1",
+    "ipa": "/aʊt əv ˈɔːdə/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "completely out of order",
+      "temporarily out of order",
+      "machine out of order"
+    ],
+    "pos": "phrase",
+    "pat": "[a machine/lift/printer] is [out of order]",
+    "defn": "not working properly because of a mechanical or technical fault",
+    "syn": [
+      "broken down",
+      "not working",
+      "faulty"
+    ],
+    "ex": [
+      "The office printer is [out of order], so a technician is coming to repair it.",
+      "A yellow sign warned passengers that the automatic ticket machine was [out of order].",
+      "Our laboratory microscope has been [out of order] since the power cut damaged its motor."
+    ]
+  },
+  {
+    "id": 420,
+    "w": "carry out",
+    "level": "B1",
+    "ipa": "/ˈkæri aʊt/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "carry out a survey",
+      "carry out a task",
+      "carry out an inspection"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[carry out] [a survey/task/check/plan]",
+    "defn": "to perform, organize, or complete a planned task, survey, or business activity",
+    "syn": [
+      "conduct",
+      "perform",
+      "execute"
+    ],
+    "ex": [
+      "The marketing department plans to [carry out] a customer survey before launching the new product.",
+      "Factory managers must [carry out] regular safety checks to protect workers on the assembly line.",
+      "An independent auditor [carried out] a full financial review of the company last month."
+    ]
+  },
+  {
+    "id": 421,
+    "w": "put off",
+    "level": "B1",
+    "ipa": "/pʊt ɒf/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "put off a meeting",
+      "put off a decision",
+      "put off a deadline"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[put off] [a meeting/task/decision] (until [a later date])",
+    "defn": "to delay a meeting, task, or business decision until a later time",
+    "syn": [
+      "postpone",
+      "delay",
+      "reschedule for later"
+    ],
+    "ex": [
+      "Because the director was ill, the board had to [put off] the meeting until Friday.",
+      "Do not [put off] writing your quarterly sales report until the very last afternoon.",
+      "The firm keeps [putting off] its hiring decision until next year's budget is officially approved."
+    ]
+  },
+  {
+    "id": 422,
+    "w": "deal with",
+    "level": "B1",
+    "ipa": "/diːl wɪð/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "deal with poverty",
+      "deal with homelessness",
+      "deal with a crisis"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[deal with] [a problem/crisis/issue]",
+    "defn": "to take practical action to handle or solve a social problem or difficult situation",
+    "syn": [
+      "handle",
+      "address",
+      "tackle"
+    ],
+    "ex": [
+      "City councils need extra funding to [deal with] rising homelessness during the winter months.",
+      "Local charities work closely with schools to [deal with] bullying and support affected families.",
+      "Community leaders quickly [dealt with] the housing shortage by converting empty buildings into apartments."
+    ]
+  },
+  {
+    "id": 423,
+    "w": "take care of",
+    "level": "B1",
+    "ipa": "/teɪk keər əv/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "take care of elderly relatives",
+      "take care of children",
+      "take care of vulnerable people"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[take care of] [children/elderly parents/neighbours]",
+    "defn": "to look after and provide for people who need help, support, or protection",
+    "syn": [
+      "look after",
+      "care for",
+      "support"
+    ],
+    "ex": [
+      "Many working adults struggle to [take care of] both young children and ageing parents.",
+      "Community volunteers visit lonely pensioners every week to [take care of] their daily needs.",
+      "When her parents worked late, Sara [took care of] her younger brother at home."
+    ]
+  },
+  {
+    "id": 424,
+    "w": "speak up",
+    "level": "B1",
+    "ipa": "/spiːk ʌp/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "speak up on the phone",
+      "speak up into the microphone",
+      "please speak up"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[speak up] (so [listeners/the audience] can hear)",
+    "defn": "to talk more loudly so that listeners can hear you clearly",
+    "syn": [
+      "talk louder",
+      "raise your voice",
+      "project your voice"
+    ],
+    "ex": [
+      "The phone line is noisy, so could you please [speak up] a little bit?",
+      "People at the back of the auditorium asked the guest speaker to [speak up].",
+      "When the radio host noticed the low volume, the guest [spoke up] into the microphone."
+    ]
+  },
+  {
+    "id": 425,
+    "w": "word of mouth",
+    "level": "B1",
+    "ipa": "/wɜːd əv maʊθ/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "spread by word of mouth",
+      "hear through word of mouth",
+      "rely on word of mouth"
+    ],
+    "pos": "phrase",
+    "pat": "[spread/grow/hear] by [word of mouth]",
+    "defn": "spoken recommendations passed informally from one person to another rather than through advertising",
+    "syn": [
+      "personal recommendation",
+      "spoken praise",
+      "informal publicity"
+    ],
+    "ex": [
+      "The small podcast never bought ads; it became famous purely through [word of mouth].",
+      "News of the indie film spread rapidly by [word of mouth] after viewers praised it.",
+      "Even in the digital age, [word of mouth] from trusted friends remains powerful publicity."
+    ]
+  },
+  {
+    "id": 426,
+    "w": "check out",
+    "level": "B1",
+    "ipa": "/tʃek aʊt/",
+    "top": [
+      "CUL"
+    ],
+    "col": [
+      "check out of a hotel",
+      "check out early",
+      "check out before noon"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[check out] (of [a hotel/hostel]) (at/before [time])",
+    "defn": "to pay your bill, return your room key, and leave a hotel",
+    "syn": [
+      "leave a hotel",
+      "settle the room bill",
+      "depart accommodation"
+    ],
+    "ex": [
+      "Hotel guests must return their room keys and [check out] before eleven o'clock.",
+      "We [checked out] of our seaside resort early to catch the morning ferry.",
+      "Please pay for any minibar drinks at reception when you [check out] tomorrow morning."
+    ]
+  },
+  {
+    "id": 427,
+    "w": "stand out",
+    "level": "B1",
+    "ipa": "/stænd aʊt/",
+    "top": [
+      "ART"
+    ],
+    "col": [
+      "stand out visually",
+      "stand out from the skyline",
+      "stand out in a gallery"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[a building/painting/colour] [stands out] (against/from [something])",
+    "defn": "to be immediately noticeable because of an unusual, striking, or impressive design or appearance",
+    "syn": [
+      "be very noticeable",
+      "catch the eye",
+      "be striking"
+    ],
+    "ex": [
+      "The bright red glass museum really [stands out] among the grey stone buildings nearby.",
+      "Bold golden brush strokes make the central figure [stand out] against the dark background.",
+      "Her curved wooden roof design [stood out] from all the traditional houses in the exhibition."
+    ]
+  },
+  {
+    "id": 428,
+    "w": "get away with",
+    "level": "B1",
+    "ipa": "/ɡet əˈweɪ wɪð/",
+    "top": [
+      "LAW"
+    ],
+    "col": [
+      "get away with a crime",
+      "get away with breaking the law",
+      "get away with tax fraud"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[get away with] [a crime/breaking a rule/stealing]",
+    "defn": "to commit a crime or break a rule without being caught or punished",
+    "syn": [
+      "escape punishment for",
+      "avoid being caught for",
+      "go unpunished for"
+    ],
+    "ex": [
+      "New speed cameras ensure reckless drivers cannot [get away with] breaking traffic laws.",
+      "The thief thought he could [get away with] stealing the jewels, but police caught him.",
+      "Strict border inspections stopped smugglers who had [got away with] illegal trade for years."
+    ]
+  },
+  {
+    "id": 429,
+    "w": "level off",
+    "level": "B1",
+    "ipa": "/ˈlevəl ɒf/",
+    "top": [
+      "DAT"
+    ],
+    "col": [
+      "prices level off",
+      "sales level off",
+      "growth begins to level off"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[sales/prices/numbers] [level off] (at [a figure])",
+    "defn": "to stop rising or falling and remain steady at a constant rate or value",
+    "syn": [
+      "become steady",
+      "stabilize",
+      "flatten out"
+    ],
+    "ex": [
+      "After rising sharply for three years, house prices finally began to [level off] last autumn.",
+      "The line graph shows that monthly website visits [levelled off] at roughly ten thousand.",
+      "Experts expect inflation to [level off] soon and stay stable around two percent."
+    ]
+  },
+  {
+    "id": 430,
+    "w": "in the long run",
+    "level": "B1",
+    "ipa": "/ɪn ðə lɒŋ rʌn/",
+    "top": [
+      "COH"
+    ],
+    "col": [
+      "pay off in the long run",
+      "save money in the long run",
+      "benefit in the long run"
+    ],
+    "pos": "phrase",
+    "pat": "[clause], [in the long run] / [in the long run], [clause]",
+    "defn": "over a long period of time in the future, rather than immediately",
+    "syn": [
+      "over time",
+      "eventually",
+      "in the future"
+    ],
+    "ex": [
+      "Buying a quality coat costs more today, yet it saves money [in the long run].",
+      "Studying a little every evening feels slow, but it builds stronger skills [in the long run].",
+      "Choosing cheaper materials seems smart now, though repairs cost much more [in the long run]."
+    ]
+  },
+  {
+    "id": 431,
+    "w": "on the other hand",
+    "level": "B1",
+    "ipa": "/ɒn ði ˈʌðə hænd/",
+    "top": [
+      "COH"
+    ],
+    "col": [
+      "on the other hand, some argue",
+      "online classes, on the other hand",
+      "on the other hand, critics say"
+    ],
+    "pos": "phrase",
+    "pat": "[statement]. [On the other hand], [contrasting statement]",
+    "defn": "used to introduce a contrasting point, opinion, or second side of an argument",
+    "syn": [
+      "by contrast",
+      "conversely",
+      "alternatively"
+    ],
+    "ex": [
+      "Working from home saves travel time; [on the other hand], it can feel quite lonely.",
+      "Public buses are affordable; private cars, [on the other hand], offer much greater flexibility.",
+      "City apartments are lively and central. [On the other hand], village homes are quieter."
+    ]
+  },
+  {
+    "id": 432,
+    "w": "hit the books",
+    "level": "B1",
+    "ipa": "/hɪt ðə bʊks/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "hit the books hard",
+      "time to hit the books",
+      "hit the books before finals"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[hit the books] [before an exam/tonight]",
+    "defn": "to begin studying very hard, especially when preparing for an important test or exam",
+    "syn": [
+      "study hard",
+      "revise intensely",
+      "cram for an exam"
+    ],
+    "ex": [
+      "My history exam is next Monday, so I really need to [hit the books] tonight.",
+      "After failing the practice quiz, Sarah spent the whole weekend [hitting the books] at the library.",
+      "Stop playing video games and [hit the books] if you want to pass this semester."
+    ]
+  },
+  {
+    "id": 433,
+    "w": "piece of cake",
+    "level": "B1",
+    "ipa": "/ˌpiːs əv ˈkeɪk/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "a total piece of cake",
+      "an absolute piece of cake",
+      "find the exam a piece of cake"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[the exam/homework] is a [piece of cake]",
+    "defn": "an academic task, test, or subject that is extremely easy to complete",
+    "syn": [
+      "very easy",
+      "a breeze",
+      "effortless"
+    ],
+    "ex": [
+      "After studying grammar all month, I found the English test a real [piece of cake].",
+      "Tom is brilliant at maths, so solving those algebra problems was a [piece of cake].",
+      "Everyone worried about the oral presentation, yet it turned out to be a [piece of cake]."
+    ]
+  },
+  {
+    "id": 434,
+    "w": "a breath of fresh air",
+    "level": "B1",
+    "ipa": "/ə ˌbreθ əv freʃ ˈeə/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "be a breath of fresh air",
+      "feel like a breath of fresh air",
+      "a welcome breath of fresh air"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[a green park/project] is [a breath of fresh air]",
+    "defn": "something refreshingly new and positive that improves an environment or replaces old, dull habits",
+    "syn": [
+      "a welcome change",
+      "something refreshing",
+      "a refreshing new start"
+    ],
+    "ex": [
+      "The new riverside park is [a breath of fresh air] in our crowded, polluted city.",
+      "After years of heavy smog, this solar project feels like [a breath of fresh air].",
+      "Her creative wildlife protection plan was [a breath of fresh air] for local nature lovers."
+    ]
+  },
+  {
+    "id": 435,
+    "w": "couch potato",
+    "level": "B1",
+    "ipa": "/ˈkaʊtʃ pəˌteɪtəʊ/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "become a couch potato",
+      "a lazy couch potato",
+      "turn into a couch potato"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[become/be] a [couch potato]",
+    "defn": "a lazy, inactive person who spends too much time sitting down watching television instead of exercising",
+    "syn": [
+      "inactive person",
+      "lazy person",
+      "sedentary person"
+    ],
+    "ex": [
+      "I stopped going to the gym and became a complete [couch potato] watching TV all day.",
+      "Doctors warn that sitting for hours turns healthy teenagers into unhealthy [couch potatoes].",
+      "Instead of being a [couch potato] this weekend, let's go jogging in the park."
+    ]
+  },
+  {
+    "id": 436,
+    "w": "under the weather",
+    "level": "B1",
+    "ipa": "/ˌʌndə ðə ˈweðə/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "feel under the weather",
+      "a bit under the weather",
+      "look under the weather"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[feel/look] a bit [under the weather]",
+    "defn": "feeling slightly ill, tired, or not as healthy as usual",
+    "syn": [
+      "feeling unwell",
+      "slightly ill",
+      "out of sorts"
+    ],
+    "ex": [
+      "I skipped my morning yoga class because I woke up feeling [under the weather].",
+      "You look a bit [under the weather] today, so drink warm tea and get some rest.",
+      "Liam stayed home from football training because a bad cold left him [under the weather]."
+    ]
+  },
+  {
+    "id": 437,
+    "w": "pull the plug",
+    "level": "B1",
+    "ipa": "/ˌpʊl ðə ˈplʌɡ/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "pull the plug on a project",
+      "decide to pull the plug",
+      "threaten to pull the plug"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[pull the plug] on [an app/project/experiment]",
+    "defn": "to suddenly stop supporting, funding, or running a project, system, or service",
+    "syn": [
+      "shut down",
+      "cancel suddenly",
+      "end funding for"
+    ],
+    "ex": [
+      "The tech company decided to [pull the plug] on its buggy messaging app after low downloads.",
+      "When the lab experiment ran out of money, the university [pulled the plug] on it.",
+      "If this new electric car fails safety tests, investors will quickly [pull the plug]."
+    ]
+  },
+  {
+    "id": 438,
+    "w": "call it a day",
+    "level": "B1",
+    "ipa": "/ˌkɔːl ɪt ə ˈdeɪ/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "decide to call it a day",
+      "time to call it a day",
+      "call it a day early"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[decide to/let's] [call it a day]",
+    "defn": "to decide to stop working on a task or job for the rest of the day",
+    "syn": [
+      "stop working",
+      "finish for the day",
+      "wrap up work"
+    ],
+    "ex": [
+      "We have finished all the client reports, so let's [call it a day] and go home.",
+      "After ten busy hours at the office, the exhausted manager finally [called it a day].",
+      "Our warehouse shift is nearly over, so let's [call it a day] and lock up."
+    ]
+  },
+  {
+    "id": 439,
+    "w": "on the same page",
+    "level": "B1",
+    "ipa": "/ɒn ðə ˌseɪm ˈpeɪdʒ/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "get on the same page",
+      "be on the same page",
+      "keep everyone on the same page"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[be/get] [on the same page] [about a project]",
+    "defn": "sharing the same understanding, goals, or agreement about a plan or work task",
+    "syn": [
+      "in agreement",
+      "thinking alike",
+      "aligned"
+    ],
+    "ex": [
+      "Let's hold a quick team meeting so everyone is [on the same page] about the deadline.",
+      "Before signing the contract, both managers checked that they were [on the same page].",
+      "Clear emails help remote workers stay [on the same page] during busy company projects."
+    ]
+  },
+  {
+    "id": 440,
+    "w": "break the ice",
+    "level": "B1",
+    "ipa": "/ˌbreɪk ði ˈaɪs/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "help break the ice",
+      "tell a joke to break the ice",
+      "break the ice at a party"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[tell a joke/play a game] to [break the ice]",
+    "defn": "to say or do something friendly to make people feel relaxed in an awkward social situation",
+    "syn": [
+      "ease tension",
+      "start a friendly chat",
+      "make people comfortable"
+    ],
+    "ex": [
+      "The host played a fun group game to [break the ice] among the shy new neighbours.",
+      "Everyone stood silently in the community hall until Maya told a joke and [broke the ice].",
+      "Asking simple questions about hobbies is an easy way to [break the ice] with strangers."
+    ]
+  },
+  {
+    "id": 441,
+    "w": "lend a hand",
+    "level": "B1",
+    "ipa": "/ˌlend ə ˈhænd/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "gladly lend a hand",
+      "lend a hand to neighbours",
+      "always ready to lend a hand"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[lend a hand] [with a task/to a neighbour]",
+    "defn": "to help someone willingly with a task, problem, or community activity",
+    "syn": [
+      "help out",
+      "assist someone",
+      "give support"
+    ],
+    "ex": [
+      "Many local volunteers came to [lend a hand] when our elderly neighbour moved house.",
+      "After the storm damaged several homes, kind residents immediately [lent a hand] with the cleanup.",
+      "Could you [lend a hand] at the charity food bank this Saturday morning?"
+    ]
+  },
+  {
+    "id": 442,
+    "w": "spread the word",
+    "level": "B1",
+    "ipa": "/ˌspred ðə ˈwɜːd/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "help spread the word",
+      "spread the word online",
+      "spread the word quickly"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[spread the word] [about an event/online]",
+    "defn": "to share news, information, or a message widely so that many people hear about it",
+    "syn": [
+      "share the news",
+      "publicise widely",
+      "tell everyone"
+    ],
+    "ex": [
+      "Please share this video on social media to help us [spread the word] about the concert.",
+      "Her popular blog is [spreading the word] about online safety to thousands of readers.",
+      "The journalists used short posts and emails to [spread the word] before the live broadcast."
+    ]
+  },
+  {
+    "id": 443,
+    "w": "get the wrong end of the stick",
+    "level": "B1",
+    "ipa": "/ˌɡet ðə rɒŋ end əv ðə ˈstɪk/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "completely get the wrong end of the stick",
+      "easily get the wrong end of the stick",
+      "never get the wrong end of the stick"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[completely/easily] [get the wrong end of the stick]",
+    "defn": "to completely misunderstand a message, comment, or conversation",
+    "syn": [
+      "misunderstand completely",
+      "get the wrong idea",
+      "misinterpret"
+    ],
+    "ex": [
+      "My hurried voicemail was unclear, so Anna completely [got the wrong end of the stick].",
+      "Short text messages often make readers [get the wrong end of the stick] very easily.",
+      "Please listen to the full interview so you won't [get the wrong end of the stick]."
+    ]
+  },
+  {
+    "id": 444,
+    "w": "once in a blue moon",
+    "level": "B1",
+    "ipa": "/ˌwʌns ɪn ə bluː ˈmuːn/",
+    "top": [
+      "CUL"
+    ],
+    "col": [
+      "travel once in a blue moon",
+      "happen once in a blue moon",
+      "only once in a blue moon"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[travel/happen] [once in a blue moon]",
+    "defn": "very rarely; happening only after a very long period of time",
+    "syn": [
+      "very rarely",
+      "hardly ever",
+      "almost never"
+    ],
+    "ex": [
+      "Because international flights are so expensive, my family travels abroad only [once in a blue moon].",
+      "This historic village festival happens [once in a blue moon], attracting tourists from all over Europe.",
+      "We live far from the coast, so we visit seaside resorts [once in a blue moon]."
+    ]
+  },
+  {
+    "id": 445,
+    "w": "cost an arm and a leg",
+    "level": "B1",
+    "ipa": "/ˌkɒst ən ɑːm ənd ə ˈleɡ/",
+    "top": [
+      "CUL"
+    ],
+    "col": [
+      "cost an arm and a leg to visit",
+      "tickets cost an arm and a leg",
+      "almost cost an arm and a leg"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[flights/hotels] [cost an arm and a leg]",
+    "defn": "to be extremely expensive, especially for trips, accommodation, or cultural experiences",
+    "syn": [
+      "be extremely expensive",
+      "cost a fortune",
+      "be very pricey"
+    ],
+    "ex": [
+      "Booking a luxury hotel near the beach during summer can [cost an arm and a leg].",
+      "Last summer, our direct flights to Tokyo [cost an arm and a leg], draining our savings.",
+      "Eating inside famous tourist attractions usually [costs an arm and a leg] compared to local cafés."
+    ]
+  },
+  {
+    "id": 446,
+    "w": "catch the eye",
+    "level": "B1",
+    "ipa": "/ˌkætʃ ði ˈaɪ/",
+    "top": [
+      "ART"
+    ],
+    "col": [
+      "immediately catch the eye",
+      "catch the eye of visitors",
+      "designed to catch the eye"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[a bold design/painting] will [catch the eye]",
+    "defn": "to attract someone's attention immediately because of striking colour, design, or beauty",
+    "syn": [
+      "attract attention",
+      "stand out",
+      "grab attention"
+    ],
+    "ex": [
+      "The museum's bright golden dome immediately [catches the eye] from across the city square.",
+      "Bold red brush strokes helped the young painter's portrait [catch the eye] of gallery visitors.",
+      "That modern glass skyscraper really [caught the eye] of every architecture student on our tour."
+    ]
+  },
+  {
+    "id": 447,
+    "w": "behind bars",
+    "level": "B1",
+    "ipa": "/bɪˌhaɪnd ˈbɑːz/",
+    "top": [
+      "LAW"
+    ],
+    "col": [
+      "put criminals behind bars",
+      "spend years behind bars",
+      "end up behind bars"
+    ],
+    "pos": "idiom (informal)",
+    "pat": "[spend years/put someone] [behind bars]",
+    "defn": "kept inside a prison as legal punishment for committing a crime",
+    "syn": [
+      "in prison",
+      "in jail",
+      "imprisoned"
+    ],
+    "ex": [
+      "The court found the thief guilty, so he will spend five years [behind bars].",
+      "Police officers worked hard for months to put the dangerous bank robbers [behind bars].",
+      "Strict new fraud laws ensure that dishonest officials end up [behind bars]."
+    ]
   }
 ]

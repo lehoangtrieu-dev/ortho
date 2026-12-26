@@ -116,7 +116,7 @@ export default function Input({
         maxLength={maxLength}
         disabled={status !== "unanswered"}
         style={{ width: `${charCount}ch` }}
-        className={`relative z-10 bg-transparent align-baseline outline-none caret-transparent h-lh ${
+        className={`relative z-10 max-w-full bg-transparent align-baseline outline-none caret-transparent h-lh ${
           status === "incorrect" ? "line-through" : ""
         }`}
         placeholder={placeholder}

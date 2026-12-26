@@ -7781,5 +7781,545 @@
       "Police officers must follow legal rules [correctly] when stopping a driver.",
       "Every officer must apply the traffic law [correctly] without making mistakes."
     ]
+  },
+  {
+    "id": 289,
+    "w": "look up",
+    "level": "A2",
+    "ipa": "/lʊk ʌp/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "look up a word",
+      "look up the meaning",
+      "look up information"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[look up] [a word/information] in [a dictionary/book]",
+    "defn": "To search for information, such as a word or fact, in a dictionary or online.",
+    "syn": [
+      "search for",
+      "check",
+      "find"
+    ],
+    "ex": [
+      "Students often [look up] new English words in a dictionary during class.",
+      "Please [look up] the spelling of this science term in your textbook.",
+      "Maria [looked up] the history dates online to finish her school project."
+    ]
+  },
+  {
+    "id": 290,
+    "w": "hand in",
+    "level": "A2",
+    "ipa": "/hænd ɪn/",
+    "top": [
+      "EDU"
+    ],
+    "col": [
+      "hand in homework",
+      "hand in an essay",
+      "hand in a test"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[hand in] [homework/an essay] to [the teacher]",
+    "defn": "To give a piece of schoolwork or an assignment to a teacher.",
+    "syn": [
+      "submit",
+      "turn in",
+      "give in"
+    ],
+    "ex": [
+      "Every student must [hand in] their maths homework before Friday morning.",
+      "Please [hand in] your completed exam papers when the classroom bell rings.",
+      "Tom [handed in] his English essay to the teacher right on time."
+    ]
+  },
+  {
+    "id": 291,
+    "w": "cut down",
+    "level": "A2",
+    "ipa": "/kʌt daʊn/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "cut down trees",
+      "cut down a forest",
+      "cut down old wood"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[cut down] [trees/a forest]",
+    "defn": "To make a tree or plant fall to the ground by sawing or chopping it.",
+    "syn": [
+      "chop down",
+      "fell",
+      "clear"
+    ],
+    "ex": [
+      "People should not [cut down] healthy trees in this protected national forest.",
+      "Workers had to [cut down] the dead oak tree after the big storm.",
+      "Local builders are [cutting down] too many green trees near the river."
+    ]
+  },
+  {
+    "id": 292,
+    "w": "pick up",
+    "level": "A2",
+    "ipa": "/pɪk ʌp/",
+    "top": [
+      "ENV"
+    ],
+    "col": [
+      "pick up litter",
+      "pick up plastic bottles",
+      "pick up rubbish"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[pick up] [litter/rubbish] from [the beach/ground]",
+    "defn": "To lift rubbish or natural objects from the ground using your hands.",
+    "syn": [
+      "collect",
+      "lift up",
+      "gather"
+    ],
+    "ex": [
+      "Volunteers meet every Sunday to [pick up] plastic litter on the beach.",
+      "Please [pick up] your empty bottles and put them in the park bin.",
+      "The hikers [picked up] old cans from the forest path to protect nature."
+    ]
+  },
+  {
+    "id": 293,
+    "w": "wake up",
+    "level": "A2",
+    "ipa": "/weɪk ʌp/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "wake up early",
+      "wake up feeling rested",
+      "wake up at six"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[wake up] [early/feeling tired]",
+    "defn": "To stop sleeping and become conscious, especially in the morning.",
+    "syn": [
+      "awake",
+      "get up",
+      "stop sleeping"
+    ],
+    "ex": [
+      "Doctors say adults should sleep eight hours and [wake up] feeling fresh.",
+      "I always [wake up] at six o'clock for my morning run in summer.",
+      "After a good night's sleep, Anna [woke up] with lots of healthy energy."
+    ]
+  },
+  {
+    "id": 294,
+    "w": "work out",
+    "level": "A2",
+    "ipa": "/wɜːk aʊt/",
+    "top": [
+      "HEA"
+    ],
+    "col": [
+      "work out at the gym",
+      "work out regularly",
+      "work out every morning"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[work out] [at the gym/three times a week]",
+    "defn": "To do physical exercise to keep your body fit and strong.",
+    "syn": [
+      "exercise",
+      "train",
+      "keep fit"
+    ],
+    "ex": [
+      "Many people [work out] at the local gym three times a week.",
+      "You do not need heavy machines to [work out] well at home.",
+      "David [worked out] for forty minutes and then drank lots of cold water."
+    ]
+  },
+  {
+    "id": 295,
+    "w": "turn on",
+    "level": "A2",
+    "ipa": "/tɜːn ɒn/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "turn on a computer",
+      "turn on the screen",
+      "turn on a phone"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[turn on] [a computer/device/light]",
+    "defn": "To start a machine, light, or electronic device by pressing a button or switch.",
+    "syn": [
+      "switch on",
+      "start up",
+      "power on"
+    ],
+    "ex": [
+      "Press this green power button to [turn on] the new laptop computer.",
+      "Please [turn on] the lab microscope before we study the tiny plant cells.",
+      "Sam [turned on] his tablet to check the latest software update."
+    ]
+  },
+  {
+    "id": 296,
+    "w": "turn off",
+    "level": "A2",
+    "ipa": "/tɜːn ɒf/",
+    "top": [
+      "TEC"
+    ],
+    "col": [
+      "turn off a computer",
+      "turn off your phone",
+      "turn off the power"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[turn off] [a device/computer/machine]",
+    "defn": "To stop a machine, light, or electronic device using a button or switch.",
+    "syn": [
+      "switch off",
+      "shut down",
+      "power off"
+    ],
+    "ex": [
+      "Always [turn off] the office printer at night to save electric power.",
+      "Remember to [turn off] your mobile phone before entering the science lab.",
+      "Maya [turned off] her desktop computer when the software test finished."
+    ]
+  },
+  {
+    "id": 297,
+    "w": "fill out",
+    "level": "A2",
+    "ipa": "/fɪl aʊt/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "fill out a form",
+      "fill out an application",
+      "fill out details"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[fill out] [a form/job application]",
+    "defn": "To write all the required information in the empty spaces of an official form.",
+    "syn": [
+      "complete",
+      "fill in",
+      "write out"
+    ],
+    "ex": [
+      "Every job applicant must [fill out] this form with their work history.",
+      "Please [fill out] your bank details so the company can pay you.",
+      "Ben [filled out] the online order form for the new office supplies."
+    ]
+  },
+  {
+    "id": 298,
+    "w": "give up",
+    "level": "A2",
+    "ipa": "/ɡɪv ʌp/",
+    "top": [
+      "BUS"
+    ],
+    "col": [
+      "give up a job",
+      "give up a project",
+      "never give up"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[give up] [trying/a job/a business]",
+    "defn": "To stop trying to do something difficult or leave a job or business plan.",
+    "syn": [
+      "quit",
+      "stop trying",
+      "abandon"
+    ],
+    "ex": [
+      "Our sales team worked hard and did not [give up] during slow months.",
+      "Lisa decided to [give up] her office job and open a small bakery.",
+      "The young manager almost [gave up] when his first small business lost money."
+    ]
+  },
+  {
+    "id": 299,
+    "w": "grow up",
+    "level": "A2",
+    "ipa": "/ɡrəʊ ʌp/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "grow up in a city",
+      "grow up in a family",
+      "grow up fast"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[grow up] in [a town/community/family]",
+    "defn": "To gradually change from a child into an adult in a particular place or community.",
+    "syn": [
+      "mature",
+      "become an adult",
+      "be raised"
+    ],
+    "ex": [
+      "Many children today [grow up] in busy cities with neighbours from different countries.",
+      "Safe parks and good schools help young people [grow up] happily together.",
+      "My grandmother [grew up] in a small farming village with a close community."
+    ]
+  },
+  {
+    "id": 300,
+    "w": "get along",
+    "level": "A2",
+    "ipa": "/ɡet əˈlɒŋ/",
+    "top": [
+      "SOC"
+    ],
+    "col": [
+      "get along with neighbours",
+      "get along well",
+      "get along together"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[get along] (well) with [someone/neighbours]",
+    "defn": "To have a friendly and peaceful relationship with other people.",
+    "syn": [
+      "be friendly",
+      "get on",
+      "have a good relationship"
+    ],
+    "ex": [
+      "People from different countries [get along] very well in our local town.",
+      "Community dinners help old and young neighbours [get along] with each other.",
+      "The two new flatmates [got along] well because they shared similar daily habits."
+    ]
+  },
+  {
+    "id": 301,
+    "w": "find out",
+    "level": "A2",
+    "ipa": "/faɪnd aʊt/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "find out the news",
+      "find out the truth",
+      "find out more"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[find out] [the news/about something]",
+    "defn": "To discover a fact or piece of news by asking, reading, or listening.",
+    "syn": [
+      "discover",
+      "learn",
+      "hear about"
+    ],
+    "ex": [
+      "Readers visit our news website every morning to [find out] what happened overnight.",
+      "Listen to the radio broadcast to [find out] the latest local traffic news.",
+      "The journalist [found out] the real story after talking to three local people."
+    ]
+  },
+  {
+    "id": 302,
+    "w": "call back",
+    "level": "A2",
+    "ipa": "/kɔːl bæk/",
+    "top": [
+      "COM"
+    ],
+    "col": [
+      "call back later",
+      "call back soon",
+      "call back a friend"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[call back] [later/in ten minutes]",
+    "defn": "To telephone someone again, or to return a phone call that you missed.",
+    "syn": [
+      "ring back",
+      "phone back",
+      "return a call"
+    ],
+    "ex": [
+      "I missed your phone message, so I will [call back] in five minutes.",
+      "Please leave your phone number, and our radio host will [call back] soon.",
+      "Sara was busy on another line, so she [called back] after lunch."
+    ]
+  },
+  {
+    "id": 303,
+    "w": "check in",
+    "level": "A2",
+    "ipa": "/tʃek ɪn/",
+    "top": [
+      "CUL"
+    ],
+    "col": [
+      "check in at a hotel",
+      "check in online",
+      "check in for a flight"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[check in] at [the airport/hotel desk]",
+    "defn": "To show your ticket or passport when you arrive at a hotel or airport.",
+    "syn": [
+      "register",
+      "sign in",
+      "arrive"
+    ],
+    "ex": [
+      "Tourists can [check in] at the hotel front desk after two o'clock.",
+      "Passengers must [check in] two hours early for international flights at this airport.",
+      "We [checked in] at the hotel early and left our heavy bags."
+    ]
+  },
+  {
+    "id": 304,
+    "w": "set off",
+    "level": "A2",
+    "ipa": "/set ɒf/",
+    "top": [
+      "CUL"
+    ],
+    "col": [
+      "set off early",
+      "set off on a trip",
+      "set off for the coast"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[set off] (early) on [a journey/trip]",
+    "defn": "To begin a journey or trip, especially early in the day.",
+    "syn": [
+      "leave",
+      "depart",
+      "start a journey"
+    ],
+    "ex": [
+      "Our tour bus will [set off] at seven o'clock for the ancient temple.",
+      "Many travellers [set off] before sunrise to avoid heavy holiday traffic.",
+      "We are [setting off] for Paris tomorrow morning on the early train."
+    ]
+  },
+  {
+    "id": 305,
+    "w": "put up",
+    "level": "A2",
+    "ipa": "/pʊt ʌp/",
+    "top": [
+      "ART"
+    ],
+    "col": [
+      "put up a painting",
+      "put up a statue",
+      "put up a building"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[put up] [a painting/poster/building]",
+    "defn": "To build a structure or hang artwork and posters on a wall.",
+    "syn": [
+      "hang up",
+      "erect",
+      "build"
+    ],
+    "ex": [
+      "Gallery staff will [put up] twenty colourful paintings for the weekend art show.",
+      "Builders plan to [put up] a modern glass museum in the city square.",
+      "The museum team is [putting up] large art posters on the white walls."
+    ]
+  },
+  {
+    "id": 306,
+    "w": "set up",
+    "level": "A2",
+    "ipa": "/set ʌp/",
+    "top": [
+      "ART"
+    ],
+    "col": [
+      "set up an exhibition",
+      "set up a gallery",
+      "set up a studio"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[set up] [an exhibition/art studio/stage]",
+    "defn": "To arrange equipment, displays, or an art exhibition so it is ready to use.",
+    "syn": [
+      "arrange",
+      "prepare",
+      "organize"
+    ],
+    "ex": [
+      "The artists need two days to [set up] their sculptures in the hall.",
+      "Let us [set up] the bright gallery lights before the art visitors arrive.",
+      "Clara is [setting up] a small pottery studio in an old brick building."
+    ]
+  },
+  {
+    "id": 307,
+    "w": "break into",
+    "level": "A2",
+    "ipa": "/breɪk ˈɪntuː/",
+    "top": [
+      "LAW"
+    ],
+    "col": [
+      "break into a house",
+      "break into a shop",
+      "break into a car"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[break into] [a house/shop/building]",
+    "defn": "To enter a building or car illegally by using force, usually to steal something.",
+    "syn": [
+      "burgle",
+      "force entry into",
+      "enter illegally"
+    ],
+    "ex": [
+      "Thieves tried to [break into] the jewellery shop through a back window.",
+      "Strong locks and police patrols help stop criminals who [break into] homes.",
+      "Someone [broke into] the parked car last night and stole a laptop bag."
+    ]
+  },
+  {
+    "id": 308,
+    "w": "watch out",
+    "level": "A2",
+    "ipa": "/wɒtʃ aʊt/",
+    "top": [
+      "LAW"
+    ],
+    "col": [
+      "watch out for thieves",
+      "watch out for traffic",
+      "watch out carefully"
+    ],
+    "pos": "phrasal verb",
+    "pat": "[watch out] (for [danger/thieves/scams])",
+    "defn": "To be careful and stay alert for danger, crime, or safety hazards.",
+    "syn": [
+      "be careful",
+      "look out",
+      "stay alert"
+    ],
+    "ex": [
+      "Police warned shoppers to [watch out] for pickpockets in the crowded market.",
+      "Drivers must [watch out] for cyclists to follow the new road safety law.",
+      "Security guards always [watch out] for danger outside the main government building."
+    ]
   }
 ]
