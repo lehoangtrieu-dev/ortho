@@ -122,9 +122,6 @@ export const SpeakingShowcaseSection = ({ onStartSpeaking }: Props) => {
           {/* Left: Pitch + Parts + CTA */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-3">
-              <span className="text-[10px] uppercase tracking-widest text-blue-950/45">
-                IELTS Speaking
-              </span>
               <h2
                 id="speaking-showcase-heading"
                 className="font-sans font-black text-4xl sm:text-5xl tracking-tight uppercase leading-[0.9] text-blue-950"

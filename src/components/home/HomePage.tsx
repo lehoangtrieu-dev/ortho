@@ -8,6 +8,7 @@ import { StudyHubBar } from "./StudyHubBar";
 import { EditorialNavyBand } from "./EditorialNavyBand";
 import { TopicMatrixSection } from "./TopicMatrixSection";
 import { SpeakingShowcaseSection } from "./SpeakingShowcaseSection";
+import { SpellingShowcaseSection } from "./SpellingShowcaseSection";
 
 interface Props {
   summary: HomeSummary;
@@ -15,6 +16,7 @@ interface Props {
   sessionTotalCount: number;
   onStartSession: () => void;
   onStartSpeaking: () => void;
+  onStartSpelling: () => void;
   onOpenSettings: () => void;
   onScrollTop: () => void;
 }
@@ -27,6 +29,7 @@ export const HomePage = ({
   sessionTotalCount,
   onStartSession,
   onStartSpeaking,
+  onStartSpelling,
   onOpenSettings,
   onScrollTop,
 }: Props) => {
@@ -125,6 +128,14 @@ export const HomePage = ({
         {/* IELTS Speaking Showcase */}
         <SpeakingShowcaseSection onStartSpeaking={onStartSpeaking} />
 
+        {/* Spelling Bee Showcase */}
+        <SpellingShowcaseSection
+          entries={corpus.entries}
+          activeLevels={summary.activeLevels}
+          seed={visitSeed}
+          onStartSpelling={onStartSpelling}
+        />
+
         {/* Minimal Closing CTA */}
         <section
           aria-labelledby="closing-cta-heading"
@@ -141,6 +152,14 @@ export const HomePage = ({
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
+                onClick={onStartSpelling}
+                className="w-fit min-h-11 px-5 py-3 rounded-md text-xs uppercase tracking-widest border border-blue-300/30 text-white hover:bg-white/10 transition-all cursor-pointer inline-flex items-center gap-2 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
+              >
+                <span>Spelling</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={onStartSpeaking}
                 className="w-fit min-h-11 px-5 py-3 rounded-md text-xs uppercase tracking-widest border border-blue-300/30 text-white hover:bg-white/10 transition-all cursor-pointer inline-flex items-center gap-2 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
               >
@@ -152,7 +171,7 @@ export const HomePage = ({
                 onClick={onStartSession}
                 className="w-fit min-h-11 px-6 py-3 rounded-md text-xs uppercase tracking-widest bg-white text-blue-950 font-bold hover:bg-blue-50 transition-all cursor-pointer inline-flex items-center gap-2.5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
               >
-                <span>{primaryCtaLabel}</span>
+                <span>Vocab</span>
                 <ArrowRight size={15} aria-hidden="true" />
               </button>
             </div>
