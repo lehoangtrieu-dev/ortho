@@ -1,7 +1,8 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Heart } from "lucide-react";
 import { StatusPill } from "./StatusPill";
 import { AccountMenu } from "./AccountMenu";
 import type { AppMode, CardProgress, SpeakingPart } from "../types";
+import { SPELL_MAX_LIVES } from "../hooks/useSpellSession";
 
 export type AppView = "home" | "study" | "settings";
 
@@ -15,6 +16,10 @@ interface Props {
   speakingPart: SpeakingPart;
   speakingProgress?: string;
   speakingTopic?: string;
+  spellScore?: number;
+  spellBest?: number;
+  spellLivesLeft?: number;
+  spellActive?: boolean;
   completedIds: string[];
   totalVocab: number;
   cardProgress?: CardProgress;
@@ -33,6 +38,10 @@ export const Navbar = ({
   speakingPart,
   speakingProgress,
   speakingTopic,
+  spellScore = 0,
+  spellBest = 0,
+  spellLivesLeft = SPELL_MAX_LIVES,
+  spellActive = false,
   completedIds,
   totalVocab,
   cardProgress,
@@ -68,8 +77,14 @@ export const Navbar = ({
               aria-label="Study mode"
               className="inline-flex items-center rounded-md border border-blue-950/15 bg-blue-950/3 p-0.5"
             >
-              {(["vocab", "speaking"] as AppMode[]).map((item) => {
+              {(["vocab", "speaking", "spell"] as AppMode[]).map((item) => {
                 const active = view === "study" && mode === item;
+                const label =
+                  item === "vocab"
+                    ? "Vocab"
+                    : item === "speaking"
+                      ? "Speaking"
+                      : "Spelling";
                 return (
                   <button
                     key={item}
@@ -82,7 +97,7 @@ export const Navbar = ({
                         : "text-blue-950/55 hover:text-blue-950"
                     }`}
                   >
-                    {item === "vocab" ? "Vocab" : "Speaking"}
+                    {label}
                   </button>
                 );
               })}
@@ -147,6 +162,37 @@ export const Navbar = ({
                   </span>
                 </>
               )}
+            </div>
+          )}
+
+          {view === "study" && mode === "spell" && spellActive && (
+            <div className="col-span-2 flex items-center justify-center gap-3 sm:gap-4 sm:flex-1 order-3 sm:order-2 pt-3 sm:pt-0 border-t border-blue-950/5 sm:border-t-0 text-[10px] sm:text-xs uppercase tracking-widest text-blue-950/60 tabular-nums">
+              <span>
+                Streak{" "}
+                <strong className="text-blue-950 font-bold">{spellScore}</strong>
+              </span>
+              <span className="text-blue-950/20">•</span>
+              <span>
+                Best{" "}
+                <strong className="text-blue-950 font-bold">{spellBest}</strong>
+              </span>
+              <span className="hidden sm:inline text-blue-950/20">•</span>
+              <span
+                className="hidden sm:inline-flex items-center gap-1"
+                aria-label={`${spellLivesLeft} of ${SPELL_MAX_LIVES} lives remaining`}
+              >
+                {Array.from({ length: SPELL_MAX_LIVES }, (_, i) => (
+                  <Heart
+                    key={i}
+                    size={12}
+                    className={
+                      i < spellLivesLeft
+                        ? "text-rose-500 fill-rose-500"
+                        : "text-blue-950/15"
+                    }
+                  />
+                ))}
+              </span>
             </div>
           )}
         </div>

@@ -115,6 +115,10 @@ export default function Input({
         onFocus={() => setIsFocused(true)}
         maxLength={maxLength}
         disabled={status !== "unanswered"}
+        spellCheck={false}
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="off"
         style={{ width: `${charCount}ch` }}
         className={`relative z-10 max-w-full bg-transparent align-baseline outline-none caret-transparent h-lh ${
           status === "incorrect" ? "line-through" : ""

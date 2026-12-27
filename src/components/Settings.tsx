@@ -23,7 +23,6 @@ import {
 } from "../lib/supertonic";
 import {
   FALLBACK_GEMINI_MODELS,
-  type AppMode,
   type CEFRLevel,
   type GeminiModelOption,
 } from "../types";
@@ -38,23 +37,25 @@ import {
   Loader2,
 } from "lucide-react";
 
+type SettingsTab = "vocab" | "speaking";
+
 const CEFR_LEVELS: CEFRLevel[] = ["A1", "A2", "B1", "B2", "C1"];
 const SPEECH_RATES = [0.85, 0.95, 1.0, 1.1];
-const TABS: { id: AppMode; label: string }[] = [
+const TABS: { id: SettingsTab; label: string }[] = [
   { id: "vocab", label: "Vocab" },
   { id: "speaking", label: "Speaking" },
 ];
 
 interface Props {
-  initialTab?: AppMode;
+  initialTab?: SettingsTab;
   onClose: () => void;
 }
 
 export const Settings = ({ initialTab = "vocab", onClose }: Props) => {
-  const [activeTab, setActiveTab] = useState<AppMode>(initialTab);
+  const [activeTab, setActiveTab] = useState<SettingsTab>(initialTab);
   const [isSubmit, setIsSubmit] = useState(false);
 
-  const tabRefs = useRef<Record<AppMode, HTMLButtonElement | null>>({
+  const tabRefs = useRef<Record<SettingsTab, HTMLButtonElement | null>>({
     vocab: null,
     speaking: null,
   });

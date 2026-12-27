@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, cubicBezier, MotionConfig } from "framer-motion";
 import { useQuizSession } from "./hooks/useQuizSession";
 import { useSpeakingSession } from "./hooks/useSpeakingSession";
+import { useSpellSession } from "./hooks/useSpellSession";
 import {
   useHomeSummary,
   hasSavedProgressSync,
@@ -20,6 +21,7 @@ import { CompletionScreen } from "./components/CompletionScreen";
 import { FillInTheBlank } from "./components/FillInTheBlank";
 import { DragAndDrop } from "./components/DragAndDrop";
 import { SpeakingMode } from "./components/SpeakingMode";
+import { SpellMode } from "./components/SpellMode";
 import { WordHeader } from "./components/WordHeader";
 import { ExampleList } from "./components/ExampleList";
 import { TagGroup } from "./components/TagGroup";
@@ -32,9 +34,9 @@ const MODE_STORAGE_KEY = "ortho_app_mode";
 
 function getInitialMode(): AppMode {
   try {
-    return localStorage.getItem(MODE_STORAGE_KEY) === "speaking"
-      ? "speaking"
-      : "vocab";
+    const saved = localStorage.getItem(MODE_STORAGE_KEY);
+    if (saved === "speaking" || saved === "spell") return saved;
+    return "vocab";
   } catch {
     return "vocab";
   }
@@ -81,8 +83,14 @@ export const App = () => {
   const speakingSession = useSpeakingSession();
   const { backToSetup } = speakingSession;
 
+  const spellSession = useSpellSession(view === "study" && mode === "spell");
+  const { resetSession: resetSpellSession, refreshLevels: refreshSpellLevels } =
+    spellSession;
+
   const isSpeakingActive =
     speakingSession.phase !== "setup" && speakingSession.phase !== "review";
+  const isSpellActive =
+    spellSession.phase === "playing" || spellSession.phase === "feedback";
 
   const isSettings = view === "settings";
   const isLearning =
@@ -100,6 +108,8 @@ export const App = () => {
       document.title = "Settings · ortho.";
     } else if (mode === "speaking") {
       document.title = "Speaking · ortho.";
+    } else if (mode === "spell") {
+      document.title = "Spelling · ortho.";
     } else {
       document.title = "Study · ortho.";
     }
@@ -140,12 +150,13 @@ export const App = () => {
           if (nextBool) {
             setActiveBumperId(null);
             if (mode === "speaking" && isSpeakingActive) backToSetup();
+            if (mode === "spell") resetSpellSession();
             return "settings";
           }
           return "study";
         });
       },
-      [mode, isSpeakingActive, backToSetup],
+      [mode, isSpeakingActive, backToSetup, resetSpellSession],
     );
 
   const handleGoHome = useCallback(() => {
@@ -156,14 +167,20 @@ export const App = () => {
     if (mode === "speaking") {
       backToSetup();
     }
+    if (mode === "spell") {
+      resetSpellSession();
+    }
     setActiveBumperId(null);
     setSummarySyncKey((k) => k + 1);
     setView("home");
-  }, [view, mode, backToSetup]);
+  }, [view, mode, backToSetup, resetSpellSession]);
 
   const handleStartStudy = useCallback(() => {
     if (mode === "speaking") {
       backToSetup();
+    }
+    if (mode === "spell") {
+      resetSpellSession();
     }
     setMode("vocab");
     persistMode("vocab");
@@ -172,12 +189,15 @@ export const App = () => {
       setActiveBumperId((id) => (id ?? 0) + 1);
     }
     setView("study");
-  }, [mode, backToSetup, hasLaunchedStudy, completedIds.length]);
+  }, [mode, backToSetup, resetSpellSession, hasLaunchedStudy, completedIds.length]);
 
   const handleModeChange = useCallback(
     (nextMode: AppMode) => {
       if (mode === "speaking") {
         backToSetup();
+      }
+      if (mode === "spell") {
+        resetSpellSession();
       }
       setMode(nextMode);
       persistMode(nextMode);
@@ -187,13 +207,25 @@ export const App = () => {
           setHasLaunchedStudy(true);
           setActiveBumperId((id) => (id ?? 0) + 1);
         }
-      } else if (nextMode === "speaking") {
+      } else if (nextMode !== "vocab") {
         setActiveBumperId(null);
+      }
+
+      if (nextMode === "spell") {
+        refreshSpellLevels();
       }
 
       setView("study");
     },
-    [mode, view, backToSetup, hasLaunchedStudy, completedIds.length],
+    [
+      mode,
+      view,
+      backToSetup,
+      resetSpellSession,
+      refreshSpellLevels,
+      hasLaunchedStudy,
+      completedIds.length,
+    ],
   );
 
   const handleOpenSettings = useCallback(() => {
@@ -201,8 +233,11 @@ export const App = () => {
     if (mode === "speaking" && isSpeakingActive) {
       backToSetup();
     }
+    if (mode === "spell") {
+      resetSpellSession();
+    }
     setView("settings");
-  }, [mode, isSpeakingActive, backToSetup]);
+  }, [mode, isSpeakingActive, backToSetup, resetSpellSession]);
 
   const handleScrollHomeTop = useCallback(() => {
     homeScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
@@ -221,10 +256,15 @@ export const App = () => {
 
   const speakingStage = isSpeakingActive ? "active" : speakingSession.phase;
 
+  const spellStage =
+    spellSession.phase === "gameover" ? "gameover" : "active";
+
   const animationKey =
     mode === "speaking"
       ? `speaking-${view}-${speakingStage}`
-      : `vocab-${view}-${isLoading}-${status}`;
+      : mode === "spell"
+        ? `spell-${view}-${spellStage}`
+        : `vocab-${view}-${isLoading}-${status}`;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -248,6 +288,10 @@ export const App = () => {
           speakingPart={speakingSession.part}
           speakingProgress={speakingProgress}
           speakingTopic={speakingTopic}
+          spellScore={spellSession.score}
+          spellBest={spellSession.best}
+          spellLivesLeft={spellSession.livesLeft}
+          spellActive={isSpellActive}
           completedIds={completedIds}
           totalVocab={vocab?.length || 1}
           cardProgress={cardProgress}
@@ -292,12 +336,14 @@ export const App = () => {
             <div className="my-auto w-full flex flex-col items-center text-xl sm:text-3xl">
               {isSettings ? (
                 <Settings
-                  initialTab={mode}
+                  initialTab={mode === "speaking" ? "speaking" : "vocab"}
                   onClose={() => {
                     setSummarySyncKey((k) => k + 1);
                     setView("study");
                     if (mode === "vocab") {
                       refreshSession();
+                    } else if (mode === "spell") {
+                      refreshSpellLevels();
                     }
                   }}
                 />
@@ -306,6 +352,8 @@ export const App = () => {
                   session={speakingSession}
                   onOpenSettings={handleOpenSettings}
                 />
+              ) : mode === "spell" ? (
+                <SpellMode session={spellSession} />
               ) : isLoading ? (
                 <Loader2 size={64} className="text-blue-950/20 animate-spin" />
               ) : !currentWord || isComplete ? (

@@ -55,7 +55,7 @@ export const TOPIC_MAPPING = {
   COH: "Discourse & Cohesion",
 };
 
-export type AppMode = "vocab" | "speaking";
+export type AppMode = "vocab" | "speaking" | "spell";
 
 export type SpeakingPart = 1 | 2 | 3;
 
