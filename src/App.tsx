@@ -266,6 +266,7 @@ export const App = () => {
               sessionCompletedCount={completedIds.length}
               sessionTotalCount={vocab?.length || 0}
               onStartSession={handleStartStudy}
+              onStartSpeaking={() => handleModeChange("speaking")}
               onOpenSettings={handleOpenSettings}
               onScrollTop={handleScrollHomeTop}
             />

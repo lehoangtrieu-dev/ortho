@@ -7,12 +7,14 @@ import { HeroPlayableCard } from "./HeroPlayableCard";
 import { StudyHubBar } from "./StudyHubBar";
 import { EditorialNavyBand } from "./EditorialNavyBand";
 import { TopicMatrixSection } from "./TopicMatrixSection";
+import { SpeakingShowcaseSection } from "./SpeakingShowcaseSection";
 
 interface Props {
   summary: HomeSummary;
   sessionCompletedCount: number;
   sessionTotalCount: number;
   onStartSession: () => void;
+  onStartSpeaking: () => void;
   onOpenSettings: () => void;
   onScrollTop: () => void;
 }
@@ -24,6 +26,7 @@ export const HomePage = ({
   sessionCompletedCount,
   sessionTotalCount,
   onStartSession,
+  onStartSpeaking,
   onOpenSettings,
   onScrollTop,
 }: Props) => {
@@ -119,6 +122,9 @@ export const HomePage = ({
           onOpenSettings={onOpenSettings}
         />
 
+        {/* IELTS Speaking Showcase */}
+        <SpeakingShowcaseSection onStartSpeaking={onStartSpeaking} />
+
         {/* Minimal Closing CTA */}
         <section
           aria-labelledby="closing-cta-heading"
@@ -132,14 +138,24 @@ export const HomePage = ({
               Ready to practice<span className="text-blue-300/45">?</span>
             </h2>
 
-            <button
-              type="button"
-              onClick={onStartSession}
-              className="w-fit min-h-11 px-6 py-3 rounded-md text-xs uppercase tracking-widest bg-white text-blue-950 font-bold hover:bg-blue-50 transition-all cursor-pointer inline-flex items-center gap-2.5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
-            >
-              <span>{primaryCtaLabel}</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onStartSpeaking}
+                className="w-fit min-h-11 px-5 py-3 rounded-md text-xs uppercase tracking-widest border border-blue-300/30 text-white hover:bg-white/10 transition-all cursor-pointer inline-flex items-center gap-2 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
+              >
+                <span>Speaking</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onStartSession}
+                className="w-fit min-h-11 px-6 py-3 rounded-md text-xs uppercase tracking-widest bg-white text-blue-950 font-bold hover:bg-blue-50 transition-all cursor-pointer inline-flex items-center gap-2.5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
+              >
+                <span>{primaryCtaLabel}</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </section>
       </main>
