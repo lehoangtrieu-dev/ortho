@@ -1,7 +1,11 @@
-import { useState, useEffect } from "react";
-import { motion, cubicBezier } from "framer-motion";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { motion, cubicBezier, MotionConfig } from "framer-motion";
 import { useQuizSession } from "./hooks/useQuizSession";
 import { useSpeakingSession } from "./hooks/useSpeakingSession";
+import {
+  useHomeSummary,
+  hasSavedProgressSync,
+} from "./hooks/useHomeSummary";
 import { getSpeakingSettings } from "./lib/settings";
 import {
   isSupertonicVoice,
@@ -10,7 +14,8 @@ import {
   warmupSupertonicIfSelected,
 } from "./lib/supertonic";
 import { SessionBumper } from "./components/SessionBumper";
-import { Navbar } from "./components/Navbar";
+import { Navbar, type AppView } from "./components/Navbar";
+import { HomePage } from "./components/home/HomePage";
 import { CompletionScreen } from "./components/CompletionScreen";
 import { FillInTheBlank } from "./components/FillInTheBlank";
 import { DragAndDrop } from "./components/DragAndDrop";
@@ -37,7 +42,19 @@ function getInitialMode(): AppMode {
 
 export const App = () => {
   const [mode, setMode] = useState<AppMode>(getInitialMode);
-  const [isSettings, setIsSettings] = useState(false);
+  const [view, setView] = useState<AppView>(() =>
+    hasSavedProgressSync() ? "study" : "home",
+  );
+  const [activeBumperId, setActiveBumperId] = useState<number | null>(() =>
+    hasSavedProgressSync() && getInitialMode() === "vocab" ? 1 : null,
+  );
+  const [hasLaunchedStudy, setHasLaunchedStudy] = useState<boolean>(() =>
+    hasSavedProgressSync(),
+  );
+  const [summarySyncKey, setSummarySyncKey] = useState(0);
+
+  const homeScrollRef = useRef<HTMLDivElement>(null);
+  const homeSummary = useHomeSummary(summarySyncKey);
 
   const {
     isLoading,
@@ -62,26 +79,31 @@ export const App = () => {
   } = useQuizSession();
 
   const speakingSession = useSpeakingSession();
+  const { backToSetup } = speakingSession;
 
-  const handleModeChange = (nextMode: AppMode) => {
-    if (mode === "speaking") {
-      speakingSession.backToSetup();
-    }
-    setMode(nextMode);
-    setIsSettings(false);
-    try {
-      localStorage.setItem(MODE_STORAGE_KEY, nextMode);
-    } catch {
-      // ignore storage failure
-    }
-  };
+  const isSpeakingActive =
+    speakingSession.phase !== "setup" && speakingSession.phase !== "review";
 
+  const isSettings = view === "settings";
   const isLearning =
+    view === "study" &&
     mode === "vocab" &&
     Boolean(currentWord) &&
-    !isSettings &&
     !isLoading &&
     !isComplete;
+
+  // Sync SPA document title per view
+  useEffect(() => {
+    if (view === "home") {
+      document.title = "ortho.";
+    } else if (view === "settings") {
+      document.title = "Settings · ortho.";
+    } else if (mode === "speaking") {
+      document.title = "Speaking · ortho.";
+    } else {
+      document.title = "Study · ortho.";
+    }
+  }, [view, mode]);
 
   // Warm up Supertonic from browser Cache API on launch if already selected
   useEffect(() => {
@@ -99,8 +121,92 @@ export const App = () => {
     });
   }, [isLearning, status, currentWord]);
 
-  const isSpeakingActive =
-    speakingSession.phase !== "setup" && speakingSession.phase !== "review";
+  const persistMode = (nextMode: AppMode) => {
+    try {
+      localStorage.setItem(MODE_STORAGE_KEY, nextMode);
+    } catch {
+      // ignore storage failure
+    }
+  };
+
+  const setIsSettings: React.Dispatch<React.SetStateAction<boolean>> =
+    useCallback(
+      (action) => {
+        setView((prevView) => {
+          const nextBool =
+            typeof action === "function"
+              ? action(prevView === "settings")
+              : action;
+          if (nextBool) {
+            setActiveBumperId(null);
+            if (mode === "speaking" && isSpeakingActive) backToSetup();
+            return "settings";
+          }
+          return "study";
+        });
+      },
+      [mode, isSpeakingActive, backToSetup],
+    );
+
+  const handleGoHome = useCallback(() => {
+    if (view === "home") {
+      homeScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (mode === "speaking") {
+      backToSetup();
+    }
+    setActiveBumperId(null);
+    setSummarySyncKey((k) => k + 1);
+    setView("home");
+  }, [view, mode, backToSetup]);
+
+  const handleStartStudy = useCallback(() => {
+    if (mode === "speaking") {
+      backToSetup();
+    }
+    setMode("vocab");
+    persistMode("vocab");
+    if (!hasLaunchedStudy || completedIds.length === 0) {
+      setHasLaunchedStudy(true);
+      setActiveBumperId((id) => (id ?? 0) + 1);
+    }
+    setView("study");
+  }, [mode, backToSetup, hasLaunchedStudy, completedIds.length]);
+
+  const handleModeChange = useCallback(
+    (nextMode: AppMode) => {
+      if (mode === "speaking") {
+        backToSetup();
+      }
+      setMode(nextMode);
+      persistMode(nextMode);
+
+      if (nextMode === "vocab" && (view !== "study" || mode !== "vocab")) {
+        if (!hasLaunchedStudy || completedIds.length === 0) {
+          setHasLaunchedStudy(true);
+          setActiveBumperId((id) => (id ?? 0) + 1);
+        }
+      } else if (nextMode === "speaking") {
+        setActiveBumperId(null);
+      }
+
+      setView("study");
+    },
+    [mode, view, backToSetup, hasLaunchedStudy, completedIds.length],
+  );
+
+  const handleOpenSettings = useCallback(() => {
+    setActiveBumperId(null);
+    if (mode === "speaking" && isSpeakingActive) {
+      backToSetup();
+    }
+    setView("settings");
+  }, [mode, isSpeakingActive, backToSetup]);
+
+  const handleScrollHomeTop = useCallback(() => {
+    homeScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   const speakingProgress =
     isSpeakingActive &&
@@ -117,131 +223,164 @@ export const App = () => {
 
   const animationKey =
     mode === "speaking"
-      ? `speaking-${isSettings}-${speakingStage}`
-      : `vocab-${isSettings}-${isLoading}-${status}`;
+      ? `speaking-${view}-${speakingStage}`
+      : `vocab-${view}-${isLoading}-${status}`;
 
   return (
-    <div className="flex flex-col h-dvh overflow-hidden">
-      {mode === "vocab" && (
-        <SessionBumper
-          topicTitle={TOPIC_MAPPING[currentTopic]}
-          levels={levels}
+    <MotionConfig reducedMotion="user">
+      <div className="flex flex-col h-dvh overflow-hidden">
+        {activeBumperId !== null && view === "study" && mode === "vocab" && (
+          <SessionBumper
+            key={activeBumperId}
+            topicTitle={TOPIC_MAPPING[currentTopic]}
+            levels={levels}
+            onDone={() => setActiveBumperId(null)}
+          />
+        )}
+
+        <Navbar
+          view={view}
+          mode={mode}
+          onModeChange={handleModeChange}
+          onGoHome={handleGoHome}
+          onStartStudy={handleStartStudy}
+          dueTodayCount={homeSummary.dueTodayCount}
+          speakingPart={speakingSession.part}
+          speakingProgress={speakingProgress}
+          speakingTopic={speakingTopic}
+          completedIds={completedIds}
+          totalVocab={vocab?.length || 1}
+          cardProgress={cardProgress}
+          isSettings={isSettings}
+          isLearning={isLearning}
+          setIsSettings={setIsSettings}
         />
-      )}
-      <Navbar
-        mode={mode}
-        onModeChange={handleModeChange}
-        speakingPart={speakingSession.part}
-        speakingProgress={speakingProgress}
-        speakingTopic={speakingTopic}
-        completedIds={completedIds}
-        totalVocab={vocab?.length || 1}
-        cardProgress={cardProgress}
-        isSettings={isSettings}
-        isLearning={isLearning}
-        setIsSettings={setIsSettings}
-      />
-      <motion.div
-        className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col px-4 md:px-20 py-8 box-border w-full"
-        key={animationKey}
-        initial={{ opacity: 0, y: 100, x: 0 }}
-        animate={{
-          opacity: 1,
-          y: 0,
-          x:
-            status === "incorrect" && isLearning
-              ? [0, -10, 10, -6, 6, -2, 2, 0]
-              : 0,
-        }}
-        transition={{
-          default: { duration: 1, ease: cubicBezier(0, 1, 0, 1) },
-          x: { duration: 0.25 },
-        }}
-      >
-        <div className="my-auto w-full flex flex-col items-center text-xl sm:text-3xl">
-          {isSettings ? (
-            <Settings
-              initialTab={mode}
-              onClose={() => {
-                setIsSettings(false);
-                if (mode === "vocab") {
-                  refreshSession();
-                }
-              }}
+
+        {view === "home" ? (
+          <div
+            ref={homeScrollRef}
+            className="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth w-full"
+          >
+            <HomePage
+              summary={homeSummary}
+              sessionCompletedCount={completedIds.length}
+              sessionTotalCount={vocab?.length || 0}
+              onStartSession={handleStartStudy}
+              onOpenSettings={handleOpenSettings}
+              onScrollTop={handleScrollHomeTop}
             />
-          ) : mode === "speaking" ? (
-            <SpeakingMode
-              session={speakingSession}
-              onOpenSettings={() => setIsSettings(true)}
-            />
-          ) : isLoading ? (
-            <Loader2 size={64} className="text-blue-950/20 animate-spin" />
-          ) : !currentWord || isComplete ? (
-            <CompletionScreen onRestart={restartSession} />
-          ) : (
-            <>
-              <div className="w-full text-center px-2">
-                {quizMode === "drag" ? (
-                  <DragAndDrop
-                    key={`${currentWord.level}-${currentWord.id}-${round}`}
-                    sentence={sentence}
-                    answer={answer}
-                    options={dragOptions}
-                    status={status}
-                    input={input}
-                    setInput={setInput}
-                    onSubmit={handleAction}
-                  />
-                ) : (
-                  <>
-                    <FillInTheBlank
-                      key={status}
-                      sentence={sentence}
-                      answer={answer}
-                      status={status}
-                      input={input}
-                      setInput={setInput}
-                      onSubmit={handleAction}
-                    />
-                    {status === "unanswered" && (
-                      <div className="w-full flex justify-center items-center gap-4 mt-2">
-                        <TagGroup items={currentWord.syn} />
-                      </div>
+          </div>
+        ) : (
+          <motion.main
+            className="flex-1 overflow-y-auto overflow-x-hidden flex flex-col px-4 md:px-20 py-8 box-border w-full"
+            key={animationKey}
+            initial={{ opacity: 0, y: 100, x: 0 }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              x:
+                status === "incorrect" && isLearning
+                  ? [0, -10, 10, -6, 6, -2, 2, 0]
+                  : 0,
+            }}
+            transition={{
+              default: { duration: 1, ease: cubicBezier(0, 1, 0, 1) },
+              x: { duration: 0.25 },
+            }}
+          >
+            <div className="my-auto w-full flex flex-col items-center text-xl sm:text-3xl">
+              {isSettings ? (
+                <Settings
+                  initialTab={mode}
+                  onClose={() => {
+                    setSummarySyncKey((k) => k + 1);
+                    setView("study");
+                    if (mode === "vocab") {
+                      refreshSession();
+                    }
+                  }}
+                />
+              ) : mode === "speaking" ? (
+                <SpeakingMode
+                  session={speakingSession}
+                  onOpenSettings={handleOpenSettings}
+                />
+              ) : isLoading ? (
+                <Loader2 size={64} className="text-blue-950/20 animate-spin" />
+              ) : !currentWord || isComplete ? (
+                <CompletionScreen onRestart={restartSession} />
+              ) : (
+                <>
+                  <div className="w-full text-center px-2">
+                    {quizMode === "drag" ? (
+                      <DragAndDrop
+                        key={`${currentWord.level}-${currentWord.id}-${round}`}
+                        sentence={sentence}
+                        answer={answer}
+                        options={dragOptions}
+                        status={status}
+                        input={input}
+                        setInput={setInput}
+                        onSubmit={handleAction}
+                      />
+                    ) : (
+                      <>
+                        <FillInTheBlank
+                          key={status}
+                          sentence={sentence}
+                          answer={answer}
+                          status={status}
+                          input={input}
+                          setInput={setInput}
+                          onSubmit={handleAction}
+                        />
+                        {status === "unanswered" && (
+                          <div className="w-full flex justify-center items-center gap-4 mt-2">
+                            <TagGroup items={currentWord.syn} />
+                          </div>
+                        )}
+                      </>
                     )}
-                  </>
-                )}
-                {status !== "unanswered" && (
-                  <WordHeader
-                    word={currentWord.w}
-                    ipa={currentWord.ipa}
-                    pos={currentWord.pos}
-                    definition={currentWord.defn}
-                  />
-                )}
-              </div>
-              {status !== "unanswered" && (
-                <div className="flex justify-center w-full">
-                  <div className="columns-1 sm:columns-2 gap-10 sm:gap-20 px-4 sm:px-10 w-full max-w-5xl text-left">
-                    <ExampleList title="Examples" examples={currentWord.ex} />
-                    <ExampleList title="Pattern" examples={[currentWord.pat]} />
-                    <TagGroup title="Collocations" items={currentWord.col} />
-                    <TagGroup title="Synonyms" items={currentWord.syn} />
+                    {status !== "unanswered" && (
+                      <WordHeader
+                        word={currentWord.w}
+                        ipa={currentWord.ipa}
+                        pos={currentWord.pos}
+                        definition={currentWord.defn}
+                      />
+                    )}
                   </div>
-                </div>
+                  {status !== "unanswered" && (
+                    <div className="flex justify-center w-full">
+                      <div className="columns-1 sm:columns-2 gap-10 sm:gap-20 px-4 sm:px-10 w-full max-w-5xl text-left">
+                        <ExampleList title="Examples" examples={currentWord.ex} />
+                        <ExampleList
+                          title="Pattern"
+                          examples={[currentWord.pat]}
+                        />
+                        <TagGroup
+                          title="Collocations"
+                          items={currentWord.col}
+                        />
+                        <TagGroup title="Synonyms" items={currentWord.syn} />
+                      </div>
+                    </div>
+                  )}
+                  <Button
+                    status={status}
+                    ready={
+                      status === "unanswered" &&
+                      quizMode === "drag" &&
+                      input.trim().length > 0
+                    }
+                    onClick={handleAction}
+                  />
+                </>
               )}
-              <Button
-                status={status}
-                ready={
-                  status === "unanswered" &&
-                  quizMode === "drag" &&
-                  input.trim().length > 0
-                }
-                onClick={handleAction}
-              />
-            </>
-          )}
-        </div>
-      </motion.div>
-    </div>
+            </div>
+          </motion.main>
+        )}
+      </div>
+    </MotionConfig>
   );
 };
