@@ -1,107 +1,92 @@
 # ortho.
 
-> A minimalist, dictionary-grade vocabulary trainer powered by Spaced Repetition (SM-2).
+> IELTS vocabulary, speaking, and spelling practice with SM-2 spaced repetition and local TTS.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-2563eb?style=flat-square&logo=github&logoColor=white)](https://lehoangtrieu-dev.github.io/ortho/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-172554?style=flat-square&logo=github&logoColor=white)](https://lehoangtrieu-dev.github.io/ortho/)
 [![React 19](https://img.shields.io/badge/React_19-20232a?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![TypeScript 5.x](https://img.shields.io/badge/TypeScript_5.x-20232a?style=flat-square&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-20232a?style=flat-square&logo=typescript&logoColor=3178C6)](https://www.typescriptlang.org/)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS_v4-20232a?style=flat-square&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com/)
 
 <p align="center">
-  <img src="assets/preview.png" alt="Ortho Interface Preview" width="100%" />
+  <img src="assets/preview.svg" alt="Ortho vocab mode" width="100%" />
 </p>
 
----
+<br>
 
-## ✨ Features
+## Modes
 
-- **📖 Authentic Dictionary Depth**: Curated Oxford Learner's Dictionary dataset across CEFR levels (A1–C1). Each word includes definitions, IPA phonetics, native audio pronunciations, collocations, synonyms, and grammatical usage patterns.
-- **📐 IELTS Grammar Patterns & Collocations**: Displays natural prepositional and structural patterns (e.g. `a student at [school/university]`, `attend [school]`) to directly target IELTS Lexical Resource & Grammatical Range scoring.
-- **🧠 Spaced Repetition (SuperMemo SM-2)**: Features a mathematically sound SM-2 engine that calculates optimal review intervals, adjusts per-card ease factors, and manages lapse recovery loops for long-term retention.
-- **🗓️ Thematic Weekly Intake**: Automatically rotates through 10 curated IELTS topic domains (Environment, Education, Technology, Health, etc.) every calendar week while reinforcing all previously learned words via SM-2.
-- **✍️ Active Recall in Context**: Tests words inside real-world example sentences with a responsive, auto-resizing fill-in-the-blank input and custom animated caret.
-- **🎙️ Zero-Latency Pronunciation**: Integrated browser SpeechSynthesis with native accent selection, operating completely offline without external API rate limits.
-- **☁️ Cloud Sync & Offline Resilience**: Seamless cross-device synchronization with Google Authentication and Cloud Firestore, backed by immediate local caching.
-- **🎨 Editorial Aesthetic**: Minimalist, distraction-free typographic layout inspired by classical paper dictionaries, enriched with smooth Framer Motion card transitions and an animated session bumper.
+### Vocab
+- 1,839 entries from A1 to C1 (words, phrasal verbs, phrases, and idioms) across 12 IELTS topics that rotate weekly.
+- First-time words and informal idioms use drag and drop; later reviews switch to fill-in-the-blank.
+- Cards show IPA, definitions, example sentences, collocations, synonyms, and grammar patterns, scheduled with SM-2.
 
----
+### Speaking
+<p align="center">
+  <img src="assets/speaking.svg" alt="Ortho speaking mode and review" width="100%" />
+</p>
 
-## 🛠️ Tech Stack
+- Parts 1-3 forecast bank: 46 Part 1 topics and 70 paired Part 2 cue cards + Part 3 follow-up sets.
+- Records from your mic and sends the audio to Gemini (bring your own API key, saved in `localStorage` only) for band scores across Fluency, Vocabulary, Grammar, and Pronunciation.
+- Transcript view highlights inline grammar, vocabulary, and pronunciation fixes with click popups, a collapsible Band 8 version you can listen to, and quick-add buttons to send words to Vocab.
 
-- **Framework**: [React 19](https://react.dev/) with [Vite](https://vite.dev/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Animation**: [Framer Motion](https://www.framer.com/motion/)
-- **Data Fetching & Cache**: [TanStack Query v5](https://tanstack.com/query/latest)
-- **Backend & Auth**: [Firebase](https://firebase.google.com/) (Authentication & Firestore)
-- **Deployment**: [GitHub Actions](https://github.com/features/actions) & [GitHub Pages](https://pages.github.com/)
+### Spelling
+<p align="center">
+  <img src="assets/spelling.svg" alt="Ortho spelling mode" width="100%" />
+</p>
 
----
+- 3-life spelling bee that ramps up in difficulty across whatever CEFR levels you picked in Vocab settings.
+- Has `Definition` and spoken `Sentence` hints, makes you retype missed words once before moving on, and syncs your high score to Firestore.
 
-## 🧮 The SM-2 Algorithm
+<br>
 
-Ortho schedules cards using the SuperMemo SM-2 algorithm:
+## Audio / Local TTS
 
-### 1. Interval Progression ($I$)
-* **First review ($n = 1$)**: $I_1 = 1\text{ day}$
-* **Second review ($n = 2$)**: $I_2 = 6\text{ days}$
-* **Subsequent reviews ($n > 2$)**: $I_n = I_{n-1} \times \text{EF}$
+- Uses browser `SpeechSynthesis` by default.
+- You can switch to [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) (`F1-F5`, `M1-M5`) in `Settings > Speaking` to run neural TTS locally in a Web Worker via `onnxruntime-web` (WebGPU with WASM fallback, ~398 MB cached once in browser storage). The selected voice is used in Vocab, Speaking, and Spelling.
 
-### 2. Ease Factor ($\text{EF}$)
+<br>
 
-$$
-\text{EF}' = \max\left(1.3, \text{EF} + (0.1 - (5 - q) \times (0.08 + (5 - q) \times 0.02))\right)
-$$
+## Tech Stack
 
-* **Recall Quality ($q$)**: Ortho assigns $q = 5$ for correct answers and $q = 0$ for lapses.
-* **Ease Factor Floor**: $\text{EF}$ starts at $2.5$ and is capped at a minimum of $1.3$.
+- [React 19](https://react.dev/), [Vite 8](https://vite.dev/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS v4](https://tailwindcss.com/)
+- [Framer Motion](https://www.framer.com/motion/), [TanStack Query v5](https://tanstack.com/query/latest)
+- [ONNX Runtime Web](https://onnxruntime.ai/) ([Supertonic 3](https://huggingface.co/Supertone/supertonic-3)), Gemini REST API (BYOK)
+- [Firebase](https://firebase.google.com/) (Auth & Firestore), [GitHub Pages](https://pages.github.com/)
 
-### 3. Lapse Recovery
-If an answer is incorrect ($q = 0$):
-* Consecutive repetitions reset to $0$.
-* Review interval resets to $1$ day.
-* The card is automatically appended to the end of today's queue for immediate re-testing.
+<br>
 
----
+## SM-2 Scheduling
 
-## 🚀 Getting Started
+1. **Intervals:** 1 day on the first review, 6 days on the second, then $I_n = I_{n-1} \times \text{EF}$.
+2. **Ease factor:**
+   $$\text{EF}' = \max\left(1.3,\ \text{EF} + \left(0.1 - (5 - q) \times (0.08 + (5 - q) \times 0.02)\right)\right)$$
+   Starts at $2.5$ (floor $1.3$). Correct answers use $q = 5$, misses use $q = 0$.
+3. **Lapses:** Missed cards reset to 0 reps / 1 day and go back to the end of today's session.
 
-### Prerequisites
+<br>
 
-- [Node.js](https://nodejs.org/) (version 20 or higher recommended)
-- `npm`
+## Local Setup
 
-### Installation
+Needs Node.js 20+ and `npm`.
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/lehoangtrieu-dev/ortho.git
-
-# 2. Navigate to project folder
 cd ortho
-
-# 3. Install dependencies
 npm install
-
-# 4. Start development server
 npm run dev
 ```
 
-> [!NOTE]
-> **Firebase Setup**: Ortho comes pre-configured with a live demo Firebase instance in `src/lib/firebase.ts`. To connect your own Firebase project, create a project at [Firebase Console](https://console.firebase.google.com/) and update the credentials in `src/lib/firebase.ts`.
-
-### Build & Preview
-
 ```bash
-# Compile and build for production
 npm run build
-
-# Preview production build locally
+npm run lint
 npm run preview
 ```
 
----
+> [!NOTE]
+> `src/lib/firebase.ts` points to the demo Firebase project, so swap it out if you want to self-host. For Speaking reviews, paste your own Gemini API key in `Settings > Speaking` (stored locally in `localStorage`, never synced).
 
-## 📄 License
+<br>
 
-This project is licensed under the [MIT License](LICENSE.md).
+## License
+
+[MIT](LICENSE.md)

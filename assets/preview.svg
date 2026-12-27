@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 580" width="1160" height="580" role="img" aria-label="Ortho vocabulary drag and drop interface">
+  <defs>
+    <filter id="card-shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#172554" flood-opacity="0.07"/>
+    </filter>
+    <filter id="chip-shadow" x="-10%" y="-15%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#172554" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="avatar-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <!-- 6-dot GripVertical icon -->
+    <g id="grip-icon" fill="#172554" fill-opacity="0.3">
+      <circle cx="0" cy="0" r="1.2"/>
+      <circle cx="4.5" cy="0" r="1.2"/>
+      <circle cx="0" cy="4.5" r="1.2"/>
+      <circle cx="4.5" cy="4.5" r="1.2"/>
+      <circle cx="0" cy="9" r="1.2"/>
+      <circle cx="4.5" cy="9" r="1.2"/>
+    </g>
+  </defs>
+
+  <!-- Main App Window (floating on transparent canvas) -->
+  <g filter="url(#card-shadow)">
+    <rect x="24" y="20" width="1112" height="532" rx="14" fill="#ffffff" stroke="#172554" stroke-opacity="0.12" stroke-width="1.2"/>
+  </g>
+
+  <!-- Navbar -->
+  <line x1="24" y1="82" x2="1136" y2="82" stroke="#172554" stroke-opacity="0.07" stroke-width="1"/>
+
+  <text x="56" y="58" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700" letter-spacing="-0.8" fill="#172554">ortho<tspan fill="#172554" fill-opacity="0.38">.</tspan></text>
+
+  <!-- Mode Switcher -->
+  <rect x="142" y="37" width="234" height="28" rx="6" fill="#172554" fill-opacity="0.03" stroke="#172554" stroke-opacity="0.15" stroke-width="1"/>
+  <rect x="145" y="40" width="66" height="22" rx="4" fill="#172554"/>
+  <text x="178" y="54.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="1.4" fill="#ffffff">VOCAB</text>
+  <text x="251" y="54.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" letter-spacing="1.4" fill="#172554" fill-opacity="0.55">SPEAKING</text>
+  <text x="333" y="54.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="500" letter-spacing="1.4" fill="#172554" fill-opacity="0.55">SPELLING</text>
+
+  <!-- Center Session Progress (matches Navbar.tsx) -->
+  <rect x="478" y="49" width="96" height="4" rx="2" fill="#172554" fill-opacity="0.1"/>
+  <rect x="478" y="49" width="48" height="4" rx="2" fill="#172554"/>
+  <text x="586" y="55" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.4" fill="#172554" fill-opacity="0.6">5/10</text>
+  <circle cx="634" cy="51" r="2" fill="#172554" fill-opacity="0.22"/>
+  <rect x="650" y="41" width="48" height="20" rx="10" fill="#172554" fill-opacity="0.03" stroke="#172554" stroke-opacity="0.2" stroke-width="1"/>
+  <text x="674" y="54.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="1.4" fill="#172554" fill-opacity="0.68">NEW</text>
+
+  <!-- Account Avatar -->
+  <circle cx="1098" cy="51" r="13" fill="url(#avatar-grad)" fill-opacity="0.88"/>
+
+  <!-- Drag & Drop Sentence (matches DragAndDrop.tsx spacing & typography) -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="27" font-weight="400" fill="#172554">
+    <text x="580" y="182" text-anchor="middle">Cities must cut emissions to</text>
+
+    <!-- Line 2 with real placed blank (solid blue-950 border + blue-950/5 tint) -->
+    <text x="358" y="236" text-anchor="end">quickly</text>
+    <rect x="374" y="203" width="166" height="42" rx="6" fill="#172554" fill-opacity="0.05" stroke="#172554" stroke-width="2"/>
+    <text x="457" y="232" text-anchor="middle" font-size="25" font-weight="600" fill="#172554">mitigate</text>
+    <text x="556" y="236" text-anchor="start">long-term climate risks.</text>
+  </g>
+
+  <!-- Word Bank (matches DragAndDrop.tsx: GripVertical + ghost placeholder for placed chip) -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16.5" font-weight="500">
+    <!-- Row 1: 3 chips -->
+    <g filter="url(#chip-shadow)">
+      <rect x="278" y="294" width="174" height="46" rx="6" fill="#ffffff" stroke="#172554" stroke-opacity="0.2" stroke-width="1.2"/>
+    </g>
+    <use href="#grip-icon" x="296" y="312.5"/>
+    <text x="373" y="322.5" text-anchor="middle" fill="#172554">perpetuate</text>
+
+    <!-- Ghost placeholder where "mitigate" was dragged from -->
+    <rect x="466" y="294" width="152" height="46" rx="6" fill="#172554" fill-opacity="0.02" stroke="#172554" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+    <g filter="url(#chip-shadow)">
+      <rect x="632" y="294" width="164" height="46" rx="6" fill="#ffffff" stroke="#172554" stroke-opacity="0.2" stroke-width="1.2"/>
+    </g>
+    <use href="#grip-icon" x="650" y="312.5"/>
+    <text x="722" y="322.5" text-anchor="middle" fill="#172554">alleviate</text>
+
+    <!-- Row 2: 2 chips -->
+    <g filter="url(#chip-shadow)">
+      <rect x="372" y="352" width="146" height="46" rx="6" fill="#ffffff" stroke="#172554" stroke-opacity="0.2" stroke-width="1.2"/>
+    </g>
+    <use href="#grip-icon" x="390" y="370.5"/>
+    <text x="453" y="380.5" text-anchor="middle" fill="#172554">curtail</text>
+
+    <g filter="url(#chip-shadow)">
+      <rect x="532" y="352" width="186" height="46" rx="6" fill="#ffffff" stroke="#172554" stroke-opacity="0.2" stroke-width="1.2"/>
+    </g>
+    <use href="#grip-icon" x="550" y="370.5"/>
+    <text x="633" y="380.5" text-anchor="middle" fill="#172554">proliferate</text>
+  </g>
+
+  <!-- Submit Button (matches Button.tsx ready state) -->
+  <rect x="498" y="450" width="164" height="44" rx="6" fill="#172554"/>
+  <text x="580" y="476.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="2" fill="#ffffff">CHECK  →</text>
+</svg>
