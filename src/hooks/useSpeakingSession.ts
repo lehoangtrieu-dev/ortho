@@ -1,0 +1,554 @@
+import { useState, useEffect, useRef, useCallback } from "react";
+import { useQuery } from "@tanstack/react-query";
+import type {
+  CEFRLevel,
+  SpeakingDatabase,
+  SpeakingEvaluation,
+  SpeakingPart,
+  SpeakingPromptItem,
+  SpeakingRecordedAnswer,
+} from "../types";
+import {
+  speakText,
+  stopSpeaking,
+  startAudioRecorder,
+  type ActiveRecorder,
+} from "../lib/audio";
+import { evaluateSpeakingPart } from "../lib/gemini";
+import { getSpeakingSettings } from "../lib/settings";
+import {
+  isSupertonicVoice,
+  parseSupertonicVoiceId,
+  prefetchSupertonic,
+} from "../lib/supertonic";
+
+export type SpeakingPhase =
+  | "setup"
+  | "examiner"
+  | "prep"
+  | "recording"
+  | "evaluating"
+  | "review";
+
+function pickRandomItems<T>(items: T[], count: number): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy.slice(0, Math.min(count, copy.length));
+}
+
+function buildPart1Prompts(
+  db: SpeakingDatabase,
+  selectedTopicId: number | "random",
+): SpeakingPromptItem[] {
+  if (selectedTopicId !== "random") {
+    const chosen = db.part1.find((t) => t.id === selectedTopicId);
+    if (chosen) {
+      return pickRandomItems(chosen.questions, 5).map((q, idx) => ({
+        id: `p1-${chosen.id}-${idx}`,
+        question: q,
+        topicLabel: chosen.topic,
+      }));
+    }
+  }
+
+  // Realistic IELTS Part 1: 1 core opener (2 Qs) + 1 random forecast topic (3 Qs)
+  const coreTopics = db.part1.filter((t) => t.isCore);
+  const regularTopics = db.part1.filter((t) => !t.isCore);
+
+  const prompts: SpeakingPromptItem[] = [];
+  if (coreTopics.length > 0) {
+    const core = coreTopics[Math.floor(Math.random() * coreTopics.length)];
+    pickRandomItems(core.questions, 2).forEach((q, idx) => {
+      prompts.push({
+        id: `p1-core-${core.id}-${idx}`,
+        question: q,
+        topicLabel: core.topic,
+      });
+    });
+  }
+
+  if (regularTopics.length > 0) {
+    const seasonal =
+      regularTopics[Math.floor(Math.random() * regularTopics.length)];
+    pickRandomItems(seasonal.questions, 3).forEach((q, idx) => {
+      prompts.push({
+        id: `p1-topic-${seasonal.id}-${idx}`,
+        question: q,
+        topicLabel: seasonal.topic,
+      });
+    });
+  }
+
+  return prompts;
+}
+
+function resolveSet(
+  db: SpeakingDatabase,
+  selectedSetId: number | "random",
+  activeSetId: number | null,
+) {
+  if (selectedSetId !== "random") {
+    return db.sets.find((s) => s.id === selectedSetId) ?? db.sets[0];
+  }
+  if (activeSetId !== null) {
+    const found = db.sets.find((s) => s.id === activeSetId);
+    if (found) return found;
+  }
+  return db.sets[Math.floor(Math.random() * db.sets.length)];
+}
+
+export function useSpeakingSession() {
+  const { data: database, isLoading: dbLoading } = useQuery<SpeakingDatabase>({
+    queryKey: ["speaking-forecast"],
+    queryFn: async () => {
+      const res = await fetch(
+        `${import.meta.env.BASE_URL}speaking/forecast.json`,
+      );
+      if (!res.ok) throw new Error("Failed to load IELTS Speaking forecast.");
+      return res.json();
+    },
+    staleTime: Infinity,
+  });
+
+  const { data: wordsIndex } = useQuery<Record<string, CEFRLevel>>({
+    queryKey: ["words-index"],
+    queryFn: async () => {
+      try {
+        const res = await fetch(`${import.meta.env.BASE_URL}vocab/words.json`);
+        return res.ok ? await res.json() : {};
+      } catch {
+        return {};
+      }
+    },
+    staleTime: Infinity,
+  });
+
+  const [part, setPart] = useState<SpeakingPart>(1);
+  const [phase, setPhase] = useState<SpeakingPhase>("setup");
+  const [selectedPart1TopicId, setSelectedPart1TopicId] = useState<
+    number | "random"
+  >("random");
+  const [selectedSetId, setSelectedSetId] = useState<number | "random">(
+    "random",
+  );
+  const [activeSetId, setActiveSetId] = useState<number | null>(null);
+
+  const [prompts, setPrompts] = useState<SpeakingPromptItem[]>([]);
+  const [currentPromptIndex, setCurrentPromptIndex] = useState(0);
+  const [showText, setShowText] = useState(false);
+
+  const [prepSecondsLeft, setPrepSecondsLeft] = useState(60);
+  const [prepNotes, setPrepNotes] = useState("");
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [audioLevel, setAudioLevel] = useState(0);
+
+  const [recordings, setRecordings] = useState<SpeakingRecordedAnswer[]>([]);
+  const [evaluation, setEvaluation] = useState<SpeakingEvaluation | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const recorderRef = useRef<ActiveRecorder | null>(null);
+  const speechRunIdRef = useRef(0);
+  const recordingsRef = useRef<SpeakingRecordedAnswer[]>([]);
+
+  const revokeRecordings = useCallback((items: SpeakingRecordedAnswer[]) => {
+    items.forEach((item) => URL.revokeObjectURL(item.audio.objectUrl));
+  }, []);
+
+  const stopActiveMedia = useCallback(() => {
+    speechRunIdRef.current += 1;
+    stopSpeaking();
+    if (recorderRef.current) {
+      recorderRef.current.cancel();
+      recorderRef.current = null;
+    }
+    setAudioLevel(0);
+  }, []);
+
+  // Cleanup everything on unmount
+  useEffect(() => {
+    return () => {
+      stopActiveMedia();
+      revokeRecordings(recordingsRef.current);
+    };
+  }, [stopActiveMedia, revokeRecordings]);
+
+  // Recording elapsed timer + background prefetch of the next question's Supertonic audio
+  useEffect(() => {
+    if (phase !== "recording") return;
+    const interval = window.setInterval(() => {
+      setRecordingSeconds((prev) => prev + 1);
+    }, 1000);
+
+    const nextPrompt = prompts[currentPromptIndex + 1];
+    if (nextPrompt && !nextPrompt.cueCard) {
+      const settings = getSpeakingSettings();
+      if (isSupertonicVoice(settings.voiceURI)) {
+        void prefetchSupertonic(nextPrompt.question, {
+          voice: parseSupertonicVoiceId(settings.voiceURI),
+          speed: settings.speechRate,
+        });
+      }
+    }
+
+    return () => window.clearInterval(interval);
+  }, [phase, prompts, currentPromptIndex]);
+
+  const beginRecording = useCallback(async () => {
+    stopActiveMedia();
+    setError(null);
+    setRecordingSeconds(0);
+    try {
+      const active = await startAudioRecorder((lvl) => setAudioLevel(lvl));
+      recorderRef.current = active;
+      setPhase("recording");
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "Could not access microphone. Please allow microphone permissions.";
+      setError(msg);
+      setPhase("setup");
+    }
+  }, [stopActiveMedia]);
+
+  // Part 2 60-second preparation countdown
+  useEffect(() => {
+    if (phase !== "prep") return;
+    if (prepSecondsLeft <= 0) {
+      const timer = window.setTimeout(() => {
+        void beginRecording();
+      }, 0);
+      return () => window.clearTimeout(timer);
+    }
+    const timer = window.setTimeout(() => {
+      setPrepSecondsLeft((prev) => Math.max(0, prev - 1));
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [phase, prepSecondsLeft, beginRecording]);
+
+  const presentPrompt = useCallback(
+    async (
+      prompt: SpeakingPromptItem,
+      targetPart: SpeakingPart,
+      resetShowText = true,
+    ) => {
+      stopActiveMedia();
+      setError(null);
+      if (resetShowText) {
+        setShowText(targetPart === 2);
+      }
+      setPhase("examiner");
+
+      const runId = speechRunIdRef.current;
+      const settings = getSpeakingSettings();
+      const spokenText = prompt.cueCard
+        ? `Here is your Part 2 topic. ${prompt.cueCard.title}. You have one minute to prepare, and then you should speak for one to two minutes.`
+        : prompt.question;
+
+      await speakText(spokenText, {
+        rate: settings.speechRate,
+        voiceURI: settings.voiceURI,
+      });
+
+      // Ignore if cancelled or user already skipped ahead
+      if (speechRunIdRef.current !== runId) return;
+
+      if (targetPart === 2) {
+        setPrepSecondsLeft(60);
+        setPhase("prep");
+      } else {
+        await beginRecording();
+      }
+    },
+    [stopActiveMedia, beginRecording],
+  );
+
+  const runEvaluation = useCallback(
+    async (targetPart: SpeakingPart, clips: SpeakingRecordedAnswer[]) => {
+      stopActiveMedia();
+      setError(null);
+      setPhase("evaluating");
+
+      const settings = getSpeakingSettings();
+      try {
+        const result = await evaluateSpeakingPart({
+          apiKey: settings.geminiApiKey,
+          model: settings.geminiModel,
+          part: targetPart,
+          recordings: clips,
+        });
+        setEvaluation(result);
+        setPhase("review");
+      } catch (err) {
+        const msg =
+          err instanceof Error
+            ? err.message
+            : "Failed to evaluate your speaking response.";
+        setError(msg);
+        // Stay on evaluating/error state while preserving recordings for retry
+        setPhase("review");
+      }
+    },
+    [stopActiveMedia],
+  );
+
+  const startPartWithPrompts = useCallback(
+    async (targetPart: SpeakingPart, nextPrompts: SpeakingPromptItem[]) => {
+      if (nextPrompts.length === 0) return;
+      revokeRecordings(recordingsRef.current);
+      recordingsRef.current = [];
+      setRecordings([]);
+      setEvaluation(null);
+      setError(null);
+      setPrepNotes("");
+      setPrompts(nextPrompts);
+      setCurrentPromptIndex(0);
+      setPart(targetPart);
+      await presentPrompt(nextPrompts[0], targetPart, true);
+    },
+    [presentPrompt, revokeRecordings],
+  );
+
+  const startPart = useCallback(
+    async (overridePart?: SpeakingPart) => {
+      if (!database) return;
+      const targetPart = overridePart ?? part;
+
+      if (targetPart === 1) {
+        const p1Prompts = buildPart1Prompts(database, selectedPart1TopicId);
+        await startPartWithPrompts(1, p1Prompts);
+        return;
+      }
+
+      const chosenSet = resolveSet(database, selectedSetId, activeSetId);
+      if (!chosenSet) return;
+      setActiveSetId(chosenSet.id);
+
+      if (targetPart === 2) {
+        const p2Prompt: SpeakingPromptItem = {
+          id: `p2-${chosenSet.id}`,
+          question: chosenSet.cueCard.title,
+          topicLabel: "Cue Card",
+          cueCard: chosenSet.cueCard,
+        };
+        await startPartWithPrompts(2, [p2Prompt]);
+      } else {
+        const p3Prompts = pickRandomItems(chosenSet.part3Questions, 4).map(
+          (q, idx) => ({
+            id: `p3-${chosenSet.id}-${idx}`,
+            question: q,
+            topicLabel: chosenSet.cueCard.title,
+          }),
+        );
+        await startPartWithPrompts(3, p3Prompts);
+      }
+    },
+    [
+      database,
+      part,
+      selectedPart1TopicId,
+      selectedSetId,
+      activeSetId,
+      startPartWithPrompts,
+    ],
+  );
+
+  const replayQuestion = useCallback(async () => {
+    const prompt = prompts[currentPromptIndex];
+    if (!prompt) return;
+    stopSpeaking();
+    const settings = getSpeakingSettings();
+    const spokenText = prompt.cueCard
+      ? `${prompt.cueCard.title}. You should say: ${prompt.cueCard.bullets.join(". ")}`
+      : prompt.question;
+    await speakText(spokenText, {
+      rate: settings.speechRate,
+      voiceURI: settings.voiceURI,
+    });
+  }, [prompts, currentPromptIndex]);
+
+  const skipExaminerToAnswer = useCallback(async () => {
+    stopActiveMedia();
+    if (part === 2) {
+      setPrepSecondsLeft(60);
+      setPhase("prep");
+    } else {
+      await beginRecording();
+    }
+  }, [part, stopActiveMedia, beginRecording]);
+
+  const startRecordingNow = useCallback(async () => {
+    await beginRecording();
+  }, [beginRecording]);
+
+  const rerecordCurrent = useCallback(async () => {
+    await beginRecording();
+  }, [beginRecording]);
+
+  const finishCurrentAnswer = useCallback(async () => {
+    const prompt = prompts[currentPromptIndex];
+    if (!prompt || !recorderRef.current) return;
+
+    const active = recorderRef.current;
+    recorderRef.current = null;
+
+    try {
+      const audio = await active.stop();
+      const nextClips = [...recordingsRef.current, { prompt, audio }];
+      recordingsRef.current = nextClips;
+      setRecordings(nextClips);
+
+      const nextIndex = currentPromptIndex + 1;
+      if (nextIndex < prompts.length) {
+        setCurrentPromptIndex(nextIndex);
+        await presentPrompt(prompts[nextIndex], part, true);
+      } else {
+        await runEvaluation(part, nextClips);
+      }
+    } catch (err) {
+      const msg =
+        err instanceof Error ? err.message : "Failed to save recording.";
+      setError(msg);
+      setPhase("setup");
+    }
+  }, [prompts, currentPromptIndex, part, presentPrompt, runEvaluation]);
+
+  const retryEvaluation = useCallback(async () => {
+    if (recordingsRef.current.length === 0) return;
+    await runEvaluation(part, recordingsRef.current);
+  }, [part, runEvaluation]);
+
+  const repeatCurrentPart = useCallback(async () => {
+    if (prompts.length === 0) {
+      await startPart(part);
+      return;
+    }
+    await startPartWithPrompts(part, prompts);
+  }, [part, prompts, startPart, startPartWithPrompts]);
+
+  const continueToNextPart = useCallback(async () => {
+    if (!database) return;
+
+    if (part === 1) {
+      // Pick a fresh Part 2+3 set unless user pinned one
+      const nextSet =
+        selectedSetId !== "random"
+          ? database.sets.find((s) => s.id === selectedSetId) ?? database.sets[0]
+          : database.sets[Math.floor(Math.random() * database.sets.length)];
+      setActiveSetId(nextSet.id);
+      const p2Prompt: SpeakingPromptItem = {
+        id: `p2-${nextSet.id}`,
+        question: nextSet.cueCard.title,
+        topicLabel: "Cue Card",
+        cueCard: nextSet.cueCard,
+      };
+      await startPartWithPrompts(2, [p2Prompt]);
+    } else if (part === 2) {
+      // Continue into the EXACT matching Part 3 questions for this Part 2 cue card
+      const matchedSet = resolveSet(database, selectedSetId, activeSetId);
+      const p3Prompts = pickRandomItems(matchedSet.part3Questions, 4).map(
+        (q, idx) => ({
+          id: `p3-${matchedSet.id}-${idx}`,
+          question: q,
+          topicLabel: matchedSet.cueCard.title,
+        }),
+      );
+      await startPartWithPrompts(3, p3Prompts);
+    } else {
+      // Finished Part 3 -> start a fresh test back at Part 1 setup
+      stopActiveMedia();
+      revokeRecordings(recordingsRef.current);
+      recordingsRef.current = [];
+      setRecordings([]);
+      setEvaluation(null);
+      setError(null);
+      setActiveSetId(null);
+      setPart(1);
+      setPhase("setup");
+    }
+  }, [
+    database,
+    part,
+    selectedSetId,
+    activeSetId,
+    startPartWithPrompts,
+    stopActiveMedia,
+    revokeRecordings,
+  ]);
+
+  const backToSetup = useCallback(() => {
+    stopActiveMedia();
+    revokeRecordings(recordingsRef.current);
+    recordingsRef.current = [];
+    setRecordings([]);
+    setEvaluation(null);
+    setError(null);
+    setPhase("setup");
+  }, [stopActiveMedia, revokeRecordings]);
+
+  const selectPart = useCallback(
+    (nextPart: SpeakingPart) => {
+      stopActiveMedia();
+      setPart(nextPart);
+      setError(null);
+      setPhase("setup");
+    },
+    [stopActiveMedia],
+  );
+
+  const shuffleSelection = useCallback(() => {
+    if (!database) return;
+    if (part === 1) {
+      const picked =
+        database.part1[Math.floor(Math.random() * database.part1.length)];
+      if (picked) setSelectedPart1TopicId(picked.id);
+    } else {
+      const picked =
+        database.sets[Math.floor(Math.random() * database.sets.length)];
+      if (picked) {
+        setSelectedSetId(picked.id);
+        setActiveSetId(picked.id);
+      }
+    }
+  }, [database, part]);
+
+  return {
+    database,
+    wordsIndex: wordsIndex ?? {},
+    isLoading: dbLoading,
+    part,
+    phase,
+    selectedPart1TopicId,
+    setSelectedPart1TopicId,
+    selectedSetId,
+    setSelectedSetId,
+    prompts,
+    currentPrompt: prompts[currentPromptIndex] ?? null,
+    currentPromptIndex,
+    showText,
+    toggleShowText: () => setShowText((prev) => !prev),
+    prepSecondsLeft,
+    prepNotes,
+    setPrepNotes,
+    recordingSeconds,
+    audioLevel,
+    recordings,
+    evaluation,
+    error,
+    selectPart,
+    shuffleSelection,
+    startPart,
+    replayQuestion,
+    skipExaminerToAnswer,
+    startRecordingNow,
+    rerecordCurrent,
+    finishCurrentAnswer,
+    retryEvaluation,
+    repeatCurrentPart,
+    continueToNextPart,
+    backToSetup,
+  };
+}

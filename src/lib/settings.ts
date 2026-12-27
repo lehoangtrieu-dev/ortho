@@ -1,6 +1,6 @@
 import { doc, setDoc, getDoc } from "firebase/firestore";
 import { db } from "./firebase";
-import type { CEFRLevel } from "../types";
+import type { CEFRLevel, SpeakingSettings } from "../types";
 
 export interface UserSettings {
   newWordsPerDay: number;
@@ -20,7 +20,22 @@ export const DEFAULT_SETTINGS: UserSettings = {
   customWords: [],
 };
 
+export const DEFAULT_SPEAKING_SETTINGS: SpeakingSettings = {
+  geminiApiKey: "",
+  geminiModel: "gemini-flash-lite-latest",
+  speechRate: 0.95,
+  voiceURI: "",
+};
+
+const DEPRECATED_MODEL_MAP: Record<string, string> = {
+  "gemini-2.5-flash-lite": "gemini-flash-lite-latest",
+  "gemini-2.5-flash": "gemini-flash-latest",
+  "gemini-2.5-pro": "gemini-pro-latest",
+};
+
 const SETTINGS_KEY = "settings";
+const SPEAKING_SETTINGS_KEY = "ortho_speaking_settings";
+const GEMINI_KEY_STORAGE = "ortho_gemini_api_key";
 
 export const loadSettings = async (userId?: string): Promise<UserSettings> => {
   if (userId) {
@@ -65,3 +80,58 @@ export const saveSettings = async (settings: UserSettings, userId?: string) => {
     }
   }
 };
+
+export const addCustomWordToSettings = async (
+  word: string,
+  userId?: string,
+): Promise<boolean> => {
+  const normalized = word.trim().toLowerCase();
+  if (!normalized) return false;
+
+  const current = getLocalSettings();
+  if (current.customWords.includes(normalized)) return false;
+
+  const updated: UserSettings = {
+    ...current,
+    customWords: [normalized, ...current.customWords],
+  };
+  await saveSettings(updated, userId);
+  return true;
+};
+
+/**
+ * Speaking settings are stored locally so your personal Gemini API key
+ * never leaves your browser or gets written to Firestore.
+ */
+export function getSpeakingSettings(): SpeakingSettings {
+  try {
+    const rawPrefs = localStorage.getItem(SPEAKING_SETTINGS_KEY);
+    const prefs = rawPrefs ? JSON.parse(rawPrefs) : {};
+    const geminiApiKey = localStorage.getItem(GEMINI_KEY_STORAGE) ?? "";
+    const merged: SpeakingSettings = {
+      ...DEFAULT_SPEAKING_SETTINGS,
+      ...prefs,
+      geminiApiKey,
+    };
+    if (DEPRECATED_MODEL_MAP[merged.geminiModel]) {
+      merged.geminiModel = DEPRECATED_MODEL_MAP[merged.geminiModel];
+    }
+    if (merged.voiceURI.startsWith("kittentts:")) {
+      merged.voiceURI = "";
+    }
+    return merged;
+  } catch {
+    return DEFAULT_SPEAKING_SETTINGS;
+  }
+}
+
+export function saveSpeakingSettings(settings: SpeakingSettings) {
+  const { geminiApiKey, ...prefs } = settings;
+  localStorage.setItem(SPEAKING_SETTINGS_KEY, JSON.stringify(prefs));
+  const trimmedKey = geminiApiKey.trim();
+  if (trimmedKey) {
+    localStorage.setItem(GEMINI_KEY_STORAGE, trimmedKey);
+  } else {
+    localStorage.removeItem(GEMINI_KEY_STORAGE);
+  }
+}

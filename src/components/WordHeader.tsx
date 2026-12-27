@@ -1,5 +1,7 @@
 import { useEffect, useCallback } from "react";
 import { Volume2 } from "lucide-react";
+import { speakText, stopSpeaking } from "../lib/audio";
+import { getSpeakingSettings } from "../lib/settings";
 
 interface Props {
   word: string;
@@ -10,19 +12,15 @@ interface Props {
 
 export const WordHeader = ({ word, ipa, pos, definition }: Props) => {
   const playAudio = useCallback(() => {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(word);
-      utterance.lang = "en-GB";
-      window.speechSynthesis.speak(utterance);
-    }
+    const { speechRate, voiceURI } = getSpeakingSettings();
+    void speakText(word, { rate: speechRate, voiceURI });
   }, [word]);
 
   useEffect(() => {
     playAudio();
 
     return () => {
-      window.speechSynthesis.cancel();
+      stopSpeaking();
     };
   }, [playAudio]);
 
