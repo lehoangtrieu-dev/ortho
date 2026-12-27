@@ -301,7 +301,7 @@ function sendWorkerRequest<T>(
 
 /**
  * Lazily downloads (once, cached in browser Cache API) and initializes
- * Supertonic v2 (~263 MB, English-only) inside a dedicated Web Worker (WebGPU with WASM fallback).
+ * Supertonic 3 (~398 MB, English-only) inside a dedicated Web Worker (WebGPU with WASM fallback).
  */
 export async function ensureSupertonic(initialVoice?: string): Promise<void> {
   if (isWorkerReady && worker) return;
@@ -328,7 +328,7 @@ export async function ensureSupertonic(initialVoice?: string): Promise<void> {
       });
     } catch (err) {
       const msg =
-        err instanceof Error ? err.message : "Could not load Supertonic v2.";
+        err instanceof Error ? err.message : "Could not load Supertonic 3.";
       updateStatus({
         state: "error",
         progress: null,
@@ -520,7 +520,7 @@ async function playFloat32Audio(
 }
 
 /**
- * Synthesizes and plays text locally with Supertonic v1 inside a Web Worker.
+ * Synthesizes and plays text locally with Supertonic 3 inside a Web Worker.
  */
 export async function speakWithSupertonic(
   text: string,

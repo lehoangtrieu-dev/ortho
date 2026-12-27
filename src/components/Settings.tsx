@@ -602,7 +602,7 @@ export const Settings = ({ initialTab = "vocab", onClose }: Props) => {
                     </option>
                   ))}
                 </optgroup>
-                <optgroup label="Supertonic v2 (~260 MB)">
+                <optgroup label="Supertonic 3 (~400 MB)">
                   {SUPERTONIC_VOICES.map((v) => (
                     <option key={v.id} value={getSupertonicVoiceURI(v.id)}>
                       {v.label}

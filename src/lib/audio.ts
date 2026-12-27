@@ -104,7 +104,7 @@ function speakWithBrowserTts(
 }
 
 /**
- * Speak text aloud using either local Supertonic v1 (when a Supertonic voice
+ * Speak text aloud using either local Supertonic 3 (when a Supertonic voice
  * is selected) or browser Web Speech Synthesis (with graceful fallback).
  */
 export async function speakText(

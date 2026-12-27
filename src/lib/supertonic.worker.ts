@@ -1,18 +1,17 @@
 /// <reference lib="webworker" />
 import type * as OrtType from "onnxruntime-web";
 
-const HF_BASE = "https://huggingface.co/Supertone/supertonic-2/resolve/main";
-const CACHE_NAME = "ortho-supertonic-v2";
-const LEGACY_CACHE_NAME = "ortho-supertonic-v1";
+const HF_BASE = "https://huggingface.co/Supertone/supertonic-3/resolve/main";
+const CACHE_NAME = "ortho-supertonic-v3";
 const ORT_WASM_CDN =
   "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.27.0/dist/";
 
-// Total approximate bytes for the 4 v2 ONNX models (~263 MB)
+// Exact byte sizes for the 4 Supertonic 3 ONNX models (~398 MB)
 const MODEL_FILES = [
-  { key: "dp", path: "onnx/duration_predictor.onnx", label: "Duration Predictor", approxBytes: 1_521_526 },
-  { key: "textEnc", path: "onnx/text_encoder.onnx", label: "Text Encoder", approxBytes: 27_431_318 },
-  { key: "vectorEst", path: "onnx/vector_estimator.onnx", label: "Vector Estimator", approxBytes: 132_471_364 },
-  { key: "vocoder", path: "onnx/vocoder.onnx", label: "Vocoder", approxBytes: 101_405_066 },
+  { key: "dp", path: "onnx/duration_predictor.onnx", label: "Duration Predictor", approxBytes: 3_700_147 },
+  { key: "textEnc", path: "onnx/text_encoder.onnx", label: "Text Encoder", approxBytes: 36_416_150 },
+  { key: "vectorEst", path: "onnx/vector_estimator.onnx", label: "Vector Estimator", approxBytes: 256_534_781 },
+  { key: "vocoder", path: "onnx/vocoder.onnx", label: "Vocoder", approxBytes: 101_424_195 },
 ] as const;
 
 const TOTAL_APPROX_BYTES = MODEL_FILES.reduce((sum, f) => sum + f.approxBytes, 0);
@@ -47,7 +46,6 @@ interface SupertonicRuntime {
   vectorEstOrt: OrtType.InferenceSession;
   vocoderOrt: OrtType.InferenceSession;
   styles: Map<string, LoadedStyle>;
-  usedWebGpu: boolean;
 }
 
 let runtime: SupertonicRuntime | null = null;
@@ -132,7 +130,7 @@ async function fetchCachedJson<T>(url: string): Promise<T> {
 }
 
 /**
- * Supertonic v2 text normalizer locked strictly to English (<en>...</en>).
+ * Supertonic 3 text normalizer locked strictly to English (<en>...</en>).
  */
 function preprocessTextEn(rawText: string): string {
   let text = rawText.normalize("NFKD");
@@ -197,7 +195,7 @@ function preprocessTextEn(rawText: string): string {
     text += ".";
   }
 
-  // Supertonic v2 requires explicit language tags; always lock to English
+  // Supertonic 3 uses explicit language tags; lock to English
   return `<en>${text}</en>`;
 }
 
@@ -245,10 +243,9 @@ function splitLongSentence(sentence: string, maxLen: number): string[] {
 }
 
 /**
- * Splits text into short sentence/clause chunks (<= 150 chars) so Supertonic's
- * flow-matching alignment stays sharp and does not skip words mid-sentence.
+ * Splits text cleanly along sentence/clause boundaries for stable synthesis.
  */
-function chunkText(text: string, maxLen = 150): string[] {
+function chunkText(text: string, maxLen = 180): string[] {
   const paragraphs = text
     .trim()
     .split(/\n\s*\n+/)
@@ -442,7 +439,7 @@ async function inferChunk(
       [1],
     );
 
-    // 4. Flow-matching denoising loop (5 steps) — chain output tensor directly with zero CPU copies
+    // 4. Flow-matching denoising loop — chain output tensor directly with zero CPU copies
     xtTensor = new rt.ort.Tensor("float32", xtFlat, [
       1,
       latentDimVal,
@@ -487,11 +484,7 @@ async function inferChunk(
     if (isCancelled?.()) return null;
 
     const fullWav = wavTensor.data as Float32Array;
-    // Keep a tiny trailing margin so final consonants are not clipped
-    const trimLen = Math.min(
-      fullWav.length,
-      Math.max(1, wavLen + Math.floor(0.06 * sampleRate)),
-    );
+    const trimLen = Math.min(fullWav.length, Math.max(1, wavLen));
     return fullWav.slice(0, trimLen);
   } finally {
     textIdsTensor.dispose();
@@ -524,11 +517,6 @@ self.addEventListener("message", async (event: MessageEvent) => {
         progress: 0,
         message: "Loading...",
       });
-
-      // Clean up old v1 cache so we don't keep duplicate 260 MB weights
-      if (typeof caches !== "undefined") {
-        void caches.delete(LEGACY_CACHE_NAME).catch(() => {});
-      }
 
       const hasWebGpu =
         typeof navigator !== "undefined" &&
@@ -607,7 +595,6 @@ self.addEventListener("message", async (event: MessageEvent) => {
         vectorEstOrt: sessions.vectorEst,
         vocoderOrt: sessions.vocoder,
         styles: new Map(),
-        usedWebGpu: webGpuActiveCount > 0,
       };
 
       // Preload initial requested voice style if provided
@@ -655,10 +642,10 @@ self.addEventListener("message", async (event: MessageEvent) => {
         const chunks = chunkText(text);
         const segments: Float32Array[] = [];
         const sampleRate = runtime.cfgs.ae.sample_rate;
-        const leadSilenceLen = Math.floor(0.18 * sampleRate);
+        const leadSilenceLen = Math.floor(0.08 * sampleRate);
         const interSilenceLen = Math.floor(0.24 * sampleRate);
-        const tailSilenceLen = Math.floor(0.12 * sampleRate);
-        const totalSteps = runtime.usedWebGpu ? 10 : 8;
+        const tailSilenceLen = Math.floor(0.08 * sampleRate);
+        const totalSteps = 8;
 
         for (let i = 0; i < chunks.length; i++) {
           if (isCancelled()) {
