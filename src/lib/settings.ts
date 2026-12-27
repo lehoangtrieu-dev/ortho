@@ -36,6 +36,7 @@ const DEPRECATED_MODEL_MAP: Record<string, string> = {
 const SETTINGS_KEY = "settings";
 const SPEAKING_SETTINGS_KEY = "ortho_speaking_settings";
 const GEMINI_KEY_STORAGE = "ortho_gemini_api_key";
+const SPELL_BEST_KEY = "ortho_spell_best";
 
 export const loadSettings = async (userId?: string): Promise<UserSettings> => {
   if (userId) {
@@ -134,4 +135,69 @@ export function saveSpeakingSettings(settings: SpeakingSettings) {
   } else {
     localStorage.removeItem(GEMINI_KEY_STORAGE);
   }
+}
+
+export function getLocalSpellBest(): number {
+  try {
+    const raw =
+      localStorage.getItem(SPELL_BEST_KEY) ??
+      localStorage.getItem("ortho_spell_best_3");
+    const parsed = Number(raw);
+    return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export async function loadSpellBest(userId?: string): Promise<number> {
+  const localBest = getLocalSpellBest();
+  if (!userId) return localBest;
+
+  try {
+    const userRef = doc(db, "users", userId);
+    const snapshot = await getDoc(userRef);
+    const rawCloud = snapshot.exists() ? Number(snapshot.data().spellBest) : 0;
+    const cloudBest =
+      Number.isFinite(rawCloud) && rawCloud >= 0 ? rawCloud : 0;
+    const merged = Math.max(localBest, cloudBest);
+
+    try {
+      localStorage.setItem(SPELL_BEST_KEY, String(merged));
+    } catch {
+      // ignore storage failure
+    }
+
+    if (localBest > cloudBest) {
+      await setDoc(userRef, { spellBest: merged }, { merge: true });
+    }
+
+    return merged;
+  } catch (error) {
+    console.error("Error loading cloud spelling best:", error);
+    return localBest;
+  }
+}
+
+export async function saveSpellBest(
+  score: number,
+  userId?: string,
+): Promise<number> {
+  const nextBest = Math.max(getLocalSpellBest(), score);
+
+  try {
+    localStorage.setItem(SPELL_BEST_KEY, String(nextBest));
+  } catch {
+    // ignore storage failure
+  }
+
+  if (userId) {
+    try {
+      const userRef = doc(db, "users", userId);
+      await setDoc(userRef, { spellBest: nextBest }, { merge: true });
+    } catch (error) {
+      console.error("Error saving cloud spelling best:", error);
+    }
+  }
+
+  return nextBest;
 }

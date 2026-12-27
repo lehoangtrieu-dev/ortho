@@ -1,7 +1,14 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import type { CEFRLevel, DictionaryEntry } from "../types";
 import { useVocabCorpus } from "./useVocabCorpus";
-import { getLocalSettings, getSpeakingSettings } from "../lib/settings";
+import {
+  getLocalSettings,
+  getLocalSpellBest,
+  getSpeakingSettings,
+  loadSpellBest,
+  saveSpellBest,
+} from "../lib/settings";
+import { useAuth } from "../lib/auth";
 import { speakText, stopSpeaking } from "../lib/audio";
 import {
   getSupertonicStatus,
@@ -26,28 +33,7 @@ export interface SpellMissedItem {
 export const SPELL_MAX_LIVES = 3;
 
 const LEVEL_ORDER: CEFRLevel[] = ["A1", "A2", "B1", "B2", "C1"];
-const BEST_STORAGE_KEY = "ortho_spell_best";
 const LOOKAHEAD_COUNT = 3;
-
-function loadBest(): number {
-  try {
-    const raw =
-      localStorage.getItem(BEST_STORAGE_KEY) ??
-      localStorage.getItem("ortho_spell_best_3");
-    const parsed = Number(raw);
-    return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
-  } catch {
-    return 0;
-  }
-}
-
-function saveBest(score: number) {
-  try {
-    localStorage.setItem(BEST_STORAGE_KEY, String(score));
-  } catch {
-    // ignore storage failure
-  }
-}
 
 function wordDifficultyScore(entry: DictionaryEntry): number {
   const levelIdx = Math.max(0, LEVEL_ORDER.indexOf(entry.level));
@@ -134,13 +120,14 @@ export function cleanExampleForSpeech(entry: DictionaryEntry): string {
 }
 
 export function useSpellSession(isActiveMode: boolean) {
+  const { user } = useAuth();
   const corpus = useVocabCorpus();
 
   const [settingsTick, setSettingsTick] = useState(0);
   const [phase, setPhase] = useState<SpellPhase>("playing");
 
   const [score, setScore] = useState(0);
-  const [best, setBest] = useState(() => loadBest());
+  const [best, setBest] = useState(() => getLocalSpellBest());
   const [isNewBest, setIsNewBest] = useState(false);
   const [livesLeft, setLivesLeft] = useState<number>(SPELL_MAX_LIVES);
 
@@ -167,6 +154,19 @@ export function useSpellSession(isActiveMode: boolean) {
   useEffect(() => {
     return subscribeSupertonicStatus(setTtsStatus);
   }, []);
+
+  // Sync spelling personal best with Firestore whenever auth state changes
+  useEffect(() => {
+    let active = true;
+    void loadSpellBest(user?.uid).then((syncedBest) => {
+      if (active) {
+        setBest((prev) => Math.max(prev, syncedBest));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [user?.uid]);
 
   const activeLevels = useMemo<CEFRLevel[]>(() => {
     void settingsTick;
@@ -270,7 +270,7 @@ export function useSpellSession(isActiveMode: boolean) {
     );
 
     setScore(0);
-    setBest(loadBest());
+    setBest((prev) => Math.max(prev, getLocalSpellBest()));
     setIsNewBest(false);
     setLivesLeft(SPELL_MAX_LIVES);
     setMissedWords([]);
@@ -402,11 +402,11 @@ export function useSpellSession(isActiveMode: boolean) {
       setPhase("feedback");
       triggerCorrectConfetti();
 
-      const currentBest = loadBest();
+      const currentBest = Math.max(best, getLocalSpellBest());
       if (nextScore > currentBest) {
-        saveBest(nextScore);
         setBest(nextScore);
         setIsNewBest(true);
+        void saveSpellBest(nextScore, user?.uid);
       }
 
       clearAdvanceTimer();
@@ -435,8 +435,10 @@ export function useSpellSession(isActiveMode: boolean) {
     currentWord,
     input,
     score,
+    best,
     isNewBest,
     livesLeft,
+    user?.uid,
     clearAdvanceTimer,
     advanceToNextWord,
   ]);
