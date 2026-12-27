@@ -89,8 +89,7 @@ export const App = () => {
 
   const isSpeakingActive =
     speakingSession.phase !== "setup" && speakingSession.phase !== "review";
-  const isSpellActive =
-    spellSession.phase === "playing" || spellSession.phase === "feedback";
+  const isSpellActive = spellSession.phase !== "gameover";
 
   const isSettings = view === "settings";
   const isLearning =

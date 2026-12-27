@@ -23,7 +23,7 @@ import {
   triggerCompletionConfetti,
 } from "../lib/confetti";
 
-export type SpellPhase = "playing" | "feedback" | "gameover";
+export type SpellPhase = "playing" | "retype" | "feedback" | "gameover";
 
 export interface SpellMissedItem {
   entry: DictionaryEntry;
@@ -138,6 +138,7 @@ export function useSpellSession(isActiveMode: boolean) {
   const [lastResult, setLastResult] = useState<"correct" | "incorrect" | null>(
     null,
   );
+  const [shakeNonce, setShakeNonce] = useState(0);
   const [showDefinition, setShowDefinition] = useState(false);
   const [showSentence, setShowSentence] = useState(false);
   const [missedWords, setMissedWords] = useState<SpellMissedItem[]>([]);
@@ -279,6 +280,7 @@ export function useSpellSession(isActiveMode: boolean) {
     setInput("");
     setLastAttempt("");
     setLastResult(null);
+    setShakeNonce(0);
     setShowDefinition(false);
     setShowSentence(false);
     setPhase("playing");
@@ -386,16 +388,37 @@ export function useSpellSession(isActiveMode: boolean) {
   );
 
   const submitAnswer = useCallback(() => {
-    if (phase !== "playing" || !currentWord) return;
+    if (!currentWord) return;
     const attempt = input.trim();
     if (!attempt) return;
 
-    const isCorrect =
+    const matchesTarget =
       attempt.toLowerCase() === currentWord.w.trim().toLowerCase();
+
+    // Retype phase: require typing the missed word cleanly once before moving on
+    if (phase === "retype") {
+      if (matchesTarget) {
+        if (livesLeft <= 0) {
+          stopSpeaking();
+          setIsSpeaking(false);
+          setPhase("gameover");
+          if (isNewBest && score > 0) {
+            triggerCompletionConfetti();
+          }
+        } else {
+          advanceToNextWord(score);
+        }
+      } else {
+        setShakeNonce((n) => n + 1);
+      }
+      return;
+    }
+
+    if (phase !== "playing") return;
 
     setLastAttempt(attempt);
 
-    if (isCorrect) {
+    if (matchesTarget) {
       const nextScore = score + 1;
       setScore(nextScore);
       setLastResult("correct");
@@ -417,18 +440,10 @@ export function useSpellSession(isActiveMode: boolean) {
       const remaining = livesLeft - 1;
       setLivesLeft(remaining);
       setLastResult("incorrect");
+      setShakeNonce((n) => n + 1);
       setMissedWords((prev) => [...prev, { entry: currentWord, attempt }]);
-
-      if (remaining <= 0) {
-        stopSpeaking();
-        setIsSpeaking(false);
-        setPhase("gameover");
-        if (isNewBest && score > 0) {
-          triggerCompletionConfetti();
-        }
-      } else {
-        setPhase("feedback");
-      }
+      setInput("");
+      setPhase("retype");
     }
   }, [
     phase,
@@ -493,6 +508,7 @@ export function useSpellSession(isActiveMode: boolean) {
     setInput,
     lastAttempt,
     lastResult,
+    shakeNonce,
     showDefinition,
     revealDefinition: () => setShowDefinition(true),
     showSentence,

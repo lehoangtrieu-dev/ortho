@@ -27,7 +27,7 @@ interface Props {
 export const SpellMode = ({ session }: Props) => {
   const { user } = useAuth();
   const containerRef = useRef<HTMLDivElement>(null);
-  const lastShakenMissCountRef = useRef(0);
+  const lastShakeNonceRef = useRef(session.shakeNonce);
   const [addedWords, setAddedWords] = useState<Set<string>>(
     () => new Set(getLocalSettings().customWords),
   );
@@ -44,6 +44,7 @@ export const SpellMode = ({ session }: Props) => {
     setInput,
     lastAttempt,
     lastResult,
+    shakeNonce,
     showDefinition,
     revealDefinition,
     showSentence,
@@ -54,22 +55,21 @@ export const SpellMode = ({ session }: Props) => {
     ttsStatusMessage,
     startRun,
     submitAnswer,
-    continueAfterFeedback,
     replayWord,
     speakWord,
     speakSentence,
   } = session;
 
-  // Play Vocab's horizontal shake on every new miss (unless finishing with a new high score)
+  // Play Vocab's horizontal shake on every miss and mistyped retype (never on Game Over)
   useEffect(() => {
-    if (missedWords.length === 0) {
-      lastShakenMissCountRef.current = 0;
+    if (shakeNonce === 0) {
+      lastShakeNonceRef.current = 0;
       return;
     }
-    if (missedWords.length <= lastShakenMissCountRef.current) return;
-    lastShakenMissCountRef.current = missedWords.length;
+    if (shakeNonce === lastShakeNonceRef.current) return;
+    lastShakeNonceRef.current = shakeNonce;
+    if (phase === "gameover") return;
 
-    if (phase === "gameover" && isNewBest && score > 0) return;
     if (
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -90,20 +90,7 @@ export const SpellMode = ({ session }: Props) => {
       ],
       { duration: 250, easing: "ease-in-out" },
     );
-  }, [missedWords.length, phase, isNewBest, score]);
-
-  // Allow Enter to advance after wrong feedback
-  useEffect(() => {
-    if (phase !== "feedback" || lastResult !== "incorrect") return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        continueAfterFeedback();
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [phase, lastResult, continueAfterFeedback]);
+  }, [shakeNonce, phase]);
 
   const handleAddWord = async (word: string) => {
     const normalized = word.trim().toLowerCase();
@@ -228,16 +215,13 @@ export const SpellMode = ({ session }: Props) => {
     );
   }
 
-  // PLAYING & FEEDBACK
+  // PLAYING, RETYPE & FEEDBACK
   const sentenceHint = currentWord ? blankExampleSentence(currentWord) : "";
-  const isWrongFeedback = phase === "feedback" && lastResult === "incorrect";
+  const isRetype = phase === "retype";
   const isRightFeedback = phase === "feedback" && lastResult === "correct";
-  const inputStatus: "unanswered" | "correct" | "incorrect" =
-    phase === "playing"
-      ? "unanswered"
-      : isRightFeedback
-        ? "correct"
-        : "incorrect";
+  const inputStatus: "unanswered" | "correct" | "incorrect" = isRightFeedback
+    ? "correct"
+    : "unanswered";
 
   const currentKey = currentWord?.w.trim().toLowerCase() ?? "";
   const isCurrentAdded = currentKey ? addedWords.has(currentKey) : false;
@@ -278,20 +262,44 @@ export const SpellMode = ({ session }: Props) => {
         </span>
       </div>
 
+      {/* Retype Prompt when missed */}
+      {isRetype && currentWord && (
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-baseline justify-center gap-2.5">
+            {lastAttempt && (
+              <span className="text-sm sm:text-base line-through text-rose-600/70">
+                {lastAttempt}
+              </span>
+            )}
+            <span className="text-2xl sm:text-3xl font-black text-blue-950">
+              {currentWord.w}
+            </span>
+            <span className="text-xs text-blue-950/45">{currentWord.ipa}</span>
+          </div>
+          <p className="text-xs text-blue-950/65 max-w-md mx-auto leading-relaxed">
+            {currentWord.defn}
+          </p>
+        </div>
+      )}
+
       {/* Vocab-style Smooth Caret Input */}
       <div className="space-y-3">
         <div
           className={`inline-flex items-baseline justify-center border-b-2 pb-1 px-2 text-2xl sm:text-4xl font-bold transition-colors ${
             isRightFeedback
               ? "border-emerald-500 text-emerald-700"
-              : isWrongFeedback
-                ? "border-rose-500 text-rose-600"
+              : isRetype
+                ? "border-rose-500/60 text-blue-950 focus-within:border-rose-600"
                 : "border-blue-950/25 text-blue-950 focus-within:border-blue-950"
           }`}
         >
           <Input
-            key={currentWord ? `${currentWord.level}-${currentWord.id}` : "spell"}
-            placeholder="type..."
+            key={
+              currentWord
+                ? `${currentWord.level}-${currentWord.id}-${phase}`
+                : "spell"
+            }
+            placeholder={isRetype ? "retype..." : "type..."}
             status={inputStatus}
             maxLength={32}
             input={input}
@@ -300,44 +308,31 @@ export const SpellMode = ({ session }: Props) => {
           />
         </div>
 
-        {/* Feedback Reveal */}
-        {isWrongFeedback && currentWord && (
-          <div className="pt-2 space-y-2">
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <span className="text-xl sm:text-2xl font-black text-blue-950">
-                {currentWord.w}
-              </span>
-              <span className="text-xs text-blue-950/45">
-                {currentWord.ipa}
-              </span>
-            </div>
-            <p className="text-xs text-blue-950/65 max-w-md mx-auto leading-relaxed">
-              {currentWord.defn}
-            </p>
-            <div className="flex items-center justify-center gap-3 pt-1">
-              <button
-                type="button"
-                disabled={isCurrentAdded}
-                onClick={() => void handleAddWord(currentKey)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-[10px] tracking-wide border transition-colors ${
-                  isCurrentAdded
-                    ? "border-emerald-600/30 text-emerald-700 cursor-default"
-                    : "border-blue-950/20 text-blue-950/70 hover:border-blue-950 hover:text-blue-950 cursor-pointer"
-                }`}
-              >
-                {isCurrentAdded ? <Check size={10} /> : <Plus size={10} />}
-                <span>{isCurrentAdded ? "Added" : "Add to Vocab"}</span>
-              </button>
+        {isRetype && currentWord && (
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button
+              type="button"
+              disabled={isCurrentAdded}
+              onClick={() => void handleAddWord(currentKey)}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-sm text-[10px] tracking-wide border transition-colors ${
+                isCurrentAdded
+                  ? "border-emerald-600/30 text-emerald-700 cursor-default"
+                  : "border-blue-950/20 text-blue-950/70 hover:border-blue-950 hover:text-blue-950 cursor-pointer"
+              }`}
+            >
+              {isCurrentAdded ? <Check size={10} /> : <Plus size={10} />}
+              <span>{isCurrentAdded ? "Added" : "Add to Vocab"}</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={continueAfterFeedback}
-                className="inline-flex items-center gap-1.5 px-5 py-1.5 rounded-md bg-blue-950 text-white text-[10px] uppercase tracking-widest font-bold hover:bg-blue-900 transition-colors cursor-pointer"
-              >
-                <span>Next</span>
-                <ArrowRight size={12} />
-              </button>
-            </div>
+            <button
+              type="button"
+              disabled={input.trim().length === 0}
+              onClick={submitAnswer}
+              className="inline-flex items-center gap-1.5 px-6 py-2 rounded-md bg-blue-950 text-white text-[10px] uppercase tracking-widest font-bold hover:bg-blue-900 transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <span>{livesLeft <= 0 ? "Finish" : "Continue"}</span>
+              <ArrowRight size={12} />
+            </button>
           </div>
         )}
 
