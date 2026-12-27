@@ -34,7 +34,7 @@ export const FillInTheBlank = ({
 
   return (
     <div className="w-full text-center leading-normal">
-      <span className="wrap-break-word hyphens-auto">{beforeText}</span>
+      <span className="wrap-break-word">{beforeText}</span>
 
       <span className={`inline-block leading-tight mx-2 ${inputStyle[status]}`}>
         <Input
@@ -55,7 +55,7 @@ export const FillInTheBlank = ({
         )}
       </span>
 
-      <span className="wrap-break-word hyphens-auto">{afterText}</span>
+      <span className="wrap-break-word">{afterText}</span>
     </div>
   );
 };

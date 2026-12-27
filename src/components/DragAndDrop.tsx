@@ -290,7 +290,7 @@ export const DragAndDrop = ({
 
       {/* Sentence with inline drop zone */}
       <div className="w-full text-center leading-normal">
-        <span className="wrap-break-word hyphens-auto">{beforeText}</span>
+        <span className="wrap-break-word">{beforeText}</span>
 
         {status === "unanswered" && (
           <span
@@ -345,7 +345,7 @@ export const DragAndDrop = ({
           </span>
         )}
 
-        <span className="wrap-break-word hyphens-auto">{afterText}</span>
+        <span className="wrap-break-word">{afterText}</span>
       </div>
 
       {/* Draggable / Clickable Word Bank */}
