@@ -82,6 +82,7 @@ let activeSourceNode: AudioBufferSourceNode | null = null;
 let activeHtmlAudio: HTMLAudioElement | null = null;
 let activeHtmlAudioUrl: string | null = null;
 let sharedAudioCtx: AudioContext | null = null;
+let sharedAnalyser: AnalyserNode | null = null;
 
 // Track in-flight background prefetch so speakWithSupertonic can reuse it instead of duplicating/colliding
 let inflightPrefetch: {
@@ -104,6 +105,9 @@ function unlockAudioContext(): AudioContext | null {
 
   if (!sharedAudioCtx || sharedAudioCtx.state === "closed") {
     sharedAudioCtx = new AudioCtx();
+    sharedAnalyser = sharedAudioCtx.createAnalyser();
+    sharedAnalyser.fftSize = 256;
+    sharedAnalyser.connect(sharedAudioCtx.destination);
   }
 
   if (sharedAudioCtx.state === "suspended") {
@@ -121,6 +125,21 @@ function unlockAudioContext(): AudioContext | null {
   }
 
   return sharedAudioCtx;
+}
+
+/**
+ * Ensures the shared Web Audio context + analyser exist and returns the
+ * AnalyserNode wired to Supertonic's playback output.
+ */
+export function prepareSupertonicAnalyser(): AnalyserNode | null {
+  const ctx = unlockAudioContext();
+  if (!ctx || !sharedAnalyser) return null;
+  return sharedAnalyser;
+}
+
+export function getSupertonicAnalyser(): AnalyserNode | null {
+  if (!sharedAudioCtx || sharedAudioCtx.state === "closed") return null;
+  return sharedAnalyser;
 }
 
 if (typeof window !== "undefined") {
@@ -463,7 +482,7 @@ async function playFloat32Audio(
 
         const source = ctx.createBufferSource();
         source.buffer = buffer;
-        source.connect(ctx.destination);
+        source.connect(sharedAnalyser ?? ctx.destination);
         activeSourceNode = source;
 
         let settled = false;

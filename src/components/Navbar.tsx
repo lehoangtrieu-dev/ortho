@@ -6,6 +6,8 @@ interface Props {
   mode: AppMode;
   onModeChange: (mode: AppMode) => void;
   speakingPart: SpeakingPart;
+  speakingProgress?: string;
+  speakingTopic?: string;
   completedIds: string[];
   totalVocab: number;
   cardProgress?: CardProgress;
@@ -18,6 +20,8 @@ export const Navbar = ({
   mode,
   onModeChange,
   speakingPart,
+  speakingProgress,
+  speakingTopic,
   completedIds,
   totalVocab,
   cardProgress,
@@ -91,10 +95,19 @@ export const Navbar = ({
         )}
 
         {mode === "speaking" && !isSettings && (
-          <div className="col-span-2 flex items-center justify-center sm:flex-1 order-3 sm:order-2 pt-3 sm:pt-0 border-t border-blue-950/5 sm:border-t-0">
-            <span className="border border-blue-950/20 bg-blue-950/3 text-blue-950/70 px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] whitespace-nowrap uppercase tracking-widest">
-              PART {speakingPart}
+          <div className="col-span-2 flex items-center justify-center gap-2.5 sm:gap-3 sm:flex-1 min-w-0 order-3 sm:order-2 pt-3 sm:pt-0 border-t border-blue-950/5 sm:border-t-0">
+            <span className="border border-blue-950/20 bg-blue-950/3 text-blue-950/70 px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] whitespace-nowrap uppercase tracking-widest shrink-0">
+              Part {speakingPart}
+              {speakingProgress ? ` · ${speakingProgress}` : ""}
             </span>
+            {speakingTopic && (
+              <>
+                <span className="text-blue-950/20 shrink-0">•</span>
+                <span className="text-[10px] sm:text-xs tracking-wide text-blue-950/55 truncate max-w-44 sm:max-w-64">
+                  {speakingTopic}
+                </span>
+              </>
+            )}
           </div>
         )}
       </div>

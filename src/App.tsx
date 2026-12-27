@@ -64,7 +64,7 @@ export const App = () => {
   const speakingSession = useSpeakingSession();
 
   const handleModeChange = (nextMode: AppMode) => {
-    if (mode === "speaking" && nextMode !== "speaking") {
+    if (mode === "speaking") {
       speakingSession.backToSetup();
     }
     setMode(nextMode);
@@ -99,9 +99,25 @@ export const App = () => {
     });
   }, [isLearning, status, currentWord]);
 
+  const isSpeakingActive =
+    speakingSession.phase !== "setup" && speakingSession.phase !== "review";
+
+  const speakingProgress =
+    isSpeakingActive &&
+    speakingSession.part !== 2 &&
+    speakingSession.prompts.length > 0
+      ? `${speakingSession.currentPromptIndex + 1} / ${speakingSession.prompts.length}`
+      : undefined;
+
+  const speakingTopic = isSpeakingActive
+    ? speakingSession.currentPrompt?.topicLabel
+    : undefined;
+
+  const speakingStage = isSpeakingActive ? "active" : speakingSession.phase;
+
   const animationKey =
     mode === "speaking"
-      ? `speaking-${isSettings}-${speakingSession.phase}`
+      ? `speaking-${isSettings}-${speakingStage}`
       : `vocab-${isSettings}-${isLoading}-${status}`;
 
   return (
@@ -116,6 +132,8 @@ export const App = () => {
         mode={mode}
         onModeChange={handleModeChange}
         speakingPart={speakingSession.part}
+        speakingProgress={speakingProgress}
+        speakingTopic={speakingTopic}
         completedIds={completedIds}
         totalVocab={vocab?.length || 1}
         cardProgress={cardProgress}

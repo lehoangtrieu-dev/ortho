@@ -158,13 +158,14 @@ function blobToBase64(blob: Blob): Promise<string> {
 }
 
 export interface ActiveRecorder {
+  analyser: AnalyserNode | null;
   stop: () => Promise<RecordedAudio>;
   cancel: () => void;
 }
 
 /**
- * Starts microphone recording with cross-browser MIME negotiation and a live
- * RMS audio level callback (0..1) powered by Web Audio AnalyserNode.
+ * Starts microphone recording with cross-browser MIME negotiation, exposing a
+ * Web Audio AnalyserNode (and optional RMS level callback) for live voice reactivity.
  */
 export async function startAudioRecorder(
   onLevel?: (level: number) => void,
@@ -193,32 +194,37 @@ export async function startAudioRecorder(
     }
   };
 
-  // Optional live voice-level meter using Web Audio API
+  // Live microphone AnalyserNode (drives orb / optional RMS level callback)
   let audioCtx: AudioContext | null = null;
+  let analyser: AnalyserNode | null = null;
   let rafId: number | null = null;
 
-  if (onLevel && typeof AudioContext !== "undefined") {
+  if (typeof AudioContext !== "undefined") {
     try {
       audioCtx = new AudioContext();
       const source = audioCtx.createMediaStreamSource(stream);
-      const analyser = audioCtx.createAnalyser();
+      analyser = audioCtx.createAnalyser();
       analyser.fftSize = 256;
       source.connect(analyser);
 
-      const dataArray = new Uint8Array(analyser.frequencyBinCount);
-      const tick = () => {
-        analyser.getByteTimeDomainData(dataArray);
-        let sumSquares = 0;
-        for (let i = 0; i < dataArray.length; i++) {
-          const normalized = (dataArray[i] - 128) / 128;
-          sumSquares += normalized * normalized;
-        }
-        const rms = Math.sqrt(sumSquares / dataArray.length);
-        onLevel(Math.min(1, rms * 3.5));
+      if (onLevel) {
+        const activeAnalyser = analyser;
+        const dataArray = new Uint8Array(activeAnalyser.frequencyBinCount);
+        const tick = () => {
+          activeAnalyser.getByteTimeDomainData(dataArray);
+          let sumSquares = 0;
+          for (let i = 0; i < dataArray.length; i++) {
+            const normalized = (dataArray[i] - 128) / 128;
+            sumSquares += normalized * normalized;
+          }
+          const rms = Math.sqrt(sumSquares / dataArray.length);
+          onLevel(Math.min(1, rms * 3.5));
+          rafId = window.requestAnimationFrame(tick);
+        };
         rafId = window.requestAnimationFrame(tick);
-      };
-      rafId = window.requestAnimationFrame(tick);
+      }
     } catch {
+      analyser = null;
       // Non-critical: recording still works without the visualizer
     }
   }
@@ -239,6 +245,7 @@ export async function startAudioRecorder(
   recorder.start(250);
 
   return {
+    analyser,
     stop: () =>
       new Promise<RecordedAudio>((resolve, reject) => {
         if (recorder.state === "inactive") {

@@ -9,8 +9,8 @@ import {
   Loader2,
   KeyRound,
   Square,
-  ChevronLeft,
 } from "lucide-react";
+import { ExaminerOrb, type OrbState } from "./ExaminerOrb";
 import type { SpeakingPart } from "../types";
 import { getSpeakingSettings } from "../lib/settings";
 import { useSpeakingSession } from "../hooks/useSpeakingSession";
@@ -65,7 +65,11 @@ export const SpeakingMode = ({ session, onOpenSettings }: Props) => {
     prepNotes,
     setPrepNotes,
     recordingSeconds,
-    audioLevel,
+    micAnalyser,
+    examinerAnalyser,
+    isSpeaking,
+    isTtsBusy,
+    ttsStatusMessage,
     recordings,
     evaluation,
     error,
@@ -80,7 +84,6 @@ export const SpeakingMode = ({ session, onOpenSettings }: Props) => {
     retryEvaluation,
     repeatCurrentPart,
     continueToNextPart,
-    backToSetup,
   } = session;
 
   const hasApiKey = Boolean(getSpeakingSettings().geminiApiKey.trim());
@@ -237,18 +240,6 @@ export const SpeakingMode = ({ session, onOpenSettings }: Props) => {
     );
   }
 
-  // EVALUATING STAGE
-  if (phase === "evaluating") {
-    return (
-      <div className="my-auto flex flex-col items-center text-center gap-4 py-12">
-        <Loader2 size={48} className="text-blue-950/30 animate-spin" />
-        <p className="text-xs uppercase tracking-widest text-blue-950/55">
-          Reviewing Part {part}...
-        </p>
-      </div>
-    );
-  }
-
   // REVIEW STAGE
   if (phase === "review") {
     return (
@@ -266,109 +257,129 @@ export const SpeakingMode = ({ session, onOpenSettings }: Props) => {
     );
   }
 
-  // ACTIVE INTERVIEW STAGE: examiner | prep | recording
+  // ACTIVE INTERVIEW STAGE: examiner | prep | recording | evaluating
   const isLastPrompt = currentPromptIndex >= prompts.length - 1;
-  const barMultipliers = [0.45, 0.75, 1.0, 0.85, 1.0, 0.7, 0.45];
+
+  let orbState: OrbState = "idle";
+  if (phase === "evaluating") {
+    orbState = "thinking";
+  } else if (isSpeaking || phase === "examiner") {
+    orbState = isTtsBusy ? "thinking" : "speaking";
+  } else if (phase === "recording") {
+    orbState = "listening";
+  }
+
+  const orbAnalyser =
+    orbState === "speaking"
+      ? examinerAnalyser
+      : orbState === "listening"
+        ? micAnalyser
+        : null;
+
+  const orbSizeClass =
+    part === 2 && phase !== "evaluating"
+      ? "size-40 sm:size-48"
+      : "size-56 sm:size-64";
 
   return (
-    <div className="w-full max-w-2xl mx-auto text-center space-y-8 py-4">
-      {/* Top Status Strip */}
-      <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-blue-950/50">
-        <button
-          type="button"
-          onClick={backToSetup}
-          className="inline-flex items-center gap-1 hover:text-blue-950 transition-colors cursor-pointer"
-        >
-          <ChevronLeft size={13} />
-          <span>Exit</span>
-        </button>
+    <div className="w-full max-w-2xl mx-auto text-center space-y-6 py-4">
+      {/* Audio-Reactive Examiner Orb */}
+      <div className="flex flex-col items-center gap-3">
+        <ExaminerOrb
+          state={orbState}
+          analyser={orbAnalyser}
+          className={orbSizeClass}
+        />
 
-        <span>
-          Part {part}
-          {part !== 2 && prompts.length > 0
-            ? ` · ${currentPromptIndex + 1} / ${prompts.length}`
-            : ""}
-        </span>
-
-        <span className="truncate max-w-36 sm:max-w-52 text-right">
-          {currentPrompt?.topicLabel}
-        </span>
+        <div className="min-h-5 flex items-center justify-center">
+          {phase === "evaluating" ? (
+            <span className="text-xs uppercase tracking-widest text-blue-950/55">
+              Reviewing Part {part}...
+            </span>
+          ) : orbState === "thinking" ? (
+            <span className="text-[10px] uppercase tracking-widest text-blue-950/45">
+              {ttsStatusMessage || "Loading..."}
+            </span>
+          ) : orbState === "speaking" ? (
+            <span className="text-[10px] uppercase tracking-widest text-blue-950/50">
+              Speaking
+            </span>
+          ) : phase === "recording" && orbState === "listening" ? (
+            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-rose-600 font-bold tabular-nums">
+              <span className="size-2 rounded-full bg-rose-500 animate-pulse" />
+              <span>{formatTimer(recordingSeconds)}</span>
+              {part === 2 && (
+                <span className="text-blue-950/40 font-normal">/ 2:00</span>
+              )}
+            </div>
+          ) : null}
+        </div>
       </div>
 
       {/* Prompt Display: Part 2 Cue Card OR Part 1/3 Hidden-by-default Question */}
-      {currentPrompt?.cueCard ? (
-        <div className="p-6 rounded-md border border-blue-950/20 bg-blue-950/2 text-left space-y-4">
-          <div className="flex items-start justify-between gap-3">
-            <h2 className="text-lg sm:text-xl font-bold text-blue-950 leading-snug">
-              {currentPrompt.cueCard.title}
-            </h2>
-            <button
-              type="button"
-              onClick={() => void replayQuestion()}
-              aria-label="Replay cue card audio"
-              className="p-2 rounded-md border border-blue-950/15 text-blue-950/60 hover:text-blue-950 hover:border-blue-950/40 transition-colors cursor-pointer shrink-0"
-            >
-              <Volume2 size={16} />
-            </button>
+      {phase !== "evaluating" &&
+        (currentPrompt?.cueCard ? (
+          <div className="p-6 rounded-md border border-blue-950/20 bg-blue-950/2 text-left space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="text-lg sm:text-xl font-bold text-blue-950 leading-snug">
+                {currentPrompt.cueCard.title}
+              </h2>
+              <button
+                type="button"
+                onClick={() => void replayQuestion()}
+                aria-label="Replay cue card audio"
+                className="p-2 rounded-md border border-blue-950/15 text-blue-950/60 hover:text-blue-950 hover:border-blue-950/40 transition-colors cursor-pointer shrink-0"
+              >
+                <Volume2 size={16} />
+              </button>
+            </div>
+            <div className="space-y-1.5">
+              <p className="text-[11px] uppercase tracking-widest text-blue-950/50">
+                You should say:
+              </p>
+              <ul className="space-y-1.5 text-sm sm:text-base text-blue-950/85">
+                {currentPrompt.cueCard.bullets.map((bullet, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="text-blue-950/35">•</span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className="space-y-1.5">
-            <p className="text-[11px] uppercase tracking-widest text-blue-950/50">
-              You should say:
-            </p>
-            <ul className="space-y-1.5 text-sm sm:text-base text-blue-950/85">
-              {currentPrompt.cueCard.bullets.map((bullet, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <span className="text-blue-950/35">•</span>
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      ) : (
-        <div className="space-y-4">
-          <div className="min-h-20 flex flex-col items-center justify-center px-4">
-            {showText ? (
-              <p className="text-xl sm:text-2xl font-bold text-blue-950 leading-snug">
+        ) : (
+          <div className="space-y-3">
+            {showText && (
+              <p className="text-lg sm:text-2xl font-bold text-blue-950 leading-snug px-4">
                 {currentPrompt?.question}
               </p>
-            ) : (
-              <p className="text-xs uppercase tracking-widest text-blue-950/35">
-                {phase === "examiner" ? "Listening..." : "Hidden"}
-              </p>
             )}
-          </div>
 
-          <div className="flex items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => void replayQuestion()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-blue-950/20 text-[10px] uppercase tracking-widest text-blue-950/65 hover:border-blue-950/45 hover:text-blue-950 transition-colors cursor-pointer"
-            >
-              <Volume2 size={12} />
-              <span>Replay</span>
-            </button>
+            <div className="flex items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => void replayQuestion()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-blue-950/20 text-[10px] uppercase tracking-widest text-blue-950/65 hover:border-blue-950/45 hover:text-blue-950 transition-colors cursor-pointer"
+              >
+                <Volume2 size={12} />
+                <span>Replay</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={toggleShowText}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-blue-950/20 text-[10px] uppercase tracking-widest text-blue-950/65 hover:border-blue-950/45 hover:text-blue-950 transition-colors cursor-pointer"
-            >
-              {showText ? <EyeOff size={12} /> : <Eye size={12} />}
-              <span>{showText ? "Hide" : "Show"}</span>
-            </button>
+              <button
+                type="button"
+                onClick={toggleShowText}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-blue-950/20 text-[10px] uppercase tracking-widest text-blue-950/65 hover:border-blue-950/45 hover:text-blue-950 transition-colors cursor-pointer"
+              >
+                {showText ? <EyeOff size={12} /> : <Eye size={12} />}
+                <span>{showText ? "Hide" : "Show"}</span>
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        ))}
 
       {/* Phase-specific Interactive Area */}
       {phase === "examiner" && (
-        <div className="pt-4 flex flex-col items-center gap-5">
-          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-blue-950/15 bg-blue-950/3 text-xs text-blue-950/75">
-            <Volume2 size={15} className="animate-pulse text-blue-950" />
-            <span>Speaking...</span>
-          </div>
-
+        <div className="pt-1 flex justify-center">
           <button
             type="button"
             onClick={() => void skipExaminerToAnswer()}
@@ -409,7 +420,7 @@ export const SpeakingMode = ({ session, onOpenSettings }: Props) => {
       )}
 
       {phase === "recording" && (
-        <div className="space-y-6 pt-2">
+        <div className="space-y-5">
           {/* Show Part 2 notes while speaking if the user wrote any */}
           {part === 2 && prepNotes.trim().length > 0 && (
             <div className="p-3.5 rounded-md border border-dashed border-blue-950/20 bg-blue-950/2 text-left">
@@ -421,33 +432,6 @@ export const SpeakingMode = ({ session, onOpenSettings }: Props) => {
               </p>
             </div>
           )}
-
-          {/* Live Voice Activity Visualizer + Timer */}
-          <div className="flex flex-col items-center gap-3">
-            <div
-              aria-hidden="true"
-              className="flex items-center justify-center gap-1.5 h-10"
-            >
-              {barMultipliers.map((mult, idx) => {
-                const heightPx = Math.max(6, Math.round(6 + audioLevel * 32 * mult));
-                return (
-                  <span
-                    key={idx}
-                    style={{ height: `${heightPx}px` }}
-                    className="w-1.5 rounded-full bg-rose-500 transition-[height] duration-75"
-                  />
-                );
-              })}
-            </div>
-
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-rose-600 font-bold tabular-nums">
-              <span className="size-2 rounded-full bg-rose-500 animate-pulse" />
-              <span>{formatTimer(recordingSeconds)}</span>
-              {part === 2 && (
-                <span className="text-blue-950/40 font-normal">/ 2:00</span>
-              )}
-            </div>
-          </div>
 
           {/* Re-record & Submit / Next controls */}
           <div className="flex flex-wrap items-center justify-center gap-3">

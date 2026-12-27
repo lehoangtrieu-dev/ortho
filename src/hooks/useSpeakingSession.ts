@@ -17,9 +17,12 @@ import {
 import { evaluateSpeakingPart } from "../lib/gemini";
 import { getSpeakingSettings } from "../lib/settings";
 import {
+  getSupertonicStatus,
   isSupertonicVoice,
   parseSupertonicVoiceId,
   prefetchSupertonic,
+  prepareSupertonicAnalyser,
+  subscribeSupertonicStatus,
 } from "../lib/supertonic";
 
 export type SpeakingPhase =
@@ -143,7 +146,11 @@ export function useSpeakingSession() {
   const [prepSecondsLeft, setPrepSecondsLeft] = useState(60);
   const [prepNotes, setPrepNotes] = useState("");
   const [recordingSeconds, setRecordingSeconds] = useState(0);
-  const [audioLevel, setAudioLevel] = useState(0);
+  const [micAnalyser, setMicAnalyser] = useState<AnalyserNode | null>(null);
+  const [examinerAnalyser, setExaminerAnalyser] =
+    useState<AnalyserNode | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [ttsStatus, setTtsStatus] = useState(() => getSupertonicStatus());
 
   const [recordings, setRecordings] = useState<SpeakingRecordedAnswer[]>([]);
   const [evaluation, setEvaluation] = useState<SpeakingEvaluation | null>(null);
@@ -151,7 +158,12 @@ export function useSpeakingSession() {
 
   const recorderRef = useRef<ActiveRecorder | null>(null);
   const speechRunIdRef = useRef(0);
+  const replayRunIdRef = useRef(0);
   const recordingsRef = useRef<SpeakingRecordedAnswer[]>([]);
+
+  useEffect(() => {
+    return subscribeSupertonicStatus(setTtsStatus);
+  }, []);
 
   const revokeRecordings = useCallback((items: SpeakingRecordedAnswer[]) => {
     items.forEach((item) => URL.revokeObjectURL(item.audio.objectUrl));
@@ -159,12 +171,14 @@ export function useSpeakingSession() {
 
   const stopActiveMedia = useCallback(() => {
     speechRunIdRef.current += 1;
+    replayRunIdRef.current += 1;
     stopSpeaking();
+    setIsSpeaking(false);
     if (recorderRef.current) {
       recorderRef.current.cancel();
       recorderRef.current = null;
     }
-    setAudioLevel(0);
+    setMicAnalyser(null);
   }, []);
 
   // Cleanup everything on unmount
@@ -201,8 +215,9 @@ export function useSpeakingSession() {
     setError(null);
     setRecordingSeconds(0);
     try {
-      const active = await startAudioRecorder((lvl) => setAudioLevel(lvl));
+      const active = await startAudioRecorder();
       recorderRef.current = active;
+      setMicAnalyser(active.analyser);
       setPhase("recording");
     } catch (err) {
       const msg =
@@ -248,10 +263,23 @@ export function useSpeakingSession() {
         ? `Here is your Part 2 topic. ${prompt.cueCard.title}. You have one minute to prepare, and then you should speak for one to two minutes.`
         : prompt.question;
 
-      await speakText(spokenText, {
-        rate: settings.speechRate,
-        voiceURI: settings.voiceURI,
-      });
+      setExaminerAnalyser(
+        isSupertonicVoice(settings.voiceURI)
+          ? prepareSupertonicAnalyser()
+          : null,
+      );
+      setIsSpeaking(true);
+
+      try {
+        await speakText(spokenText, {
+          rate: settings.speechRate,
+          voiceURI: settings.voiceURI,
+        });
+      } finally {
+        if (speechRunIdRef.current === runId) {
+          setIsSpeaking(false);
+        }
+      }
 
       // Ignore if cancelled or user already skipped ahead
       if (speechRunIdRef.current !== runId) return;
@@ -359,16 +387,39 @@ export function useSpeakingSession() {
   const replayQuestion = useCallback(async () => {
     const prompt = prompts[currentPromptIndex];
     if (!prompt) return;
+
+    // If replayed while examiner is still introducing/asking, re-run presentPrompt
+    // so auto-transition to prep/recording still fires when done.
+    if (phase === "examiner") {
+      await presentPrompt(prompt, part, false);
+      return;
+    }
+
+    replayRunIdRef.current += 1;
+    const runId = replayRunIdRef.current;
     stopSpeaking();
     const settings = getSpeakingSettings();
     const spokenText = prompt.cueCard
       ? `${prompt.cueCard.title}. You should say: ${prompt.cueCard.bullets.join(". ")}`
       : prompt.question;
-    await speakText(spokenText, {
-      rate: settings.speechRate,
-      voiceURI: settings.voiceURI,
-    });
-  }, [prompts, currentPromptIndex]);
+
+    setExaminerAnalyser(
+      isSupertonicVoice(settings.voiceURI)
+        ? prepareSupertonicAnalyser()
+        : null,
+    );
+    setIsSpeaking(true);
+    try {
+      await speakText(spokenText, {
+        rate: settings.speechRate,
+        voiceURI: settings.voiceURI,
+      });
+    } finally {
+      if (replayRunIdRef.current === runId) {
+        setIsSpeaking(false);
+      }
+    }
+  }, [prompts, currentPromptIndex, phase, part, presentPrompt]);
 
   const skipExaminerToAnswer = useCallback(async () => {
     stopActiveMedia();
@@ -394,6 +445,7 @@ export function useSpeakingSession() {
 
     const active = recorderRef.current;
     recorderRef.current = null;
+    setMicAnalyser(null);
 
     try {
       const audio = await active.stop();
@@ -534,7 +586,12 @@ export function useSpeakingSession() {
     prepNotes,
     setPrepNotes,
     recordingSeconds,
-    audioLevel,
+    micAnalyser,
+    examinerAnalyser,
+    isSpeaking,
+    isTtsBusy:
+      ttsStatus.state === "loading" || ttsStatus.state === "synthesizing",
+    ttsStatusMessage: ttsStatus.message,
     recordings,
     evaluation,
     error,
