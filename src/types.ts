@@ -107,17 +107,24 @@ export interface SpeakingCriteriaScore {
   feedback: string;
 }
 
-export interface SpeakingSentenceReview {
-  original: string;
-  corrected: string;
-  hasErrors: boolean;
-  explanation: string;
-  upgradedVocab: string[];
+export type SpeakingCorrectionCategory =
+  | "grammar"
+  | "vocabulary"
+  | "pronunciation";
+
+export interface SpeakingTranscriptSegment {
+  text: string;
+  isCorrection: boolean;
+  corrected?: string;
+  category?: SpeakingCorrectionCategory;
+  reason?: string;
 }
 
 export interface SpeakingAnswerReview {
   question: string;
-  sentences: SpeakingSentenceReview[];
+  segments: SpeakingTranscriptSegment[];
+  band8Version?: string;
+  upgradedVocab: string[];
 }
 
 export interface SpeakingEvaluation {

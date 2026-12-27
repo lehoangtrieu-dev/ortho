@@ -37,6 +37,67 @@
   border-block-end: 2px solid var(--color-blue-950);
 }
 
+/* Inline review correction popovers (native Popover API + CSS Anchor Positioning) */
+[popover].correction-popover {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.16s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [popover].correction-popover {
+    transform: translateY(4px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [popover].correction-popover {
+    transition-duration: 0.08s;
+  }
+}
+
+[popover].correction-popover:popover-open {
+  opacity: 1;
+}
+
+@starting-style {
+  [popover].correction-popover:popover-open {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [popover].correction-popover:popover-open {
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    [popover].correction-popover:popover-open {
+      transform: translateY(4px) scale(0.97);
+    }
+  }
+}
+
+@supports (position-area: block-end) {
+  [popover].correction-popover {
+    inset: auto;
+    margin: 6px 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+@supports not (position-area: block-end) {
+  [popover].correction-popover {
+    position: fixed;
+    inset: auto 1rem 1rem 1rem;
+    margin-inline: auto;
+    width: min(22rem, calc(100vw - 2rem));
+  }
+}
+
 /* Homepage progressive-enhancement scroll-driven reveals (compositor-only) */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {

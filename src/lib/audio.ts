@@ -70,6 +70,8 @@ function speakWithBrowserTts(
       return;
     }
 
+    const wasBusy =
+      window.speechSynthesis.speaking || window.speechSynthesis.pending;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "en-GB";
@@ -92,7 +94,12 @@ function speakWithBrowserTts(
     utterance.onend = done;
     utterance.onerror = done;
 
-    window.speechSynthesis.speak(utterance);
+    // Chrome can clip the first word if speak() fires on the same tick as cancel()
+    if (wasBusy) {
+      window.setTimeout(() => window.speechSynthesis.speak(utterance), 60);
+    } else {
+      window.speechSynthesis.speak(utterance);
+    }
   });
 }
 

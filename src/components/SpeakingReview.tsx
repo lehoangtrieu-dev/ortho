@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useId, Fragment } from "react";
 import {
   RotateCcw,
   ArrowRight,
@@ -8,14 +8,29 @@ import {
   Square,
   AlertCircle,
   Settings as SettingsIcon,
+  Volume2,
+  ChevronRight,
+  Loader2,
 } from "lucide-react";
 import type {
   CEFRLevel,
+  SpeakingCorrectionCategory,
   SpeakingEvaluation,
   SpeakingPart,
   SpeakingRecordedAnswer,
+  SpeakingTranscriptSegment,
 } from "../types";
-import { addCustomWordToSettings, getLocalSettings } from "../lib/settings";
+import {
+  addCustomWordToSettings,
+  getLocalSettings,
+  getSpeakingSettings,
+} from "../lib/settings";
+import { speakText, stopSpeaking } from "../lib/audio";
+import {
+  getSupertonicStatus,
+  isSupertonicVoice,
+  subscribeSupertonicStatus,
+} from "../lib/supertonic";
 import { useAuth } from "../lib/auth";
 
 interface Props {
@@ -37,6 +52,38 @@ const CRITERIA_LABELS = [
   { key: "pronunciation", label: "Pronunciation" },
 ] as const;
 
+const CATEGORY_STYLES: Record<
+  SpeakingCorrectionCategory,
+  {
+    label: string;
+    text: string;
+    inlineText: string;
+    legendUnderline: string;
+  }
+> = {
+  grammar: {
+    label: "Grammar",
+    text: "text-orange-600",
+    inlineText:
+      "text-orange-600 decoration-orange-500 hover:bg-orange-500/8 focus-visible:outline-orange-600",
+    legendUnderline: "decoration-orange-500",
+  },
+  vocabulary: {
+    label: "Vocabulary",
+    text: "text-violet-600",
+    inlineText:
+      "text-violet-600 decoration-violet-500 hover:bg-violet-500/8 focus-visible:outline-violet-600",
+    legendUnderline: "decoration-violet-500",
+  },
+  pronunciation: {
+    label: "Pronunciation",
+    text: "text-sky-600",
+    inlineText:
+      "text-sky-600 decoration-sky-500 hover:bg-sky-500/8 focus-visible:outline-sky-600",
+    legendUnderline: "decoration-sky-500",
+  },
+};
+
 function formatBand(band: number): string {
   return Number.isFinite(band) ? band.toFixed(1) : "—";
 }
@@ -51,6 +98,150 @@ function bandBadgeStyle(band: number): string {
   return "border-amber-500/40 bg-amber-50 text-amber-800";
 }
 
+function resolveCategory(
+  category?: SpeakingCorrectionCategory,
+): SpeakingCorrectionCategory {
+  if (category && category in CATEGORY_STYLES) return category;
+  return "grammar";
+}
+
+function needsSpaceBetween(prevText: string, nextText: string): boolean {
+  if (!prevText || !nextText) return false;
+  if (/\s$/.test(prevText) || /^\s/.test(nextText)) return false;
+  if (/[([{"'“‘/—-]$/.test(prevText)) return false;
+  if (/^[.,!?;:)\]}"'”’%]/.test(nextText)) return false;
+  return true;
+}
+
+function findMatchedVocabInPhrase(
+  phrase: string,
+  wordsIndex: Record<string, CEFRLevel>,
+): string[] {
+  const cleaned = phrase
+    .toLowerCase()
+    .replace(/[.,!?;:()[\]"'“”‘’]/g, "")
+    .trim();
+  if (!cleaned) return [];
+
+  const matches: string[] = [];
+  if (wordsIndex[cleaned]) {
+    matches.push(cleaned);
+    return matches;
+  }
+
+  for (const token of cleaned.split(/\s+/)) {
+    if (token.length >= 3 && wordsIndex[token] && !matches.includes(token)) {
+      matches.push(token);
+    }
+  }
+  return matches.slice(0, 2);
+}
+
+interface InlineCorrectionProps {
+  popoverId: string;
+  segment: SpeakingTranscriptSegment;
+  wordsIndex: Record<string, CEFRLevel>;
+  addedWords: Set<string>;
+  onAddWord: (word: string) => void;
+}
+
+const InlineCorrection = ({
+  popoverId,
+  segment,
+  wordsIndex,
+  addedWords,
+  onAddWord,
+}: InlineCorrectionProps) => {
+  const category = resolveCategory(segment.category);
+  const style = CATEGORY_STYLES[category];
+  const original = segment.text.trim();
+  const corrected = (segment.corrected ?? "").trim();
+
+  const isSameWordPronunciation =
+    category === "pronunciation" &&
+    original.length > 0 &&
+    (corrected.length === 0 ||
+      corrected.toLowerCase() === original.toLowerCase());
+
+  const isDeletionOnly = original.length > 0 && corrected.length === 0 && !isSameWordPronunciation;
+  const triggerText = isSameWordPronunciation
+    ? original
+    : isDeletionOnly
+      ? original
+      : corrected;
+
+  const matchedWords = findMatchedVocabInPhrase(
+    corrected || original,
+    wordsIndex,
+  );
+
+  return (
+    <span className="inline">
+      {!isSameWordPronunciation && !isDeletionOnly && original.length > 0 && (
+        <>
+          <span className="line-through decoration-blue-950/35 text-blue-950/35">
+            {original}
+          </span>{" "}
+        </>
+      )}
+
+      <button
+        type="button"
+        popoverTarget={popoverId}
+        className={`inline font-medium underline decoration-dashed decoration-[1.5px] underline-offset-[5px] rounded-xs px-0.5 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
+          isDeletionOnly
+            ? "line-through text-blue-950/45 decoration-orange-500 hover:bg-orange-500/8 focus-visible:outline-orange-600"
+            : style.inlineText
+        }`}
+      >
+        {triggerText}
+      </button>
+
+      <div
+        id={popoverId}
+        popover="auto"
+        className="correction-popover w-72 max-w-[calc(100vw-2rem)] p-3 rounded-md border border-blue-950/20 bg-white shadow-sm text-left space-y-1.5"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span
+            className={`text-[9px] uppercase tracking-widest font-bold ${style.text}`}
+          >
+            {style.label}
+          </span>
+
+          {matchedWords.length > 0 && (
+            <div className="flex items-center gap-1.5">
+              {matchedWords.map((word) => {
+                const isAdded = addedWords.has(word);
+                return (
+                  <button
+                    key={word}
+                    type="button"
+                    disabled={isAdded}
+                    onClick={() => onAddWord(word)}
+                    className={`inline-flex items-center gap-1 text-[10px] tracking-wide transition-colors ${
+                      isAdded
+                        ? "text-emerald-700 cursor-default"
+                        : "text-blue-950/60 hover:text-blue-950 cursor-pointer"
+                    }`}
+                  >
+                    {isAdded ? <Check size={10} /> : <Plus size={10} />}
+                    <span>{word}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <p className="text-xs text-blue-950/80 leading-relaxed">
+          {segment.reason || (isDeletionOnly ? "Remove extra wording." : "")}
+        </p>
+      </div>
+    </span>
+  );
+};
+
 export const SpeakingReview = ({
   part,
   evaluation,
@@ -63,11 +254,21 @@ export const SpeakingReview = ({
   onOpenSettings,
 }: Props) => {
   const { user } = useAuth();
+  const baseId = useId();
   const [addedWords, setAddedWords] = useState<Set<string>>(
     () => new Set(getLocalSettings().customWords),
   );
   const [playingIndex, setPlayingIndex] = useState<number | null>(null);
+  const [speakingSampleIndex, setSpeakingSampleIndex] = useState<number | null>(
+    null,
+  );
+  const [ttsStatus, setTtsStatus] = useState(() => getSupertonicStatus());
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const ttsRunIdRef = useRef(0);
+
+  useEffect(() => {
+    return subscribeSupertonicStatus(setTtsStatus);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -75,11 +276,53 @@ export const SpeakingReview = ({
         audioRef.current.pause();
         audioRef.current = null;
       }
+      ttsRunIdRef.current += 1;
+      stopSpeaking();
     };
   }, []);
 
+  const stopSampleSpeech = () => {
+    ttsRunIdRef.current += 1;
+    stopSpeaking();
+    setSpeakingSampleIndex(null);
+  };
+
+  const toggleSpeakSample = async (index: number, text?: string) => {
+    const clean = text?.trim();
+    if (!clean) return;
+
+    if (speakingSampleIndex === index) {
+      stopSampleSpeech();
+      return;
+    }
+
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+      setPlayingIndex(null);
+    }
+
+    ttsRunIdRef.current += 1;
+    const runId = ttsRunIdRef.current;
+    setSpeakingSampleIndex(index);
+
+    const settings = getSpeakingSettings();
+    try {
+      await speakText(clean, {
+        rate: settings.speechRate,
+        voiceURI: settings.voiceURI,
+      });
+    } finally {
+      if (ttsRunIdRef.current === runId) {
+        setSpeakingSampleIndex(null);
+      }
+    }
+  };
+
   const togglePlayRecording = (index: number, url?: string) => {
     if (!url) return;
+
+    stopSampleSpeech();
 
     if (playingIndex === index && audioRef.current) {
       audioRef.current.pause();
@@ -124,9 +367,7 @@ export const SpeakingReview = ({
         <div className="inline-flex items-center justify-center w-12 h-12 rounded-full border border-rose-200 bg-rose-50 text-rose-600 mb-5">
           <AlertCircle size={22} />
         </div>
-        <h2 className="text-xl font-bold text-blue-950 mb-2">
-          Review failed
-        </h2>
+        <h2 className="text-xl font-bold text-blue-950 mb-2">Review failed</h2>
         <p className="text-sm text-blue-950/65 leading-relaxed mb-8">
           {error || "Something went wrong."}
         </p>
@@ -256,136 +497,214 @@ export const SpeakingReview = ({
         )}
       </div>
 
-      {/* Sentence-by-sentence breakdown: Corrected ABOVE Original */}
-      <div className="space-y-8">
-        <div className="border-b border-blue-950/15 pb-3">
+      {/* Inline Annotated Transcript */}
+      <div className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-blue-950/15 pb-3">
           <h3 className="text-xs uppercase tracking-widest font-bold text-blue-950/70">
             Transcript
           </h3>
+
+          <div className="flex flex-wrap items-center gap-4 text-[10px] uppercase tracking-widest text-blue-950/55">
+            {(
+              ["grammar", "vocabulary", "pronunciation"] as SpeakingCorrectionCategory[]
+            ).map((cat) => (
+              <span
+                key={cat}
+                className={`underline decoration-dashed decoration-[1.5px] underline-offset-4 ${CATEGORY_STYLES[cat].text} ${CATEGORY_STYLES[cat].legendUnderline}`}
+              >
+                {CATEGORY_STYLES[cat].label}
+              </span>
+            ))}
+          </div>
         </div>
 
-        {evaluation.answers.map((answerReview, qIdx) => {
-          const clip = recordings[qIdx];
-          const isPlaying = playingIndex === qIdx;
+        <div className="space-y-6">
+          {evaluation.answers.map((answerReview, qIdx) => {
+            const clip = recordings[qIdx];
+            const isPlaying = playingIndex === qIdx;
+            const segments = answerReview.segments ?? [];
 
-          return (
-            <div key={qIdx} className="space-y-4">
-              {/* Question Header + Audio Playback */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-baseline gap-2.5">
-                  <span className="text-[10px] uppercase tracking-widest text-blue-950/40 font-bold">
-                    {part === 2 ? "Cue Card" : `Q${qIdx + 1}`}
-                  </span>
-                  <h4 className="text-sm sm:text-base font-bold text-blue-950">
-                    {answerReview.question}
-                  </h4>
+            const matchableVocab = Array.from(
+              new Set(
+                (answerReview.upgradedVocab ?? [])
+                  .map((w) => w.trim().toLowerCase())
+                  .filter((w) => Boolean(wordsIndex[w])),
+              ),
+            );
+
+            return (
+              <div
+                key={qIdx}
+                className="p-5 rounded-md border border-blue-950/15 bg-white space-y-3.5"
+              >
+                {/* Question Header + Audio Playback */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-baseline gap-2.5 min-w-0">
+                    <span className="text-[10px] uppercase tracking-widest text-blue-950/40 font-bold shrink-0">
+                      {part === 2 ? "Cue Card" : `Q${qIdx + 1}`}
+                    </span>
+                    <h4 className="text-sm sm:text-base font-bold text-blue-950">
+                      {answerReview.question}
+                    </h4>
+                  </div>
+
+                  {clip && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        togglePlayRecording(qIdx, clip.audio.objectUrl)
+                      }
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border border-blue-950/20 text-[10px] uppercase tracking-widest text-blue-950/70 hover:border-blue-950/50 hover:text-blue-950 transition-colors cursor-pointer shrink-0"
+                    >
+                      {isPlaying ? <Square size={10} /> : <Play size={10} />}
+                      <span>
+                        {isPlaying
+                          ? "Stop"
+                          : `Play (${clip.audio.durationSec}s)`}
+                      </span>
+                    </button>
+                  )}
                 </div>
 
-                {clip && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      togglePlayRecording(qIdx, clip.audio.objectUrl)
+                {/* Inline Diff Paragraph */}
+                <div className="text-xs sm:text-sm text-blue-950/90 leading-[2.1]">
+                  {segments.map((seg, sIdx) => {
+                    const prev = sIdx > 0 ? segments[sIdx - 1] : null;
+                    const prevDisplay = prev
+                      ? prev.isCorrection
+                        ? (prev.corrected?.trim() || prev.text.trim())
+                        : prev.text
+                      : "";
+                    const currDisplay = seg.isCorrection
+                      ? (seg.text.trim() || seg.corrected?.trim() || "")
+                      : seg.text;
+
+                    const spacer =
+                      prev && needsSpaceBetween(prevDisplay, currDisplay)
+                        ? " "
+                        : "";
+
+                    if (!seg.isCorrection) {
+                      return (
+                        <Fragment key={sIdx}>
+                          {spacer}
+                          {seg.text}
+                        </Fragment>
+                      );
                     }
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-blue-950/20 text-[10px] uppercase tracking-widest text-blue-950/70 hover:border-blue-950/50 hover:text-blue-950 transition-colors cursor-pointer"
-                  >
-                    {isPlaying ? <Square size={10} /> : <Play size={10} />}
-                    <span>
-                      {isPlaying ? "Stop" : `Play (${clip.audio.durationSec}s)`}
-                    </span>
-                  </button>
+
+                    const popoverId = `${baseId}-corr-${qIdx}-${sIdx}`;
+                    return (
+                      <Fragment key={sIdx}>
+                        {spacer}
+                        <InlineCorrection
+                          popoverId={popoverId}
+                          segment={seg}
+                          wordsIndex={wordsIndex}
+                          addedWords={addedWords}
+                          onAddWord={(w) => void handleAddToOrtho(w)}
+                        />
+                      </Fragment>
+                    );
+                  })}
+                </div>
+
+                {/* Matched Ortho Vocabulary Quick-Add */}
+                {matchableVocab.length > 0 && (
+                  <div className="pt-2.5 border-t border-dashed border-blue-950/10 flex flex-wrap items-center gap-1.5">
+                    {matchableVocab.map((word) => {
+                      const isAdded = addedWords.has(word);
+                      const lvl = wordsIndex[word];
+
+                      return (
+                        <button
+                          key={word}
+                          type="button"
+                          disabled={isAdded}
+                          onClick={() => void handleAddToOrtho(word)}
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-[10px] tracking-wide border transition-colors ${
+                            isAdded
+                              ? "border-emerald-600/30 text-emerald-700 cursor-default"
+                              : "border-blue-950/20 text-blue-950/75 hover:border-blue-950 hover:text-blue-950 cursor-pointer"
+                          }`}
+                        >
+                          {isAdded ? <Check size={10} /> : <Plus size={10} />}
+                          <span>{word}</span>
+                          {lvl && (
+                            <span className="opacity-45 text-[9px]">{lvl}</span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Collapsible Band 8 Rewrite */}
+                {answerReview.band8Version?.trim() && (
+                  <details className="group pt-2.5 border-t border-dashed border-blue-950/10">
+                    <summary className="list-none flex items-center justify-between gap-2 cursor-pointer select-none text-[10px] uppercase tracking-widest text-blue-950/55 hover:text-blue-950 transition-colors [&::-webkit-details-marker]:hidden">
+                      <span className="inline-flex items-center gap-1.5 font-bold">
+                        <ChevronRight
+                          size={12}
+                          className="transition-transform group-open:rotate-90"
+                        />
+                        <span>Band 8</span>
+                      </span>
+                    </summary>
+
+                    <div className="mt-3 pl-3.5 border-l-2 border-blue-950/20 space-y-2.5">
+                      <p className="text-xs sm:text-sm text-blue-950/85 leading-[1.9]">
+                        {answerReview.band8Version}
+                      </p>
+
+                      {(() => {
+                        const isActive = speakingSampleIndex === qIdx;
+                        const isGenerating =
+                          isActive &&
+                          isSupertonicVoice(getSpeakingSettings().voiceURI) &&
+                          (ttsStatus.state === "loading" ||
+                            ttsStatus.state === "synthesizing");
+
+                        return (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void toggleSpeakSample(
+                                qIdx,
+                                answerReview.band8Version,
+                              )
+                            }
+                            aria-busy={isGenerating}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-[10px] uppercase tracking-widest transition-colors cursor-pointer ${
+                              isGenerating
+                                ? "border-blue-950/35 bg-blue-950/5 text-blue-950"
+                                : "border-blue-950/20 text-blue-950/65 hover:border-blue-950/50 hover:text-blue-950"
+                            }`}
+                          >
+                            {isGenerating ? (
+                              <Loader2 size={11} className="animate-spin" />
+                            ) : isActive ? (
+                              <Square size={10} />
+                            ) : (
+                              <Volume2 size={11} />
+                            )}
+                            <span>
+                              {isGenerating
+                                ? ttsStatus.message || "Generating..."
+                                : isActive
+                                  ? "Stop"
+                                  : "Listen"}
+                            </span>
+                          </button>
+                        );
+                      })()}
+                    </div>
+                  </details>
                 )}
               </div>
-
-              {/* Sentence cards */}
-              <div className="space-y-3">
-                {answerReview.sentences.map((sent, sIdx) => {
-                  const matchableVocab = (sent.upgradedVocab ?? []).filter(
-                    (w) => Boolean(wordsIndex[w.trim().toLowerCase()]),
-                  );
-
-                  return (
-                    <div
-                      key={sIdx}
-                      className={`p-4 rounded-md border space-y-2.5 ${
-                        sent.hasErrors
-                          ? "border-blue-950/15 bg-white"
-                          : "border-emerald-500/25 bg-emerald-50/30"
-                      }`}
-                    >
-                      {/* Corrected / Band 8+ sentence ABOVE */}
-                      <div className="space-y-1">
-                        <span
-                          className="inline-block text-[9px] uppercase tracking-widest font-bold px-2 py-0.5 rounded-full border border-emerald-500/35 bg-emerald-50 text-emerald-700"
-                        >
-                          {sent.hasErrors ? "Corrected" : "Good"}
-                        </span>
-                        <p className="text-sm sm:text-base font-semibold text-blue-950 leading-relaxed">
-                          {sent.corrected}
-                        </p>
-                      </div>
-
-                      {/* Original spoken sentence BELOW */}
-                      {sent.hasErrors && (
-                        <div className="pt-2 border-t border-dashed border-blue-950/10 space-y-1">
-                          <span className="inline-block text-[9px] uppercase tracking-widest text-rose-600/80 font-semibold">
-                            Original
-                          </span>
-                          <p className="text-xs sm:text-sm text-rose-700/80 leading-relaxed">
-                            {sent.original}
-                          </p>
-                        </div>
-                      )}
-
-                      {/* Explanation + 1-click Add to Ortho */}
-                      <div className="pt-1 flex flex-wrap items-center justify-between gap-2">
-                        <p className="text-xs text-blue-950/60 leading-relaxed">
-                          {sent.explanation}
-                        </p>
-
-                        {matchableVocab.length > 0 && (
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            {matchableVocab.map((word) => {
-                              const key = word.trim().toLowerCase();
-                              const isAdded = addedWords.has(key);
-                              const lvl = wordsIndex[key];
-
-                              return (
-                                <button
-                                  key={key}
-                                  type="button"
-                                  disabled={isAdded}
-                                  onClick={() => handleAddToOrtho(key)}
-                                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] tracking-wide border transition-colors ${
-                                    isAdded
-                                      ? "border-emerald-500/30 bg-emerald-50 text-emerald-700 cursor-default"
-                                      : "border-blue-950/25 bg-blue-950/3 text-blue-950 hover:border-blue-950 hover:bg-blue-950/8 cursor-pointer"
-                                  }`}
-                                >
-                                  {isAdded ? (
-                                    <Check size={10} />
-                                  ) : (
-                                    <Plus size={10} />
-                                  )}
-                                  <span>{key}</span>
-                                  {lvl && (
-                                    <span className="opacity-50 text-[9px]">
-                                      {lvl}
-                                    </span>
-                                  )}
-                                </button>
-                              );
-                            })}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
 
       {/* Repeat or Continue Action Bar */}

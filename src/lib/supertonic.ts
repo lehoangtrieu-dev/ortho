@@ -509,7 +509,8 @@ async function playFloat32Audio(
 
         signal.addEventListener("abort", onAbort, { once: true });
         source.onended = done;
-        source.start(0);
+        // Small lookahead prevents Web Audio from dropping the first audio quantum on resume
+        source.start(ctx.currentTime + 0.04);
       });
       return;
     }

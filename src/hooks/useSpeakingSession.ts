@@ -455,7 +455,11 @@ export function useSpeakingSession() {
 
       const nextIndex = currentPromptIndex + 1;
       if (nextIndex < prompts.length) {
+        const waitRunId = speechRunIdRef.current;
         setCurrentPromptIndex(nextIndex);
+        // Brief pause after releasing the mic so OS/Bluetooth audio output settles before next question
+        await new Promise((r) => window.setTimeout(r, 300));
+        if (speechRunIdRef.current !== waitRunId) return;
         await presentPrompt(prompts[nextIndex], part, true);
       } else {
         await runEvaluation(part, nextClips);

@@ -184,49 +184,56 @@ const EVALUATION_SCHEMA = {
         type: "OBJECT",
         properties: {
           question: { type: "STRING" },
-          sentences: {
+          segments: {
             type: "ARRAY",
+            description:
+              "Ordered transcript segments reconstructing the candidate's full spoken answer as one continuous paragraph, with inline corrections embedded where errors or upgrades occur.",
             items: {
               type: "OBJECT",
               properties: {
-                original: {
+                text: {
                   type: "STRING",
                   description:
-                    "Exact verbatim sentence spoken by the candidate (preserving grammar mistakes and false starts).",
+                    "Verbatim spoken text. When isCorrection is false: unchanged spoken text (including punctuation and spaces). When isCorrection is true: the exact faulty phrase (usually 1-5 words) spoken by the candidate, or empty string if inserting a missing word.",
+                },
+                isCorrection: {
+                  type: "BOOLEAN",
+                  description:
+                    "False for unchanged text; true for an inline correction or natural upgrade.",
                 },
                 corrected: {
                   type: "STRING",
                   description:
-                    "Natural Band 8.0+ corrected and slightly upgraded version of that exact sentence while keeping the candidate's meaning.",
+                    "When isCorrection is true: the natural replacement phrase (or the same word for pure pronunciation feedback, or empty string to delete a redundant word). Empty string when isCorrection is false.",
                 },
-                hasErrors: {
-                  type: "BOOLEAN",
+                category: {
+                  type: "STRING",
+                  enum: ["grammar", "vocabulary", "pronunciation"],
                   description:
-                    "True if the original sentence had grammar, vocabulary, phrasing, or pronunciation errors, or can be meaningfully improved.",
+                    "Error category when isCorrection is true: 'grammar' (tense, articles, plurals, prepositions, syntax), 'vocabulary' (collocations, word choice, natural phrasing), or 'pronunciation' (clear mispronunciation or wrong stress heard in the audio).",
                 },
-                explanation: {
+                reason: {
                   type: "STRING",
                   description:
-                    "Short 1-sentence note explaining what was fixed or upgraded (or 'Natural and accurate.' if no fix needed).",
-                },
-                upgradedVocab: {
-                  type: "ARRAY",
-                  items: { type: "STRING" },
-                  description:
-                    "0-3 useful single words or short phrases (base/dictionary form, lowercase) from the corrected sentence worth studying.",
+                    "Short 1-sentence explanation for the popup when isCorrection is true (e.g., \"Use 'various' directly before a plural noun without 'of'.\" or \"Stress the second syllable: de-VEL-op-ment.\"). Empty string when isCorrection is false.",
                 },
               },
-              required: [
-                "original",
-                "corrected",
-                "hasErrors",
-                "explanation",
-                "upgradedVocab",
-              ],
+              required: ["text", "isCorrection"],
             },
           },
+          band8Version: {
+            type: "STRING",
+            description:
+              "A natural, spoken Band 8.0+ rewrite of the candidate's answer preserving their own ideas (2-4 sentences for Part 1/3; ~140-180 words for Part 2).",
+          },
+          upgradedVocab: {
+            type: "ARRAY",
+            items: { type: "STRING" },
+            description:
+              "0-5 useful single words or short phrases (base/dictionary form, lowercase) from your corrections or Band 8 rewrite worth studying.",
+          },
         },
-        required: ["question", "sentences"],
+        required: ["question", "segments", "band8Version", "upgradedVocab"],
       },
     },
   },
@@ -251,11 +258,18 @@ function buildSystemInstruction(part: SpeakingPart): string {
 
 INSTRUCTIONS:
 1. Listen carefully to EVERY attached audio recording.
-2. Transcribe what the candidate ACTUALLY said sentence-by-sentence in "original" — do NOT silently fix their mistakes in "original". Preserve grammar errors, missing articles/plurals, awkward collocations, and notable hesitation fillers. If a recording is silent or unintelligible, state "(No clear speech detected)" in "original" and score honestly.
-3. For each sentence, write a natural, spoken Band 8.0+ version in "corrected" that fixes all errors and gently upgrades weak phrasing while staying faithful to the candidate's own ideas and natural speaking tone (not robotic essay English).
-4. Set "hasErrors": false ONLY if the original sentence is already natural, idiomatic, and grammatically accurate.
-5. In "explanation", give a crisp, specific 1-sentence note (e.g., "Use past simple 'went' for a finished time; 'grab a bite' sounds more natural than 'eat small food'." or note any clear pronunciation issue you heard in the audio).
-6. In "upgradedVocab", list 0-3 high-value base-form words or short phrases (lowercase, e.g. "sustainable", "cut down on", "unwind") used in "corrected" that a learner could add to their flashcard deck.
+2. Reconstruct each spoken answer as an ordered list of inline "segments" that read together as one continuous, verbatim paragraph. Do NOT silently fix mistakes inside unchanged segments (isCorrection: false). If a recording is silent or unintelligible, return one unchanged segment with text "(No clear speech detected)" and score honestly.
+3. Whenever the candidate makes a mistake or uses awkward phrasing, split out ONLY that tight span (typically 1–5 words) as a correction segment (isCorrection: true) with:
+   - "text": the exact faulty words spoken (e.g. "various of places", "go travel", "a long days")
+   - "corrected": the natural Band 8.0+ spoken fix (e.g. "various places", "travel", "long days") — stay faithful to the candidate's ideas and natural spoken tone (not stiff essay prose)
+   - "category":
+     * "grammar" for articles, plurals, tenses, prepositions, verb forms, word order
+     * "vocabulary" for unnatural collocations, wrong word choice, or phrasing upgrades
+     * "pronunciation" ONLY when you clearly hear a mispronounced sound, dropped final consonant, or wrong word stress in the audio (keep "corrected" equal to "text" if the wording itself was right, and explain the sound/stress cleanly in "reason")
+   - "reason": a crisp, specific 1-sentence explanation shown in a popup when the learner taps the fix.
+4. Keep corrections focused and high-impact — do not rewrite already natural parts of a sentence.
+5. In "band8Version", write a natural, conversational Band 8.0+ version of the candidate's answer that keeps their own ideas and opinions while upgrading fluency, discourse markers, collocations, and grammatical range (2–4 natural spoken sentences for Part 1/3; ~140–180 words for Part 2). If the recording had no clear speech, provide a concise natural Band 8 sample answer to the question.
+6. In "upgradedVocab", list 0–5 high-value base-form words or short phrases (lowercase, e.g. "unwind", "cut down on", "continuous work") from your corrections or Band 8 version worth studying.
 7. Score all 4 official IELTS Speaking criteria strictly and realistically in 0.5 increments (e.g., 5.5, 6.0, 6.5, 7.0, 7.5, 8.0) based on the actual audio (including pronunciation, stress, intonation, pauses, and pacing). Compute "overallBand" as the IELTS average rounded to the nearest 0.5.
 8. Keep criteria feedback, strengths, and improvements concise, actionable, and honest.`;
 }

@@ -47,6 +47,7 @@ interface SupertonicRuntime {
   vectorEstOrt: OrtType.InferenceSession;
   vocoderOrt: OrtType.InferenceSession;
   styles: Map<string, LoadedStyle>;
+  usedWebGpu: boolean;
 }
 
 let runtime: SupertonicRuntime | null = null;
@@ -200,7 +201,54 @@ function preprocessTextEn(rawText: string): string {
   return `<en>${text}</en>`;
 }
 
-function chunkText(text: string, maxLen = 280): string[] {
+function splitLongSentence(sentence: string, maxLen: number): string[] {
+  if (sentence.length <= maxLen) return [sentence];
+
+  // Split at clause punctuation first (commas, semicolons, colons, dashes)
+  const clauses = sentence
+    .split(/(?<=[,;:\u2014-])\s+/)
+    .map((c) => c.trim())
+    .filter(Boolean);
+
+  const parts: string[] = [];
+  let current = "";
+  for (const clause of clauses) {
+    if (clause.length > maxLen) {
+      if (current) {
+        parts.push(current);
+        current = "";
+      }
+      // Hard word-boundary split for very long punctuation-free clauses
+      const words = clause.split(/\s+/);
+      let line = "";
+      for (const word of words) {
+        if (line && line.length + word.length + 1 > maxLen) {
+          parts.push(line);
+          line = word;
+        } else {
+          line = line ? `${line} ${word}` : word;
+        }
+      }
+      if (line) parts.push(line);
+      continue;
+    }
+
+    if (current && current.length + clause.length + 1 > maxLen) {
+      parts.push(current);
+      current = clause;
+    } else {
+      current = current ? `${current} ${clause}` : clause;
+    }
+  }
+  if (current) parts.push(current);
+  return parts;
+}
+
+/**
+ * Splits text into short sentence/clause chunks (<= 150 chars) so Supertonic's
+ * flow-matching alignment stays sharp and does not skip words mid-sentence.
+ */
+function chunkText(text: string, maxLen = 150): string[] {
   const paragraphs = text
     .trim()
     .split(/\n\s*\n+/)
@@ -209,17 +257,31 @@ function chunkText(text: string, maxLen = 280): string[] {
 
   const chunks: string[] = [];
   for (const paragraph of paragraphs) {
-    const sentences = paragraph.split(/(?<=[.!?])\s+/);
+    const sentences = paragraph
+      .split(/(?<=[.!?])\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
     let current = "";
     for (const sentence of sentences) {
-      if (current.length + sentence.length + 1 <= maxLen) {
-        current = current ? `${current} ${sentence}` : sentence;
+      if (sentence.length > maxLen) {
+        if (current) {
+          chunks.push(current);
+          current = "";
+        }
+        chunks.push(...splitLongSentence(sentence, maxLen));
+        continue;
+      }
+
+      // Only merge very short consecutive sentences; keep normal sentences isolated
+      if (current && current.length + sentence.length + 1 <= 90) {
+        current = `${current} ${sentence}`;
       } else {
-        if (current) chunks.push(current.trim());
+        if (current) chunks.push(current);
         current = sentence;
       }
     }
-    if (current) chunks.push(current.trim());
+    if (current) chunks.push(current);
   }
   return chunks;
 }
@@ -283,7 +345,7 @@ async function inferChunk(
   text: string,
   style: LoadedStyle,
   speed: number,
-  totalStep = 5,
+  totalStep = 8,
   isCancelled?: () => boolean,
 ): Promise<Float32Array | null> {
   if (isCancelled?.()) return null;
@@ -425,7 +487,11 @@ async function inferChunk(
     if (isCancelled?.()) return null;
 
     const fullWav = wavTensor.data as Float32Array;
-    const trimLen = Math.min(fullWav.length, Math.max(1, wavLen));
+    // Keep a tiny trailing margin so final consonants are not clipped
+    const trimLen = Math.min(
+      fullWav.length,
+      Math.max(1, wavLen + Math.floor(0.06 * sampleRate)),
+    );
     return fullWav.slice(0, trimLen);
   } finally {
     textIdsTensor.dispose();
@@ -541,6 +607,7 @@ self.addEventListener("message", async (event: MessageEvent) => {
         vectorEstOrt: sessions.vectorEst,
         vocoderOrt: sessions.vocoder,
         styles: new Map(),
+        usedWebGpu: webGpuActiveCount > 0,
       };
 
       // Preload initial requested voice style if provided
@@ -587,7 +654,11 @@ self.addEventListener("message", async (event: MessageEvent) => {
 
         const chunks = chunkText(text);
         const segments: Float32Array[] = [];
-        const silenceLen = Math.floor(0.25 * runtime.cfgs.ae.sample_rate);
+        const sampleRate = runtime.cfgs.ae.sample_rate;
+        const leadSilenceLen = Math.floor(0.18 * sampleRate);
+        const interSilenceLen = Math.floor(0.24 * sampleRate);
+        const tailSilenceLen = Math.floor(0.12 * sampleRate);
+        const totalSteps = runtime.usedWebGpu ? 10 : 8;
 
         for (let i = 0; i < chunks.length; i++) {
           if (isCancelled()) {
@@ -599,7 +670,7 @@ self.addEventListener("message", async (event: MessageEvent) => {
             chunks[i],
             style,
             speed,
-            5,
+            totalSteps,
             isCancelled,
           );
           if (!seg) {
@@ -608,7 +679,7 @@ self.addEventListener("message", async (event: MessageEvent) => {
           }
           if (seg.length > 0) {
             if (segments.length > 0) {
-              segments.push(new Float32Array(silenceLen));
+              segments.push(new Float32Array(interSilenceLen));
             }
             segments.push(seg);
           }
@@ -619,9 +690,20 @@ self.addEventListener("message", async (event: MessageEvent) => {
           return;
         }
 
-        const totalLen = segments.reduce((sum, s) => sum + s.length, 0);
-        const audio = new Float32Array(totalLen);
-        let offset = 0;
+        const speechLen = segments.reduce((sum, s) => sum + s.length, 0);
+        if (speechLen === 0) {
+          self.postMessage({
+            id,
+            ok: true,
+            result: { audio: new Float32Array(0), sampleRate },
+          });
+          return;
+        }
+
+        const audio = new Float32Array(
+          leadSilenceLen + speechLen + tailSilenceLen,
+        );
+        let offset = leadSilenceLen;
         for (const seg of segments) {
           audio.set(seg, offset);
           offset += seg.length;
@@ -633,7 +715,7 @@ self.addEventListener("message", async (event: MessageEvent) => {
             ok: true,
             result: {
               audio,
-              sampleRate: runtime.cfgs.ae.sample_rate,
+              sampleRate,
             },
           },
           [audio.buffer],
