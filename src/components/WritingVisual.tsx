@@ -1,10 +1,11 @@
-import { useId } from "react";
-import { ArrowRight } from "lucide-react";
+import { useId, useRef } from "react";
+import { Maximize2, X } from "lucide-react";
 import type {
   WritingMapZoneTone,
   WritingSingleVisual,
   WritingTask1Visual,
 } from "../types";
+import { WritingDiagram } from "./WritingDiagram";
 
 interface Props {
   visual: WritingTask1Visual;
@@ -600,39 +601,259 @@ const TableVisual = ({
   );
 };
 
+function wrapSvgText(text: string, maxChars: number, maxLines = 3): string[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  let current = "";
+  for (const word of words) {
+    const candidate = current ? `${current} ${word}` : word;
+    if (candidate.length <= maxChars || !current) {
+      current = candidate;
+    } else {
+      lines.push(current);
+      current = word;
+      if (lines.length === maxLines - 1) break;
+    }
+  }
+  if (current) lines.push(current);
+  return lines.slice(0, maxLines);
+}
+
 const ProcessVisual = ({
   visual,
 }: {
   visual: Extract<WritingSingleVisual, { kind: "process" }>;
 }) => {
+  const markerId = useId();
+  const arrowId = `${markerId}-proc-arrow`;
+  const loopArrowId = `${markerId}-loop-arrow`;
+
+  const steps = visual.steps;
+  const cols = steps.length > 6 ? 4 : 3;
+  const rows = Math.ceil(steps.length / cols);
+
+  const width = 520;
+  const padX = 12;
+  const padTop = 14;
+  const gapX = cols === 4 ? 18 : 26;
+  const hasLoop =
+    typeof visual.loopTo === "number" &&
+    visual.loopTo >= 0 &&
+    visual.loopTo < steps.length;
+  const gapY = hasLoop ? 40 : 30;
+  const nodeW = (width - padX * 2 - gapX * (cols - 1)) / cols;
+  const nodeH = cols === 4 ? 84 : 88;
+  const height = padTop + rows * nodeH + (rows - 1) * gapY + 14;
+
+  // Serpentine layout: even rows go left -> right, odd rows go right -> left
+  const positioned = steps.map((step, idx) => {
+    const row = Math.floor(idx / cols);
+    const colInRow = idx % cols;
+    const col = row % 2 === 0 ? colInRow : cols - 1 - colInRow;
+    const x = padX + col * (nodeW + gapX);
+    const y = padTop + row * (nodeH + gapY);
+    return { step, idx, row, col, x, y };
+  });
+
+  const maxDetailChars = cols === 4 ? 17 : 22;
+  const maxTitleChars = cols === 4 ? 15 : 20;
+
   return (
-    <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-      {visual.steps.map((step, idx) => {
-        const isLast = idx === visual.steps.length - 1;
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      role="img"
+      aria-label={visual.title}
+      className="w-full h-auto block select-none rounded-xs border border-blue-950/10 bg-white"
+    >
+      <defs>
+        <marker
+          id={arrowId}
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#172554" />
+        </marker>
+        <marker
+          id={loopArrowId}
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5.5"
+          markerHeight="5.5"
+          orient="auto"
+        >
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+        </marker>
+      </defs>
+
+      {/* Connector arrows between sequential steps */}
+      {positioned.slice(0, -1).map((curr, i) => {
+        const next = positioned[i + 1];
+        if (curr.row === next.row) {
+          const goingRight = next.col > curr.col;
+          const x1 = goingRight ? curr.x + nodeW : curr.x;
+          const x2 = goingRight ? next.x - 2 : next.x + nodeW + 2;
+          const y = curr.y + nodeH / 2;
+          return (
+            <line
+              key={`arrow-${i}`}
+              x1={x1}
+              y1={y}
+              x2={x2}
+              y2={y}
+              stroke="#172554"
+              strokeWidth="1.5"
+              markerEnd={`url(#${arrowId})`}
+            />
+          );
+        }
+        // Row drop connector
+        const x = curr.x + nodeW / 2;
+        const y1 = curr.y + nodeH;
+        const y2 = next.y - 2;
         return (
-          <li
-            key={step.title}
-            className="relative p-3 rounded-sm border border-blue-950/15 bg-white space-y-1"
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-blue-950">
-                {step.title}
-              </span>
-              {!isLast && (
-                <ArrowRight
-                  size={12}
-                  aria-hidden="true"
-                  className="text-blue-950/35 shrink-0"
-                />
-              )}
-            </div>
-            <p className="text-[11px] text-blue-950/65 leading-relaxed">
-              {step.detail}
-            </p>
-          </li>
+          <line
+            key={`arrow-${i}`}
+            x1={x}
+            y1={y1}
+            x2={x}
+            y2={y2}
+            stroke="#172554"
+            strokeWidth="1.5"
+            markerEnd={`url(#${arrowId})`}
+          />
         );
       })}
-    </ol>
+
+      {/* Optional Cycle Return Loop Arrow routed cleanly through the middle corridor */}
+      {hasLoop &&
+        (() => {
+          const last = positioned[positioned.length - 1];
+          const target = positioned[visual.loopTo!];
+          const startX = last.x + nodeW / 2;
+          const startY = last.y;
+          const midY = padTop + nodeH + gapY / 2;
+          const targetX = target.x + nodeW / 2;
+          const targetY = target.y + nodeH + 2;
+          const pathD = `M ${startX} ${startY} L ${startX} ${midY} L ${targetX} ${midY} L ${targetX} ${targetY}`;
+          return (
+            <g>
+              <path
+                d={pathD}
+                fill="none"
+                stroke="#0d9488"
+                strokeWidth="1.6"
+                strokeDasharray="4 3"
+                markerEnd={`url(#${loopArrowId})`}
+              />
+              {visual.loopLabel && (
+                <text
+                  x={(startX + targetX) / 2}
+                  y={midY - 5}
+                  textAnchor="middle"
+                  fontSize="8"
+                  fontWeight="700"
+                  fill="#0d9488"
+                >
+                  {visual.loopLabel}
+                </text>
+              )}
+            </g>
+          );
+        })()}
+
+      {/* Step Nodes */}
+      {positioned.map(({ step, idx, x, y }) => {
+        const cleanTitle = step.title.replace(/^\d+\.\s*/, "");
+        const titleLines = wrapSvgText(cleanTitle, maxTitleChars, 2);
+        const detailLines = wrapSvgText(step.detail, maxDetailChars, 2);
+        const cx = x + nodeW / 2;
+        const titleStartY = y + 26;
+        const detailStartY = titleStartY + titleLines.length * 10 + 4;
+
+        return (
+          <g key={step.title}>
+            <title>{`${step.title}: ${step.detail}`}</title>
+            <rect
+              x={x}
+              y={y}
+              width={nodeW}
+              height={nodeH}
+              rx={4}
+              fill="rgba(23,37,84,0.025)"
+              stroke="rgba(23,37,84,0.32)"
+              strokeWidth={1.2}
+            />
+            {/* Step number badge */}
+            <rect
+              x={x + 6}
+              y={y + 6}
+              width={16}
+              height={13}
+              rx={2}
+              fill="#172554"
+            />
+            <text
+              x={x + 14}
+              y={y + 15.5}
+              textAnchor="middle"
+              fontSize="8"
+              fontWeight="700"
+              fill="#ffffff"
+            >
+              {idx + 1}
+            </text>
+
+            {/* Optional spec badge (e.g. 1,300 °C) */}
+            {step.spec && (
+              <text
+                x={x + nodeW - 6}
+                y={y + 15}
+                textAnchor="end"
+                fontSize="7.2"
+                fontWeight="700"
+                fill="#b45309"
+              >
+                {step.spec}
+              </text>
+            )}
+
+            {/* Node Title */}
+            {titleLines.map((line, lIdx) => (
+              <text
+                key={`t-${lIdx}`}
+                x={cx}
+                y={titleStartY + lIdx * 10}
+                textAnchor="middle"
+                fontSize={cols === 4 ? 8 : 8.8}
+                fontWeight="700"
+                fill="#172554"
+              >
+                {line}
+              </text>
+            ))}
+
+            {/* Short Keyword Cue */}
+            {detailLines.map((line, lIdx) => (
+              <text
+                key={`d-${lIdx}`}
+                x={cx}
+                y={detailStartY + lIdx * 9.5}
+                textAnchor="middle"
+                fontSize={cols === 4 ? 6.8 : 7.4}
+                fill="rgba(23,37,84,0.6)"
+              >
+                {line}
+              </text>
+            ))}
+          </g>
+        );
+      })}
+    </svg>
   );
 };
 
@@ -718,66 +939,115 @@ const SingleVisualBody = ({ visual }: { visual: WritingSingleVisual }) => {
       return <TableVisual visual={visual} />;
     case "process":
       return <ProcessVisual visual={visual} />;
+    case "diagram":
+      return <WritingDiagram diagramId={visual.diagramId} title={visual.title} />;
     case "map":
       return <MapVisual visual={visual} />;
   }
 };
 
-export const WritingVisual = ({ visual }: Props) => {
+const VisualContent = ({ visual }: Props) => {
   if (visual.kind === "combo") {
     return (
-      <figure className="p-4 rounded-md border border-blue-950/15 bg-blue-950/[0.015] space-y-4">
-        <figcaption className="space-y-0.5">
-          <div className="text-xs sm:text-sm font-bold text-blue-950">
-            {visual.title}
-          </div>
-          {visual.subtitle && (
-            <div className="text-[11px] text-blue-950/50">
-              {visual.subtitle}
-            </div>
-          )}
-        </figcaption>
-
-        <div className="space-y-5">
-          {visual.items.map((item, idx) => (
-            <div
-              key={`${item.title}-${idx}`}
-              className={
-                idx > 0
-                  ? "pt-4 border-t border-dashed border-blue-950/15 space-y-2.5"
-                  : "space-y-2.5"
-              }
-            >
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-blue-950/75">
-                  {item.title}
-                </div>
-                {item.subtitle && (
-                  <div className="text-[10px] text-blue-950/45">
-                    {item.subtitle}
-                  </div>
-                )}
+      <div className="space-y-5">
+        {visual.items.map((item, idx) => (
+          <div
+            key={`${item.title}-${idx}`}
+            className={
+              idx > 0
+                ? "pt-4 border-t border-dashed border-blue-950/15 space-y-2.5"
+                : "space-y-2.5"
+            }
+          >
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-wider text-blue-950/75">
+                {item.title}
               </div>
-              <SingleVisualBody visual={item} />
+              {item.subtitle && (
+                <div className="text-[10px] text-blue-950/45">
+                  {item.subtitle}
+                </div>
+              )}
             </div>
-          ))}
-        </div>
-      </figure>
+            <SingleVisualBody visual={item} />
+          </div>
+        ))}
+      </div>
     );
   }
 
-  return (
-    <figure className="p-4 rounded-md border border-blue-950/15 bg-blue-950/[0.015] space-y-3">
-      <figcaption className="space-y-0.5">
-        <div className="text-xs sm:text-sm font-bold text-blue-950">
-          {visual.title}
-        </div>
-        {visual.subtitle && (
-          <div className="text-[11px] text-blue-950/50">{visual.subtitle}</div>
-        )}
-      </figcaption>
+  return <SingleVisualBody visual={visual} />;
+};
 
-      <SingleVisualBody visual={visual} />
-    </figure>
+export const WritingVisual = ({ visual }: Props) => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  const openModal = () => {
+    dialogRef.current?.showModal();
+  };
+
+  const closeModal = () => {
+    dialogRef.current?.close();
+  };
+
+  return (
+    <>
+      <figure className="p-4 rounded-md border border-blue-950/15 bg-blue-950/[0.015] space-y-3">
+        <figcaption className="flex items-start justify-between gap-3">
+          <div className="space-y-0.5 min-w-0">
+            <div className="text-xs sm:text-sm font-bold text-blue-950">
+              {visual.title}
+            </div>
+            {visual.subtitle && (
+              <div className="text-[11px] text-blue-950/50">
+                {visual.subtitle}
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={openModal}
+            aria-label={`Expand ${visual.title}`}
+            title="Expand"
+            className="p-1.5 rounded-md border border-blue-950/15 bg-white text-blue-950/55 hover:text-blue-950 hover:border-blue-950/40 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-950"
+          >
+            <Maximize2 size={13} />
+          </button>
+        </figcaption>
+
+        <VisualContent visual={visual} />
+      </figure>
+
+      <dialog
+        ref={dialogRef}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) closeModal();
+        }}
+        className="m-auto w-[min(56rem,calc(100vw-2rem))] max-h-[90dvh] rounded-md border border-blue-950/20 bg-white p-5 sm:p-6 shadow-2xl backdrop:bg-blue-950/35 backdrop:backdrop-blur-[2px] overflow-y-auto"
+      >
+        <div className="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-blue-950/10">
+          <div className="space-y-0.5 min-w-0">
+            <div className="text-sm sm:text-base font-bold text-blue-950">
+              {visual.title}
+            </div>
+            {visual.subtitle && (
+              <div className="text-xs text-blue-950/50">{visual.subtitle}</div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={closeModal}
+            aria-label="Close expanded view"
+            className="p-1.5 rounded-md border border-blue-950/15 text-blue-950/60 hover:text-blue-950 hover:bg-blue-950/5 transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-950"
+          >
+            <X size={15} />
+          </button>
+        </div>
+
+        <VisualContent visual={visual} />
+      </dialog>
+    </>
   );
 };

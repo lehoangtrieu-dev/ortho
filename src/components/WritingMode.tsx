@@ -460,13 +460,13 @@ export const WritingMode = ({ session, onOpenSettings }: Props) => {
   return (
     <div
       className={`w-full mx-auto text-left py-2 ${
-        hasVisual ? "max-w-6xl" : "max-w-3xl"
+        hasVisual ? "max-w-7xl" : "max-w-3xl"
       }`}
     >
       <div
         className={
           hasVisual
-            ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-6 items-start"
+            ? "grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] gap-6 items-start"
             : "space-y-5"
         }
       >

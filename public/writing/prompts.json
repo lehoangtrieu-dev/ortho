@@ -6,43 +6,10 @@
       "category": "Process",
       "prompt": "The diagram below shows the process by which wire is made. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
       "visual": {
-        "kind": "process",
+        "kind": "diagram",
         "title": "Industrial Steel Wire Production",
-        "subtitle": "Eight-stage manufacturing sequence from ore to finished coil",
-        "steps": [
-          {
-            "title": "1. Coking Coal & Iron Ore",
-            "detail": "Coking coal and iron ore are fed together into a blast furnace heated to roughly 1,300 °C."
-          },
-          {
-            "title": "2. Blast Furnace Smelting",
-            "detail": "Raw materials melt into molten iron, which is tapped off from the base of the furnace."
-          },
-          {
-            "title": "3. Casting into Billets",
-            "detail": "Molten metal is poured into moulds to solidify into long rectangular steel billets."
-          },
-          {
-            "title": "4. Hot Rolling",
-            "detail": "Reheated billets pass through heavy rollers to form thinner cylindrical metal rods."
-          },
-          {
-            "title": "5. Pickling (Acid Bath)",
-            "detail": "Rods are dipped in an acid bath to strip away surface rust and oxide scale."
-          },
-          {
-            "title": "6. Wire Drawing",
-            "detail": "Cleaned rods are pulled through progressively narrower dies to achieve the target wire gauge."
-          },
-          {
-            "title": "7. Annealing (Heat Treatment)",
-            "detail": "Drawn wire is heated and cooled in a controlled furnace to restore flexibility and strength."
-          },
-          {
-            "title": "8. Coiling & Packaging",
-            "detail": "Finished wire is wound onto large industrial spools ready for inspection and shipping."
-          }
-        ]
+        "subtitle": "Eight-stage process from raw iron ore to coiled wire",
+        "diagramId": "wire"
       },
       "dataSummary": "Eight-stage linear industrial process for making wire: 1. Coking coal and iron ore loaded into a blast furnace (~1,300 °C). 2. Smelting produces molten iron. 3. Casting into solid steel billets. 4. Hot rolling presses billets into thinner metal rods. 5. Acid pickling removes rust/scale. 6. Wire drawing pulls rods through narrower dies to reduce diameter. 7. Annealing heat-treats wire for flexibility. 8. Coiling onto spools for distribution."
     },
@@ -52,35 +19,10 @@
       "category": "Process",
       "prompt": "The diagram below presents how an igloo is made out of snow. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
       "visual": {
-        "kind": "process",
+        "kind": "diagram",
         "title": "Traditional Igloo Construction",
-        "subtitle": "Six-stage manual construction using hard-packed snow",
-        "steps": [
-          {
-            "title": "1. Cutting Snow Blocks",
-            "detail": "A snow saw cuts firm, hard-packed snow into rectangular blocks (approx. 40 × 15 × 20 cm)."
-          },
-          {
-            "title": "2. Laying the Base Ring",
-            "detail": "Large blocks are arranged in a circle and their top edges are bevelled to form a rising spiral."
-          },
-          {
-            "title": "3. Building the Dome",
-            "detail": "Successive tiers lean slightly inward until a single keystone block seals the top of the dome."
-          },
-          {
-            "title": "4. Digging the Entrance Tunnel",
-            "detail": "A trench is dug underneath the base wall so a low entrance tunnel traps warm air inside."
-          },
-          {
-            "title": "5. Sealing Gaps",
-            "detail": "Loose snow is packed over the exterior seams and smoothed by hand to block cold wind."
-          },
-          {
-            "title": "6. Ventilation & Interior",
-            "detail": "Small air holes are poked in the roof/walls, and raised snow platforms are shaped for sleeping."
-          }
-        ]
+        "subtitle": "Six-stage manual construction from cut snow blocks to finished dome",
+        "diagramId": "igloo"
       },
       "dataSummary": "Six-stage process for building an igloo: 1. Hard-packed snow cut with a saw into blocks (~40x15x20 cm). 2. Base circle laid with bevelled edges to create an upward spiral. 3. Rows angled inward and capped with a top keystone block. 4. Low entrance tunnel dug beneath the wall to retain heat. 5. Loose snow packed into exterior joints for insulation. 6. Ventilation holes pierced and raised sleeping platforms carved inside."
     },
@@ -819,35 +761,10 @@
       "category": "Process",
       "prompt": "Smoked foods are popular worldwide because of their special flavour and their long shelf life. The diagram below shows the structure of a home smokery and how it is used. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
       "visual": {
-        "kind": "process",
-        "title": "Home Smokery Structure & Smoking Process",
-        "subtitle": "Underground air-intake and above-ground smoking chamber",
-        "steps": [
-          {
-            "title": "1. Air Intake Pit",
-            "detail": "Fresh air enters an underground pit dug into the ground, covered by a removable wooden lid."
-          },
-          {
-            "title": "2. Connecting Pipe",
-            "detail": "A horizontal pipe near the bottom channels fresh oxygen into an adjacent underground firebox."
-          },
-          {
-            "title": "3. Firebox & Logs",
-            "detail": "A lid-covered chamber holds burning wood logs, which smoulder slowly to generate dense smoke."
-          },
-          {
-            "title": "4. Rising Smoke Flue",
-            "detail": "An angled flue pipe carries cooled smoke upward from the firebox into an above-ground smoking box."
-          },
-          {
-            "title": "5. Smoking Chamber",
-            "detail": "Fish or meat hangs from metal hooks inside a brick-based wooden box while smoke circulates around it."
-          },
-          {
-            "title": "6. Top Exhaust Vent",
-            "detail": "Used smoke escapes through a narrow vent at the top, maintaining continuous natural airflow."
-          }
-        ]
+        "kind": "diagram",
+        "title": "Home Smokery Structure & Airflow",
+        "subtitle": "Underground air intake, firebox, flue, and above-ground smoking chamber",
+        "diagramId": "smokery"
       },
       "dataSummary": "Six-part diagram of a home smokery: 1. Underground air intake pit with lid draws in fresh air. 2. Bottom pipe feeds air into the firebox. 3. Second underground pit (firebox with lid) burns wood logs to create smoke. 4. Angled pipe channels smoke upward into an above-ground box on bricks. 5. Food hangs inside the smoking chamber to absorb flavour and preserve. 6. Top vent releases exhaust smoke to keep airflow moving."
     },
@@ -1148,35 +1065,10 @@
       "category": "Process",
       "prompt": "The diagram below shows how chipboard is created from wood and then used to make furniture. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
       "visual": {
-        "kind": "process",
+        "kind": "diagram",
         "title": "From Timber to Chipboard Furniture",
-        "subtitle": "Two-phase wood preparation and board manufacturing workflow",
-        "steps": [
-          {
-            "title": "1. Harvesting & Trimming",
-            "detail": "Trees are felled and trimmed of branches into clean logs ready for debarking."
-          },
-          {
-            "title": "2. Chipping & Screening",
-            "detail": "Logs are fed into a chipper to produce small wood chips, which are screened for uniform size."
-          },
-          {
-            "title": "3. Drying & Blending",
-            "detail": "Wood chips are kiln-dried to remove moisture and mixed thoroughly with synthetic resin glue."
-          },
-          {
-            "title": "4. Hot Pressing",
-            "detail": "Resin-coated chips are spread into mats and compressed under high heat and pressure into solid boards."
-          },
-          {
-            "title": "5. Cooling, Sanding & Cutting",
-            "detail": "Pressed chipboard panels are cooled, sanded smooth, and trimmed into standard sheet dimensions."
-          },
-          {
-            "title": "6. Laminating & Assembly",
-            "detail": "Sheets are coated with decorative veneer/melamine and cut/drilled into flat-pack furniture."
-          }
-        ]
+        "subtitle": "Six-stage wood chipping, hot-pressing, and furniture assembly",
+        "diagramId": "chipboard"
       },
       "dataSummary": "Six-stage process of making chipboard and furniture: 1. Trees harvested and trimmed into logs. 2. Logs chipped into small uniform wood chips. 3. Chips dried and blended with resin glue. 4. Hot-pressed under high temperature/pressure into dense boards. 5. Cooled, sanded smooth, and trimmed into panels. 6. Laminated with decorative veneer and assembled into furniture."
     },
@@ -1913,35 +1805,10 @@
       "category": "Process",
       "prompt": "The diagram shows how an LED (light emitting diode) flashlight works. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
       "visual": {
-        "kind": "process",
-        "title": "Internal Structure & Operation of an LED Flashlight",
-        "subtitle": "Closed-circuit electrical flow from batteries to light emission",
-        "steps": [
-          {
-            "title": "1. Power Source (Batteries)",
-            "detail": "Two dry-cell batteries sit end-to-end inside an insulated plastic casing, storing chemical energy."
-          },
-          {
-            "title": "2. Spring Contact",
-            "detail": "A coiled metal spring at the tail cap presses the negative battery terminal against a side metal strip."
-          },
-          {
-            "title": "3. Slide Switch (Off / On)",
-            "detail": "When slid to 'Off', an air gap breaks the circuit. Sliding to 'On' bridges the metal contacts."
-          },
-          {
-            "title": "4. Current Flow",
-            "detail": "Closing the switch allows direct electrical current to travel along the metal strip toward the lamp head."
-          },
-          {
-            "title": "5. LED Semiconductor",
-            "detail": "Electricity passes through the LED diode, emitting bright light with minimal wasted heat."
-          },
-          {
-            "title": "6. Reflector & Protective Lens",
-            "detail": "A curved reflector focuses light forward through a clear front lens into a directed beam."
-          }
-        ]
+        "kind": "diagram",
+        "title": "Internal Structure of an LED Flashlight",
+        "subtitle": "Cutaway diagram showing batteries, slide switch, metal strip, and LED head",
+        "diagramId": "flashlight"
       },
       "dataSummary": "Six-part diagram explaining how an LED flashlight operates: 1. Two batteries inside a plastic casing supply power. 2. Metal tail spring connects negative terminal to a conductive strip. 3. Slide switch breaks (Off) or completes (On) the circuit. 4. Current flows to the front assembly when switched On. 5. LED emits bright, efficient light. 6. Curved reflector and clear lens focus light into a beam."
     },
@@ -2185,35 +2052,10 @@
       "category": "Process",
       "prompt": "The diagram below illustrates the process of producing drinking water using a solar-powered water pump and water filter. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
       "visual": {
-        "kind": "process",
+        "kind": "diagram",
         "title": "Solar-Powered Drinking Water System",
-        "subtitle": "Six-stage off-grid pumping, filtration, and storage cycle",
-        "steps": [
-          {
-            "title": "1. Solar Panel Absorption",
-            "detail": "Photovoltaic panels absorb sunlight and generate direct-current (DC) electricity."
-          },
-          {
-            "title": "2. Power Converter",
-            "detail": "Electrical power passes through a converter that regulates current to drive the bore pump."
-          },
-          {
-            "title": "3. Underground Bore Pump",
-            "detail": "A submersible pump lifts raw groundwater from an underground well up through a vertical pipe."
-          },
-          {
-            "title": "4. Elevated Tank & Filter",
-            "detail": "Pumped water enters a raised tank mounted on a wooden platform containing sand/charcoal filter layers."
-          },
-          {
-            "title": "5. Gravity Filtration",
-            "detail": "Impurities are trapped as water percolates downward through the filter media into a clean base chamber."
-          },
-          {
-            "title": "6. Tap Dispensing",
-            "detail": "Clean drinking water flows via a pipe to an external tap where villagers fill portable containers."
-          }
-        ]
+        "subtitle": "Solar panel, converter, underground bore pump, elevated filter tank, and tap",
+        "diagramId": "solar-water"
       },
       "dataSummary": "Six-stage process of solar-powered drinking water production: 1. Solar panel captures sunlight to create DC electricity. 2. Converter powers an underground pump. 3. Pump draws groundwater up from a well. 4. Water enters an elevated tank with built-in sand/charcoal filter. 5. Gravity filters impurities out. 6. Clean drinking water is dispensed via an external tap."
     },
@@ -2573,35 +2415,10 @@
       "category": "Process",
       "prompt": "The diagram below shows the process for producing and recycling paper. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
       "visual": {
-        "kind": "process",
+        "kind": "diagram",
         "title": "Making and Recycling Paper",
-        "subtitle": "Dual-track virgin pulp production and closed-loop recycling",
-        "steps": [
-          {
-            "title": "1. Debarking & Pulping",
-            "detail": "Radiata pine logs are stripped of bark, chipped, and cooked in a thermomechanical pulper."
-          },
-          {
-            "title": "2. Paper Making Machine",
-            "detail": "Wet pulp is pressed, drained, and dried through heated rollers to form giant rolls of newspaper."
-          },
-          {
-            "title": "3. Printing & Collection",
-            "detail": "Printed newspapers are sold to readers and later gathered from recycling bins after use."
-          },
-          {
-            "title": "4. De-inking",
-            "detail": "Collected waste paper is mixed with water and mild soap chemicals to lift ink from the fibres."
-          },
-          {
-            "title": "5. Cleaning & Re-pulping",
-            "detail": "Screens filter out staples and glue while fine recycled fibres are blended back into fresh pulp."
-          },
-          {
-            "title": "6. Re-rolling New Paper",
-            "detail": "Cleaned recycled pulp re-enters the paper-making machine to manufacture new rolls."
-          }
-        ]
+        "subtitle": "Virgin pine pulp production with closed-loop recycling back to paper rollers",
+        "diagramId": "paper-recycling"
       },
       "dataSummary": "Six-stage cycle of paper production and recycling: 1. Pine logs are debarked, chipped, and pulped. 2. Pulp is pressed and dried into paper rolls. 3. Printed newspapers are read and collected for recycling. 4. Waste paper undergoes de-inking to remove ink. 5. Cleaned fibres are screened and re-pulped. 6. Recycled pulp returns to the paper machine to make new paper rolls."
     },

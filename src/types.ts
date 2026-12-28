@@ -211,6 +211,15 @@ export interface WritingMapPanel {
   zones: WritingMapZone[];
 }
 
+export type WritingDiagramId =
+  | "smokery"
+  | "flashlight"
+  | "solar-water"
+  | "wire"
+  | "igloo"
+  | "chipboard"
+  | "paper-recycling";
+
 export type WritingSingleVisual =
   | {
       kind: "line";
@@ -239,7 +248,15 @@ export type WritingSingleVisual =
       kind: "process";
       title: string;
       subtitle?: string;
-      steps: { title: string; detail: string }[];
+      loopTo?: number;
+      loopLabel?: string;
+      steps: { title: string; detail: string; spec?: string }[];
+    }
+  | {
+      kind: "diagram";
+      title: string;
+      subtitle?: string;
+      diagramId: WritingDiagramId;
     }
   | {
       kind: "pie";
