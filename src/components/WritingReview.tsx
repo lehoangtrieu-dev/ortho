@@ -2,6 +2,7 @@ import { useState, useId, Fragment } from "react";
 import {
   RotateCcw,
   ArrowRight,
+  ArrowLeft,
   Check,
   Plus,
   AlertCircle,
@@ -23,6 +24,7 @@ interface Props {
   activePrompt: ActiveWritingPrompt;
   wordCount: number;
   evaluation: WritingEvaluation | null;
+  isSavedReview?: boolean;
   wordsIndex: Record<string, CEFRLevel>;
   error: string | null;
   onRetryEvaluation: () => void;
@@ -220,6 +222,7 @@ export const WritingReview = ({
   activePrompt,
   wordCount,
   evaluation,
+  isSavedReview = false,
   wordsIndex,
   error,
   onRetryEvaluation,
@@ -318,12 +321,13 @@ export const WritingReview = ({
         <div className="min-w-0">
           <span className="text-[10px] uppercase tracking-widest text-blue-950/45">
             Task {activePrompt.task} · {activePrompt.badge} · {wordCount} words
+            {isSavedReview ? " · Saved Review" : ""}
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-blue-950 tracking-tight mt-1">
             Review
           </h2>
-          <p className="text-xs text-blue-950/55 mt-1 truncate">
-            {activePrompt.title}
+          <p className="text-xs text-blue-950/55 mt-1 leading-relaxed">
+            {isSavedReview ? activePrompt.prompt : activePrompt.title}
           </p>
         </div>
 
@@ -546,8 +550,17 @@ export const WritingReview = ({
           onClick={onNewPrompt}
           className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-md border border-emerald-200 bg-emerald-50/70 text-emerald-800 text-xs uppercase tracking-widest font-bold hover:bg-emerald-100 transition-colors cursor-pointer"
         >
-          <span>New Prompt</span>
-          <ArrowRight size={14} />
+          {isSavedReview ? (
+            <>
+              <ArrowLeft size={14} />
+              <span>Back</span>
+            </>
+          ) : (
+            <>
+              <span>New Prompt</span>
+              <ArrowRight size={14} />
+            </>
+          )}
         </button>
       </div>
     </div>

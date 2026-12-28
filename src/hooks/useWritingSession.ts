@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type {
   CEFRLevel,
+  SavedWritingReview,
   WritingAttachedImage,
   WritingDatabase,
   WritingEvaluation,
@@ -17,6 +18,11 @@ import {
   loadWritingHistory,
   saveWritingHistoryEntry,
 } from "../lib/settings";
+import {
+  deleteReviewDetail,
+  loadReviewDetail,
+  saveReviewDetail,
+} from "../lib/reviews";
 import { useAuth } from "../lib/auth";
 
 export type WritingPhase = "setup" | "writing" | "evaluating" | "review";
@@ -24,6 +30,7 @@ export type WritingPromptSource = "bank" | "custom";
 
 export interface ActiveWritingPrompt {
   task: WritingTask;
+  promptId?: string;
   title: string;
   badge: string;
   prompt: string;
@@ -120,6 +127,8 @@ export function useWritingSession() {
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
 
   const [evaluation, setEvaluation] = useState<WritingEvaluation | null>(null);
+  const [isViewingSavedReview, setIsViewingSavedReview] = useState(false);
+  const [loadingReviewId, setLoadingReviewId] = useState<string | null>(null);
   const [history, setHistory] = useState<WritingHistoryEntry[]>(() =>
     getLocalWritingHistory(),
   );
@@ -234,6 +243,7 @@ export function useWritingSession() {
         if (!chosen) return;
         setActivePrompt({
           task: 1,
+          promptId: chosen.id,
           title: chosen.title,
           badge: chosen.category,
           prompt: chosen.prompt,
@@ -248,6 +258,7 @@ export function useWritingSession() {
         if (!chosen) return;
         setActivePrompt({
           task: 2,
+          promptId: chosen.id,
           title: chosen.title,
           badge: chosen.essayType,
           prompt: chosen.prompt,
@@ -257,6 +268,7 @@ export function useWritingSession() {
 
     setEssayText("");
     setEvaluation(null);
+    setIsViewingSavedReview(false);
     setSecondsLeft(TASK_DURATION_SECONDS[task]);
     setElapsedSeconds(0);
     setTimerPaused(false);
@@ -301,11 +313,15 @@ export function useWritingSession() {
         wordCount: words,
       });
       setEvaluation(result);
+      setIsViewingSavedReview(false);
       setPhase("review");
 
+      const id = createHistoryId();
+      const date = new Date().toISOString();
+
       const entry: WritingHistoryEntry = {
-        id: createHistoryId(),
-        date: new Date().toISOString(),
+        id,
+        date,
         task: activePrompt.task,
         title: activePrompt.title,
         wordCount: words,
@@ -316,8 +332,27 @@ export function useWritingSession() {
           vocabulary: result.criteria.lexicalResource.band,
           grammar: result.criteria.grammaticalRangeAndAccuracy.band,
         },
+        hasReview: true,
       };
-      const updated = await saveWritingHistoryEntry(entry, userId);
+      const savedReview: SavedWritingReview = {
+        id,
+        kind: "writing",
+        date,
+        task: activePrompt.task,
+        promptId: activePrompt.promptId,
+        title: activePrompt.title,
+        badge: activePrompt.badge,
+        prompt: activePrompt.prompt,
+        dataSummary: activePrompt.dataSummary,
+        essayText,
+        wordCount: words,
+        evaluation: result,
+      };
+
+      const [updated] = await Promise.all([
+        saveWritingHistoryEntry(entry, userId),
+        saveReviewDetail(savedReview, userId),
+      ]);
       setHistory(updated);
     } catch (err) {
       const msg =
@@ -331,6 +366,7 @@ export function useWritingSession() {
 
   const editAndResubmit = useCallback(() => {
     setError(null);
+    setIsViewingSavedReview(false);
     setTimerPaused(false);
     setPhase("writing");
   }, []);
@@ -338,13 +374,59 @@ export function useWritingSession() {
   const backToSetup = useCallback(() => {
     setError(null);
     setEvaluation(null);
+    setIsViewingSavedReview(false);
     setTimerPaused(false);
     setPhase("setup");
   }, []);
 
+  const openHistoryEntry = useCallback(
+    async (entry: WritingHistoryEntry) => {
+      setError(null);
+      setLoadingReviewId(entry.id);
+      try {
+        const saved = await loadReviewDetail<SavedWritingReview>(
+          entry.id,
+          userId,
+        );
+        if (!saved) {
+          setError("No saved essay for this older session.");
+          return;
+        }
+        const matchedTask1 =
+          saved.task === 1 && saved.promptId
+            ? database?.task1.find((p) => p.id === saved.promptId)
+            : undefined;
+
+        setTask(saved.task);
+        setActivePrompt({
+          task: saved.task,
+          promptId: saved.promptId,
+          title: saved.title,
+          badge: saved.badge,
+          prompt: saved.prompt,
+          visual: matchedTask1?.visual,
+          dataSummary: saved.dataSummary ?? matchedTask1?.dataSummary,
+        });
+        setEssayText(saved.essayText);
+        setEvaluation(saved.evaluation);
+        setSecondsLeft(TASK_DURATION_SECONDS[saved.task]);
+        setElapsedSeconds(0);
+        setTimerPaused(false);
+        setIsViewingSavedReview(true);
+        setPhase("review");
+      } finally {
+        setLoadingReviewId((prev) => (prev === entry.id ? null : prev));
+      }
+    },
+    [userId, database],
+  );
+
   const removeHistoryEntry = useCallback(
     async (id: string) => {
-      const updated = await deleteWritingHistoryEntry(id, userId);
+      const [updated] = await Promise.all([
+        deleteWritingHistoryEntry(id, userId),
+        deleteReviewDetail(id, userId),
+      ]);
       setHistory(updated);
     },
     [userId],
@@ -382,6 +464,8 @@ export function useWritingSession() {
     secondsLeft,
     elapsedSeconds,
     evaluation,
+    isViewingSavedReview,
+    loadingReviewId,
     history,
     error,
     selectTask,
@@ -391,6 +475,7 @@ export function useWritingSession() {
     retryEvaluation: runEvaluation,
     editAndResubmit,
     backToSetup,
+    openHistoryEntry,
     removeHistoryEntry,
   };
 }

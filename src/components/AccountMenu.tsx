@@ -4,6 +4,7 @@ import { signInWithPopup, signOut, deleteUser } from "firebase/auth";
 import { auth, googleProvider } from "../lib/firebase";
 import { deleteDoc, doc } from "firebase/firestore";
 import { db } from "../lib/firebase";
+import { deleteAllUserReviews } from "../lib/reviews";
 import { useAuth } from "../lib/auth";
 import { Settings, BookOpen, LogIn, LogOut, Trash } from "lucide-react";
 
@@ -52,6 +53,7 @@ export const AccountMenu = ({
     if (!isConfirmed) return;
 
     try {
+      await deleteAllUserReviews(user.uid);
       await deleteDoc(doc(db, "users", user.uid));
       await deleteUser(user);
       localStorage.clear();

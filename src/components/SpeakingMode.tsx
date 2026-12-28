@@ -11,6 +11,7 @@ import {
   KeyRound,
   Square,
   X,
+  ChevronRight,
 } from "lucide-react";
 import { ExaminerOrb, type OrbState } from "./ExaminerOrb";
 import type { SpeakingPart } from "../types";
@@ -89,11 +90,16 @@ export const SpeakingMode = ({ session, onOpenSettings }: Props) => {
     recordings,
     evaluation,
     fullMockSummary,
+    fullMockPartEvaluations,
+    isViewingSavedReview,
+    loadingReviewId,
     history,
     error,
     selectPart,
     selectFullMock,
+    openHistoryEntry,
     removeHistoryEntry,
+    backToSetup,
     shuffleSelection,
     startPart,
     replayQuestion,
@@ -297,44 +303,91 @@ export const SpeakingMode = ({ session, onOpenSettings }: Props) => {
             </div>
 
             <div className="divide-y divide-blue-950/10 border-y border-blue-950/10">
-              {visibleHistory.map((item) => (
-                <div
-                  key={item.id}
-                  className="group py-2.5 flex items-center justify-between gap-3 text-xs"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-[9px] uppercase tracking-widest font-bold text-blue-950/50 shrink-0">
-                        {item.part === "full" ? "Full" : `P${item.part}`}
-                      </span>
-                      <span className="text-blue-950/85 truncate">
-                        {item.topic}
-                      </span>
-                    </div>
-                    <span className="text-[10px] text-blue-950/40">
-                      {formatShortDate(item.date)} · F{" "}
-                      {item.criteria.fluency.toFixed(1)} · V{" "}
-                      {item.criteria.vocabulary.toFixed(1)} · G{" "}
-                      {item.criteria.grammar.toFixed(1)} · P{" "}
-                      {item.criteria.pronunciation.toFixed(1)}
-                    </span>
-                  </div>
+              {visibleHistory.map((item) => {
+                const isLoadingItem = loadingReviewId === item.id;
+                const clickable = Boolean(item.hasReview);
 
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="px-2 py-0.5 rounded-sm border border-blue-950/15 bg-blue-950/3 text-blue-950 font-bold text-xs tabular-nums">
-                      {item.overallBand.toFixed(1)}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => void removeHistoryEntry(item.id)}
-                      aria-label="Remove entry"
-                      className="p-1 text-blue-950/25 hover:text-rose-600 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
-                    >
-                      <X size={12} />
-                    </button>
+                return (
+                  <div
+                    key={item.id}
+                    className="group py-2.5 flex items-center justify-between gap-2 text-xs"
+                  >
+                    {clickable ? (
+                      <button
+                        type="button"
+                        disabled={Boolean(loadingReviewId)}
+                        onClick={() => void openHistoryEntry(item)}
+                        className="min-w-0 flex-1 text-left rounded-xs hover:text-blue-950 transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-950"
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="text-[9px] uppercase tracking-widest font-bold text-blue-950/50 shrink-0">
+                            {item.part === "full" ? "Full" : `P${item.part}`}
+                          </span>
+                          <span className="text-blue-950/85 group-hover:text-blue-950 truncate">
+                            {item.topic}
+                          </span>
+                        </div>
+                        <span className="text-[10px] text-blue-950/40">
+                          {formatShortDate(item.date)} · F{" "}
+                          {item.criteria.fluency.toFixed(1)} · V{" "}
+                          {item.criteria.vocabulary.toFixed(1)} · G{" "}
+                          {item.criteria.grammar.toFixed(1)} · P{" "}
+                          {item.criteria.pronunciation.toFixed(1)}
+                        </span>
+                      </button>
+                    ) : (
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="text-[9px] uppercase tracking-widest font-bold text-blue-950/50 shrink-0">
+                            {item.part === "full" ? "Full" : `P${item.part}`}
+                          </span>
+                          <span className="text-blue-950/85 truncate">
+                            {item.topic}
+                          </span>
+                        </div>
+                        <span className="text-[10px] text-blue-950/40">
+                          {formatShortDate(item.date)} · F{" "}
+                          {item.criteria.fluency.toFixed(1)} · V{" "}
+                          {item.criteria.vocabulary.toFixed(1)} · G{" "}
+                          {item.criteria.grammar.toFixed(1)} · P{" "}
+                          {item.criteria.pronunciation.toFixed(1)}
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="flex items-center gap-1 shrink-0">
+                      {clickable ? (
+                        <button
+                          type="button"
+                          disabled={Boolean(loadingReviewId)}
+                          onClick={() => void openHistoryEntry(item)}
+                          aria-label={`Open review for ${item.topic}`}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border border-blue-950/15 bg-blue-950/3 hover:border-blue-950/40 text-blue-950 font-bold text-xs tabular-nums transition-colors cursor-pointer disabled:opacity-50"
+                        >
+                          <span>{item.overallBand.toFixed(1)}</span>
+                          {isLoadingItem ? (
+                            <Loader2 size={11} className="animate-spin text-blue-950/50" />
+                          ) : (
+                            <ChevronRight size={11} className="text-blue-950/40" />
+                          )}
+                        </button>
+                      ) : (
+                        <span className="px-2 py-0.5 rounded-sm border border-blue-950/15 bg-blue-950/3 text-blue-950 font-bold text-xs tabular-nums">
+                          {item.overallBand.toFixed(1)}
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => void removeHistoryEntry(item.id)}
+                        aria-label="Remove entry"
+                        className="p-1 text-blue-950/25 hover:text-rose-600 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
+                      >
+                        <X size={12} />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {history.length > 4 && (
@@ -359,12 +412,15 @@ export const SpeakingMode = ({ session, onOpenSettings }: Props) => {
         part={part}
         evaluation={evaluation}
         fullMockSummary={fullMockSummary}
+        fullMockPartEvaluations={fullMockPartEvaluations}
+        isSavedReview={isViewingSavedReview}
         recordings={recordings}
         wordsIndex={wordsIndex}
         error={error}
         onRetryEvaluation={() => void retryEvaluation()}
         onRepeatPart={() => void repeatCurrentPart()}
         onContinue={() => void continueToNextPart()}
+        onBackToSetup={backToSetup}
         onOpenSettings={onOpenSettings}
       />
     );

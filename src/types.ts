@@ -154,6 +154,18 @@ export interface SpeakingHistoryEntry {
   topic: string;
   overallBand: number;
   criteria: SpeakingCriteriaBands;
+  hasReview?: boolean;
+}
+
+export interface SavedSpeakingReview {
+  id: string;
+  kind: "speaking";
+  date: string;
+  part: SpeakingPart | "full";
+  topic: string;
+  evaluation: SpeakingEvaluation;
+  fullMockSummary?: SpeakingFullMockSummary;
+  partEvaluations?: Partial<Record<SpeakingPart, SpeakingEvaluation>>;
 }
 
 export interface SpeakingMockPartResult {
@@ -369,4 +381,20 @@ export interface WritingHistoryEntry {
   wordCount: number;
   overallBand: number;
   criteria: WritingCriteriaBands;
+  hasReview?: boolean;
+}
+
+export interface SavedWritingReview {
+  id: string;
+  kind: "writing";
+  date: string;
+  task: WritingTask;
+  promptId?: string;
+  title: string;
+  badge: string;
+  prompt: string;
+  dataSummary?: string;
+  essayText: string;
+  wordCount: number;
+  evaluation: WritingEvaluation;
 }

@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useId, Fragment } from "react";
 import {
   RotateCcw,
   ArrowRight,
+  ArrowLeft,
   Check,
   Plus,
   Play,
@@ -38,12 +39,15 @@ interface Props {
   part: SpeakingPart;
   evaluation: SpeakingEvaluation | null;
   fullMockSummary?: SpeakingFullMockSummary | null;
+  fullMockPartEvaluations?: Partial<Record<SpeakingPart, SpeakingEvaluation>> | null;
+  isSavedReview?: boolean;
   recordings: SpeakingRecordedAnswer[];
   wordsIndex: Record<string, CEFRLevel>;
   error: string | null;
   onRetryEvaluation: () => void;
   onRepeatPart: () => void;
   onContinue: () => void;
+  onBackToSetup?: () => void;
   onOpenSettings: () => void;
 }
 
@@ -248,16 +252,20 @@ export const SpeakingReview = ({
   part,
   evaluation,
   fullMockSummary,
+  fullMockPartEvaluations,
+  isSavedReview = false,
   recordings,
   wordsIndex,
   error,
   onRetryEvaluation,
   onRepeatPart,
   onContinue,
+  onBackToSetup,
   onOpenSettings,
 }: Props) => {
   const { user } = useAuth();
   const baseId = useId();
+  const [selectedMockPart, setSelectedMockPart] = useState<SpeakingPart>(part);
   const [addedWords, setAddedWords] = useState<Set<string>>(
     () => new Set(getLocalSettings().customWords),
   );
@@ -406,6 +414,21 @@ export const SpeakingReview = ({
     );
   }
 
+  const hasMultiPartMock = Boolean(
+    fullMockSummary &&
+      fullMockPartEvaluations &&
+      Object.keys(fullMockPartEvaluations).length > 1,
+  );
+  const displayedPart: SpeakingPart =
+    hasMultiPartMock && fullMockPartEvaluations?.[selectedMockPart]
+      ? selectedMockPart
+      : part;
+  const displayedEvaluation =
+    hasMultiPartMock && fullMockPartEvaluations?.[displayedPart]
+      ? fullMockPartEvaluations[displayedPart]!
+      : evaluation;
+  const displayedRecordings = displayedPart === part ? recordings : [];
+
   const nextLabel =
     part === 1 ? "Part 2" : part === 2 ? "Part 3" : "New Test";
 
@@ -437,19 +460,54 @@ export const SpeakingReview = ({
           </div>
 
           <div className="grid grid-cols-3 gap-2.5 pt-4 border-t border-blue-950/10">
-            {fullMockSummary.parts.map((p) => (
-              <div
-                key={p.part}
-                className="p-3 rounded-md border border-blue-950/15 bg-white flex items-baseline justify-between gap-2"
-              >
-                <span className="text-[10px] uppercase tracking-widest text-blue-950/55">
-                  Part {p.part}
-                </span>
-                <span className="text-sm sm:text-base font-black text-blue-950 tabular-nums">
-                  {formatBand(p.overallBand)}
-                </span>
-              </div>
-            ))}
+            {fullMockSummary.parts.map((p) => {
+              const selectable = Boolean(fullMockPartEvaluations?.[p.part]);
+              const isSelected = selectable && displayedPart === p.part;
+
+              if (selectable) {
+                return (
+                  <button
+                    key={p.part}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      stopSampleSpeech();
+                      setSelectedMockPart(p.part);
+                    }}
+                    className={`p-3 rounded-md border flex items-baseline justify-between gap-2 transition-colors cursor-pointer text-left ${
+                      isSelected
+                        ? "border-blue-950 bg-blue-950 text-white"
+                        : "border-blue-950/15 bg-white text-blue-950 hover:border-blue-950/45"
+                    }`}
+                  >
+                    <span
+                      className={`text-[10px] uppercase tracking-widest ${
+                        isSelected ? "text-white/75" : "text-blue-950/55"
+                      }`}
+                    >
+                      Part {p.part}
+                    </span>
+                    <span className="text-sm sm:text-base font-black tabular-nums">
+                      {formatBand(p.overallBand)}
+                    </span>
+                  </button>
+                );
+              }
+
+              return (
+                <div
+                  key={p.part}
+                  className="p-3 rounded-md border border-blue-950/15 bg-white flex items-baseline justify-between gap-2"
+                >
+                  <span className="text-[10px] uppercase tracking-widest text-blue-950/55">
+                    Part {p.part}
+                  </span>
+                  <span className="text-sm sm:text-base font-black text-blue-950 tabular-nums">
+                    {formatBand(p.overallBand)}
+                  </span>
+                </div>
+              );
+            })}
           </div>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-blue-950/65 tabular-nums">
@@ -485,7 +543,8 @@ export const SpeakingReview = ({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-blue-950/15">
         <div>
           <span className="text-[10px] uppercase tracking-widest text-blue-950/45">
-            Part {part}
+            Part {displayedPart}
+            {isSavedReview ? " · Saved Review" : ""}
           </span>
           <h2 className="text-2xl sm:text-3xl font-black text-blue-950 tracking-tight mt-1">
             Review
@@ -493,13 +552,13 @@ export const SpeakingReview = ({
         </div>
 
         <div
-          className={`inline-flex items-baseline gap-3 px-5 py-3 rounded-md border ${bandBadgeStyle(evaluation.overallBand)}`}
+          className={`inline-flex items-baseline gap-3 px-5 py-3 rounded-md border ${bandBadgeStyle(displayedEvaluation.overallBand)}`}
         >
           <span className="text-[10px] uppercase tracking-widest opacity-70">
             Band
           </span>
           <span className="text-3xl sm:text-4xl font-black tracking-tight">
-            {formatBand(evaluation.overallBand)}
+            {formatBand(displayedEvaluation.overallBand)}
           </span>
         </div>
       </div>
@@ -507,7 +566,7 @@ export const SpeakingReview = ({
       {/* 4 Official IELTS Criteria */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {CRITERIA_LABELS.map(({ key, label }) => {
-          const score = evaluation.criteria[key];
+          const score = displayedEvaluation.criteria[key];
           return (
             <div
               key={key}
@@ -533,13 +592,13 @@ export const SpeakingReview = ({
 
       {/* Strengths & Key Improvements */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {evaluation.strengths.length > 0 && (
+        {displayedEvaluation.strengths.length > 0 && (
           <div className="space-y-2.5">
             <h3 className="text-[10px] uppercase tracking-widest font-bold text-emerald-700">
               Strengths
             </h3>
             <ul className="space-y-2">
-              {evaluation.strengths.map((item, i) => (
+              {displayedEvaluation.strengths.map((item, i) => (
                 <li
                   key={i}
                   className="text-xs sm:text-sm text-blue-950/80 border-l-2 border-emerald-500/50 pl-3 py-0.5 leading-relaxed"
@@ -551,13 +610,13 @@ export const SpeakingReview = ({
           </div>
         )}
 
-        {evaluation.improvements.length > 0 && (
+        {displayedEvaluation.improvements.length > 0 && (
           <div className="space-y-2.5">
             <h3 className="text-[10px] uppercase tracking-widest font-bold text-amber-700">
               To Improve
             </h3>
             <ul className="space-y-2">
-              {evaluation.improvements.map((item, i) => (
+              {displayedEvaluation.improvements.map((item, i) => (
                 <li
                   key={i}
                   className="text-xs sm:text-sm text-blue-950/80 border-l-2 border-amber-500/50 pl-3 py-0.5 leading-relaxed"
@@ -592,8 +651,8 @@ export const SpeakingReview = ({
         </div>
 
         <div className="space-y-6">
-          {evaluation.answers.map((answerReview, qIdx) => {
-            const clip = recordings[qIdx];
+          {displayedEvaluation.answers.map((answerReview, qIdx) => {
+            const clip = displayedRecordings[qIdx];
             const isPlaying = playingIndex === qIdx;
             const segments = answerReview.segments ?? [];
 
@@ -614,7 +673,7 @@ export const SpeakingReview = ({
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-baseline gap-2.5 min-w-0">
                     <span className="text-[10px] uppercase tracking-widest text-blue-950/40 font-bold shrink-0">
-                      {part === 2 ? "Cue Card" : `Q${qIdx + 1}`}
+                      {displayedPart === 2 ? "Cue Card" : `Q${qIdx + 1}`}
                     </span>
                     <h4 className="text-sm sm:text-base font-bold text-blue-950">
                       {answerReview.question}
@@ -780,25 +839,38 @@ export const SpeakingReview = ({
         </div>
       </div>
 
-      {/* Repeat or Continue Action Bar */}
+      {/* Action Bar */}
       <div className="pt-6 border-t border-blue-950/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-        <button
-          type="button"
-          onClick={onRepeatPart}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md border border-dashed border-blue-950/30 text-blue-950/70 text-xs uppercase tracking-widest hover:border-blue-950 hover:text-blue-950 transition-colors cursor-pointer"
-        >
-          <RotateCcw size={14} />
-          Repeat
-        </button>
+        {isSavedReview && onBackToSetup ? (
+          <button
+            type="button"
+            onClick={onBackToSetup}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md border border-blue-950/20 text-blue-950 text-xs uppercase tracking-widest hover:bg-blue-950/5 transition-colors cursor-pointer"
+          >
+            <ArrowLeft size={14} />
+            Back
+          </button>
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={onRepeatPart}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md border border-dashed border-blue-950/30 text-blue-950/70 text-xs uppercase tracking-widest hover:border-blue-950 hover:text-blue-950 transition-colors cursor-pointer"
+            >
+              <RotateCcw size={14} />
+              Repeat
+            </button>
 
-        <button
-          type="button"
-          onClick={onContinue}
-          className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-md border border-emerald-200 bg-emerald-50/70 text-emerald-800 text-xs uppercase tracking-widest font-bold hover:bg-emerald-100 transition-colors cursor-pointer"
-        >
-          <span>{nextLabel}</span>
-          <ArrowRight size={14} />
-        </button>
+            <button
+              type="button"
+              onClick={onContinue}
+              className="inline-flex items-center justify-center gap-2 px-8 py-3 rounded-md border border-emerald-200 bg-emerald-50/70 text-emerald-800 text-xs uppercase tracking-widest font-bold hover:bg-emerald-100 transition-colors cursor-pointer"
+            >
+              <span>{nextLabel}</span>
+              <ArrowRight size={14} />
+            </button>
+          </>
+        )}
       </div>
     </div>
   );

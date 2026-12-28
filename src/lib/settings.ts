@@ -258,6 +258,7 @@ function normalizeHistoryList(items: unknown): SpeakingHistoryEntry[] {
         grammar: Number(item.criteria?.grammar) || item.overallBand,
         pronunciation: Number(item.criteria?.pronunciation) || item.overallBand,
       },
+      ...(item.hasReview ? { hasReview: true } : {}),
     });
   }
   return Array.from(byId.values())
@@ -384,6 +385,7 @@ function normalizeWritingHistoryList(items: unknown): WritingHistoryEntry[] {
         vocabulary: Number(item.criteria?.vocabulary) || item.overallBand,
         grammar: Number(item.criteria?.grammar) || item.overallBand,
       },
+      ...(item.hasReview ? { hasReview: true } : {}),
     });
   }
   return Array.from(byId.values())

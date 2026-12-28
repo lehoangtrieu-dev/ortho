@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type {
   CEFRLevel,
+  SavedSpeakingReview,
   SpeakingCriteriaBands,
   SpeakingDatabase,
   SpeakingEvaluation,
@@ -26,6 +27,11 @@ import {
   loadSpeakingHistory,
   saveSpeakingHistoryEntry,
 } from "../lib/settings";
+import {
+  deleteReviewDetail,
+  loadReviewDetail,
+  saveReviewDetail,
+} from "../lib/reviews";
 import { useAuth } from "../lib/auth";
 import {
   getSupertonicStatus,
@@ -203,6 +209,11 @@ export function useSpeakingSession() {
   const [evaluation, setEvaluation] = useState<SpeakingEvaluation | null>(null);
   const [fullMockSummary, setFullMockSummary] =
     useState<SpeakingFullMockSummary | null>(null);
+  const [fullMockPartEvaluations, setFullMockPartEvaluations] = useState<
+    Partial<Record<SpeakingPart, SpeakingEvaluation>> | null
+  >(null);
+  const [isViewingSavedReview, setIsViewingSavedReview] = useState(false);
+  const [loadingReviewId, setLoadingReviewId] = useState<string | null>(null);
   const [history, setHistory] = useState<SpeakingHistoryEntry[]>(() =>
     getLocalSpeakingHistory(),
   );
@@ -213,6 +224,7 @@ export function useSpeakingSession() {
   const replayRunIdRef = useRef(0);
   const recordingsRef = useRef<SpeakingRecordedAnswer[]>([]);
   const mockResultsRef = useRef<Partial<Record<SpeakingPart, SpeakingMockPartResult>>>({});
+  const mockEvaluationsRef = useRef<Partial<Record<SpeakingPart, SpeakingEvaluation>>>({});
 
   useEffect(() => {
     return subscribeSupertonicStatus(setTtsStatus);
@@ -372,6 +384,7 @@ export function useSpeakingSession() {
           recordings: clips,
         });
         setEvaluation(result);
+        setIsViewingSavedReview(false);
         setPhase("review");
 
         const criteria = extractCriteriaBands(result);
@@ -384,6 +397,7 @@ export function useSpeakingSession() {
             overallBand: result.overallBand,
             criteria,
           };
+          mockEvaluationsRef.current[targetPart] = result;
 
           const p1 = mockResultsRef.current[1];
           const p2 = mockResultsRef.current[2];
@@ -413,36 +427,74 @@ export function useSpeakingSession() {
                 4,
             );
 
-            setFullMockSummary({
+            const summary: SpeakingFullMockSummary = {
               overallBand: combinedBand,
               criteria: avgCriteria,
               parts: partsList,
-            });
+            };
+            const partEvalsCopy = { ...mockEvaluationsRef.current };
+            setFullMockSummary(summary);
+            setFullMockPartEvaluations(partEvalsCopy);
+
+            const id = createHistoryId();
+            const date = new Date().toISOString();
+            const entryTopic = p2.topic || topic;
 
             const entry: SpeakingHistoryEntry = {
-              id: createHistoryId(),
-              date: new Date().toISOString(),
+              id,
+              date,
               part: "full",
-              topic: p2.topic || topic,
+              topic: entryTopic,
               overallBand: combinedBand,
               criteria: avgCriteria,
+              hasReview: true,
             };
-            const updated = await saveSpeakingHistoryEntry(entry, userId);
+            const savedReview: SavedSpeakingReview = {
+              id,
+              kind: "speaking",
+              date,
+              part: "full",
+              topic: entryTopic,
+              evaluation: result,
+              fullMockSummary: summary,
+              partEvaluations: partEvalsCopy,
+            };
+
+            const [updated] = await Promise.all([
+              saveSpeakingHistoryEntry(entry, userId),
+              saveReviewDetail(savedReview, userId),
+            ]);
             setHistory(updated);
           } else {
             setFullMockSummary(null);
+            setFullMockPartEvaluations(null);
           }
         } else {
           setFullMockSummary(null);
+          setFullMockPartEvaluations(null);
+          const id = createHistoryId();
+          const date = new Date().toISOString();
           const entry: SpeakingHistoryEntry = {
-            id: createHistoryId(),
-            date: new Date().toISOString(),
+            id,
+            date,
             part: targetPart,
             topic,
             overallBand: result.overallBand,
             criteria,
+            hasReview: true,
           };
-          const updated = await saveSpeakingHistoryEntry(entry, userId);
+          const savedReview: SavedSpeakingReview = {
+            id,
+            kind: "speaking",
+            date,
+            part: targetPart,
+            topic,
+            evaluation: result,
+          };
+          const [updated] = await Promise.all([
+            saveSpeakingHistoryEntry(entry, userId),
+            saveReviewDetail(savedReview, userId),
+          ]);
           setHistory(updated);
         }
       } catch (err) {
@@ -465,6 +517,8 @@ export function useSpeakingSession() {
       recordingsRef.current = [];
       setRecordings([]);
       setEvaluation(null);
+      setIsViewingSavedReview(false);
+      setFullMockPartEvaluations(null);
       setError(null);
       setPrepNotes("");
       setPrompts(nextPrompts);
@@ -481,7 +535,9 @@ export function useSpeakingSession() {
 
       if (isFullMock && !overridePart) {
         mockResultsRef.current = {};
+        mockEvaluationsRef.current = {};
         setFullMockSummary(null);
+        setFullMockPartEvaluations(null);
         setActiveSetId(null);
         const p1Prompts = buildPart1Prompts(database, "random");
         await startPartWithPrompts(1, p1Prompts);
@@ -670,9 +726,12 @@ export function useSpeakingSession() {
       revokeRecordings(recordingsRef.current);
       recordingsRef.current = [];
       mockResultsRef.current = {};
+      mockEvaluationsRef.current = {};
       setRecordings([]);
       setEvaluation(null);
       setFullMockSummary(null);
+      setFullMockPartEvaluations(null);
+      setIsViewingSavedReview(false);
       setError(null);
       setActiveSetId(null);
       setPart(1);
@@ -694,9 +753,12 @@ export function useSpeakingSession() {
     revokeRecordings(recordingsRef.current);
     recordingsRef.current = [];
     mockResultsRef.current = {};
+    mockEvaluationsRef.current = {};
     setRecordings([]);
     setEvaluation(null);
     setFullMockSummary(null);
+    setFullMockPartEvaluations(null);
+    setIsViewingSavedReview(false);
     setError(null);
     setPhase("setup");
   }, [stopActiveMedia, revokeRecordings]);
@@ -722,9 +784,43 @@ export function useSpeakingSession() {
     setPhase("setup");
   }, [stopActiveMedia]);
 
+  const openHistoryEntry = useCallback(
+    async (entry: SpeakingHistoryEntry) => {
+      setError(null);
+      setLoadingReviewId(entry.id);
+      try {
+        const saved = await loadReviewDetail<SavedSpeakingReview>(
+          entry.id,
+          userId,
+        );
+        if (!saved) {
+          setError("No saved transcript for this older session.");
+          return;
+        }
+        stopActiveMedia();
+        revokeRecordings(recordingsRef.current);
+        recordingsRef.current = [];
+        setRecordings([]);
+        setIsFullMock(saved.part === "full");
+        setPart(saved.part === "full" ? 3 : saved.part);
+        setEvaluation(saved.evaluation);
+        setFullMockSummary(saved.fullMockSummary ?? null);
+        setFullMockPartEvaluations(saved.partEvaluations ?? null);
+        setIsViewingSavedReview(true);
+        setPhase("review");
+      } finally {
+        setLoadingReviewId((prev) => (prev === entry.id ? null : prev));
+      }
+    },
+    [userId, stopActiveMedia, revokeRecordings],
+  );
+
   const removeHistoryEntry = useCallback(
     async (id: string) => {
-      const updated = await deleteSpeakingHistoryEntry(id, userId);
+      const [updated] = await Promise.all([
+        deleteSpeakingHistoryEntry(id, userId),
+        deleteReviewDetail(id, userId),
+      ]);
       setHistory(updated);
     },
     [userId],
@@ -775,10 +871,14 @@ export function useSpeakingSession() {
     recordings,
     evaluation,
     fullMockSummary,
+    fullMockPartEvaluations,
+    isViewingSavedReview,
+    loadingReviewId,
     history,
     error,
     selectPart,
     selectFullMock,
+    openHistoryEntry,
     removeHistoryEntry,
     shuffleSelection,
     startPart,
