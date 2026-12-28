@@ -115,7 +115,7 @@ export const SpeakingShowcaseSection = ({ onStartSpeaking }: Props) => {
   return (
     <section
       aria-labelledby="speaking-showcase-heading"
-      className="w-full border-t border-blue-950/10 bg-blue-950/[0.018] scroll-reveal"
+      className="w-full border-t border-blue-950/10 bg-white scroll-reveal"
     >
       <div className="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -167,7 +167,7 @@ export const SpeakingShowcaseSection = ({ onStartSpeaking }: Props) => {
 
           {/* Right: Interactive Orb + Clickable Inline Diff Preview */}
           <div className="lg:col-span-7">
-            <div className="rounded-md border border-blue-950/15 bg-white p-5 sm:p-6 space-y-5">
+            <div className="rounded-md border border-blue-950/15 bg-blue-950/[0.015] p-5 sm:p-6 space-y-5">
               {/* Live Orb Preview */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-4">

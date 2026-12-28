@@ -140,6 +140,35 @@ export interface SpeakingEvaluation {
   answers: SpeakingAnswerReview[];
 }
 
+export interface SpeakingCriteriaBands {
+  fluency: number;
+  vocabulary: number;
+  grammar: number;
+  pronunciation: number;
+}
+
+export interface SpeakingHistoryEntry {
+  id: string;
+  date: string;
+  part: SpeakingPart | "full";
+  topic: string;
+  overallBand: number;
+  criteria: SpeakingCriteriaBands;
+}
+
+export interface SpeakingMockPartResult {
+  part: SpeakingPart;
+  topic: string;
+  overallBand: number;
+  criteria: SpeakingCriteriaBands;
+}
+
+export interface SpeakingFullMockSummary {
+  overallBand: number;
+  criteria: SpeakingCriteriaBands;
+  parts: SpeakingMockPartResult[];
+}
+
 export interface GeminiModelOption {
   id: string;
   label: string;

@@ -1,6 +1,10 @@
 import { doc, setDoc, getDoc } from "firebase/firestore";
 import { db } from "./firebase";
-import type { CEFRLevel, SpeakingSettings } from "../types";
+import type {
+  CEFRLevel,
+  SpeakingHistoryEntry,
+  SpeakingSettings,
+} from "../types";
 
 export interface UserSettings {
   newWordsPerDay: number;
@@ -37,6 +41,8 @@ const SETTINGS_KEY = "settings";
 const SPEAKING_SETTINGS_KEY = "ortho_speaking_settings";
 const GEMINI_KEY_STORAGE = "ortho_gemini_api_key";
 const SPELL_BEST_KEY = "ortho_spell_best";
+const SPEAKING_HISTORY_KEY = "ortho_speaking_history";
+const MAX_SPEAKING_HISTORY = 50;
 
 export const loadSettings = async (userId?: string): Promise<UserSettings> => {
   if (userId) {
@@ -200,4 +206,126 @@ export async function saveSpellBest(
   }
 
   return nextBest;
+}
+
+function normalizeHistoryList(items: unknown): SpeakingHistoryEntry[] {
+  if (!Array.isArray(items)) return [];
+  const byId = new Map<string, SpeakingHistoryEntry>();
+  for (const raw of items) {
+    if (!raw || typeof raw !== "object") continue;
+    const item = raw as Partial<SpeakingHistoryEntry>;
+    if (
+      typeof item.id !== "string" ||
+      typeof item.date !== "string" ||
+      typeof item.overallBand !== "number" ||
+      !Number.isFinite(item.overallBand)
+    ) {
+      continue;
+    }
+    byId.set(item.id, {
+      id: item.id,
+      date: item.date,
+      part: item.part === "full" || item.part === 1 || item.part === 2 || item.part === 3 ? item.part : 1,
+      topic: typeof item.topic === "string" ? item.topic : "",
+      overallBand: item.overallBand,
+      criteria: {
+        fluency: Number(item.criteria?.fluency) || item.overallBand,
+        vocabulary: Number(item.criteria?.vocabulary) || item.overallBand,
+        grammar: Number(item.criteria?.grammar) || item.overallBand,
+        pronunciation: Number(item.criteria?.pronunciation) || item.overallBand,
+      },
+    });
+  }
+  return Array.from(byId.values())
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, MAX_SPEAKING_HISTORY);
+}
+
+export function getLocalSpeakingHistory(): SpeakingHistoryEntry[] {
+  try {
+    const raw = localStorage.getItem(SPEAKING_HISTORY_KEY);
+    return raw ? normalizeHistoryList(JSON.parse(raw)) : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function loadSpeakingHistory(
+  userId?: string,
+): Promise<SpeakingHistoryEntry[]> {
+  const local = getLocalSpeakingHistory();
+  if (!userId) return local;
+
+  try {
+    const userRef = doc(db, "users", userId);
+    const snapshot = await getDoc(userRef);
+    const cloud = snapshot.exists()
+      ? normalizeHistoryList(snapshot.data().speakingHistory)
+      : [];
+
+    const merged = normalizeHistoryList([...local, ...cloud]);
+
+    try {
+      localStorage.setItem(SPEAKING_HISTORY_KEY, JSON.stringify(merged));
+    } catch {
+      // ignore storage failure
+    }
+
+    if (merged.length !== cloud.length) {
+      await setDoc(userRef, { speakingHistory: merged }, { merge: true });
+    }
+
+    return merged;
+  } catch (error) {
+    console.error("Error loading speaking history:", error);
+    return local;
+  }
+}
+
+export async function saveSpeakingHistoryEntry(
+  entry: SpeakingHistoryEntry,
+  userId?: string,
+): Promise<SpeakingHistoryEntry[]> {
+  const next = normalizeHistoryList([entry, ...getLocalSpeakingHistory()]);
+
+  try {
+    localStorage.setItem(SPEAKING_HISTORY_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage failure
+  }
+
+  if (userId) {
+    try {
+      const userRef = doc(db, "users", userId);
+      await setDoc(userRef, { speakingHistory: next }, { merge: true });
+    } catch (error) {
+      console.error("Error saving speaking history:", error);
+    }
+  }
+
+  return next;
+}
+
+export async function deleteSpeakingHistoryEntry(
+  id: string,
+  userId?: string,
+): Promise<SpeakingHistoryEntry[]> {
+  const next = getLocalSpeakingHistory().filter((item) => item.id !== id);
+
+  try {
+    localStorage.setItem(SPEAKING_HISTORY_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage failure
+  }
+
+  if (userId) {
+    try {
+      const userRef = doc(db, "users", userId);
+      await setDoc(userRef, { speakingHistory: next }, { merge: true });
+    } catch (error) {
+      console.error("Error deleting speaking history entry:", error);
+    }
+  }
+
+  return next;
 }

@@ -285,6 +285,7 @@ export const App = () => {
           onStartStudy={handleStartStudy}
           dueTodayCount={homeSummary.dueTodayCount}
           speakingPart={speakingSession.part}
+          speakingIsFullMock={speakingSession.isFullMock}
           speakingProgress={speakingProgress}
           speakingTopic={speakingTopic}
           spellScore={spellSession.score}

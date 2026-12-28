@@ -2,8 +2,12 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type {
   CEFRLevel,
+  SpeakingCriteriaBands,
   SpeakingDatabase,
   SpeakingEvaluation,
+  SpeakingFullMockSummary,
+  SpeakingHistoryEntry,
+  SpeakingMockPartResult,
   SpeakingPart,
   SpeakingPromptItem,
   SpeakingRecordedAnswer,
@@ -15,7 +19,14 @@ import {
   type ActiveRecorder,
 } from "../lib/audio";
 import { evaluateSpeakingPart } from "../lib/gemini";
-import { getSpeakingSettings } from "../lib/settings";
+import {
+  deleteSpeakingHistoryEntry,
+  getLocalSpeakingHistory,
+  getSpeakingSettings,
+  loadSpeakingHistory,
+  saveSpeakingHistoryEntry,
+} from "../lib/settings";
+import { useAuth } from "../lib/auth";
 import {
   getSupertonicStatus,
   isSupertonicVoice,
@@ -24,6 +35,39 @@ import {
   prepareSupertonicAnalyser,
   subscribeSupertonicStatus,
 } from "../lib/supertonic";
+
+function roundIeltsBand(value: number): number {
+  return Math.round(value * 2) / 2;
+}
+
+function extractCriteriaBands(ev: SpeakingEvaluation): SpeakingCriteriaBands {
+  return {
+    fluency: ev.criteria.fluencyAndCoherence.band,
+    vocabulary: ev.criteria.lexicalResource.band,
+    grammar: ev.criteria.grammaticalRangeAndAccuracy.band,
+    pronunciation: ev.criteria.pronunciation.band,
+  };
+}
+
+function deriveTopicLabel(
+  part: SpeakingPart,
+  clips: SpeakingRecordedAnswer[],
+): string {
+  if (clips.length === 0) return `Part ${part}`;
+  if (part === 2) {
+    return clips[0].prompt.cueCard?.title || clips[0].prompt.question;
+  }
+  const unique = Array.from(
+    new Set(clips.map((c) => c.prompt.topicLabel).filter(Boolean)),
+  );
+  if (unique.length === 0) return `Part ${part}`;
+  if (unique.length === 1) return unique[0];
+  return `${unique[0]} & ${unique[unique.length - 1]}`;
+}
+
+function createHistoryId(): string {
+  return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
 
 export type SpeakingPhase =
   | "setup"
@@ -104,6 +148,8 @@ function resolveSet(
 }
 
 export function useSpeakingSession() {
+  const { user } = useAuth();
+  const userId = user?.uid;
   const { data: database, isLoading: dbLoading } = useQuery<SpeakingDatabase>({
     queryKey: ["speaking-forecast"],
     queryFn: async () => {
@@ -130,6 +176,7 @@ export function useSpeakingSession() {
   });
 
   const [part, setPart] = useState<SpeakingPart>(1);
+  const [isFullMock, setIsFullMock] = useState(false);
   const [phase, setPhase] = useState<SpeakingPhase>("setup");
   const [selectedPart1TopicId, setSelectedPart1TopicId] = useState<
     number | "random"
@@ -154,16 +201,32 @@ export function useSpeakingSession() {
 
   const [recordings, setRecordings] = useState<SpeakingRecordedAnswer[]>([]);
   const [evaluation, setEvaluation] = useState<SpeakingEvaluation | null>(null);
+  const [fullMockSummary, setFullMockSummary] =
+    useState<SpeakingFullMockSummary | null>(null);
+  const [history, setHistory] = useState<SpeakingHistoryEntry[]>(() =>
+    getLocalSpeakingHistory(),
+  );
   const [error, setError] = useState<string | null>(null);
 
   const recorderRef = useRef<ActiveRecorder | null>(null);
   const speechRunIdRef = useRef(0);
   const replayRunIdRef = useRef(0);
   const recordingsRef = useRef<SpeakingRecordedAnswer[]>([]);
+  const mockResultsRef = useRef<Partial<Record<SpeakingPart, SpeakingMockPartResult>>>({});
 
   useEffect(() => {
     return subscribeSupertonicStatus(setTtsStatus);
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    void loadSpeakingHistory(userId).then((items) => {
+      if (active) setHistory(items);
+    });
+    return () => {
+      active = false;
+    };
+  }, [userId]);
 
   const revokeRecordings = useCallback((items: SpeakingRecordedAnswer[]) => {
     items.forEach((item) => URL.revokeObjectURL(item.audio.objectUrl));
@@ -310,6 +373,78 @@ export function useSpeakingSession() {
         });
         setEvaluation(result);
         setPhase("review");
+
+        const criteria = extractCriteriaBands(result);
+        const topic = deriveTopicLabel(targetPart, clips);
+
+        if (isFullMock) {
+          mockResultsRef.current[targetPart] = {
+            part: targetPart,
+            topic,
+            overallBand: result.overallBand,
+            criteria,
+          };
+
+          const p1 = mockResultsRef.current[1];
+          const p2 = mockResultsRef.current[2];
+          const p3 = mockResultsRef.current[3];
+
+          if (targetPart === 3 && p1 && p2 && p3) {
+            const partsList = [p1, p2, p3];
+            const avgCriteria: SpeakingCriteriaBands = {
+              fluency: roundIeltsBand(
+                partsList.reduce((s, p) => s + p.criteria.fluency, 0) / 3,
+              ),
+              vocabulary: roundIeltsBand(
+                partsList.reduce((s, p) => s + p.criteria.vocabulary, 0) / 3,
+              ),
+              grammar: roundIeltsBand(
+                partsList.reduce((s, p) => s + p.criteria.grammar, 0) / 3,
+              ),
+              pronunciation: roundIeltsBand(
+                partsList.reduce((s, p) => s + p.criteria.pronunciation, 0) / 3,
+              ),
+            };
+            const combinedBand = roundIeltsBand(
+              (avgCriteria.fluency +
+                avgCriteria.vocabulary +
+                avgCriteria.grammar +
+                avgCriteria.pronunciation) /
+                4,
+            );
+
+            setFullMockSummary({
+              overallBand: combinedBand,
+              criteria: avgCriteria,
+              parts: partsList,
+            });
+
+            const entry: SpeakingHistoryEntry = {
+              id: createHistoryId(),
+              date: new Date().toISOString(),
+              part: "full",
+              topic: p2.topic || topic,
+              overallBand: combinedBand,
+              criteria: avgCriteria,
+            };
+            const updated = await saveSpeakingHistoryEntry(entry, userId);
+            setHistory(updated);
+          } else {
+            setFullMockSummary(null);
+          }
+        } else {
+          setFullMockSummary(null);
+          const entry: SpeakingHistoryEntry = {
+            id: createHistoryId(),
+            date: new Date().toISOString(),
+            part: targetPart,
+            topic,
+            overallBand: result.overallBand,
+            criteria,
+          };
+          const updated = await saveSpeakingHistoryEntry(entry, userId);
+          setHistory(updated);
+        }
       } catch (err) {
         const msg =
           err instanceof Error
@@ -320,7 +455,7 @@ export function useSpeakingSession() {
         setPhase("review");
       }
     },
-    [stopActiveMedia],
+    [stopActiveMedia, isFullMock, userId],
   );
 
   const startPartWithPrompts = useCallback(
@@ -343,7 +478,18 @@ export function useSpeakingSession() {
   const startPart = useCallback(
     async (overridePart?: SpeakingPart) => {
       if (!database) return;
+
+      if (isFullMock && !overridePart) {
+        mockResultsRef.current = {};
+        setFullMockSummary(null);
+        setActiveSetId(null);
+        const p1Prompts = buildPart1Prompts(database, "random");
+        await startPartWithPrompts(1, p1Prompts);
+        return;
+      }
+
       const targetPart = overridePart ?? part;
+      setFullMockSummary(null);
 
       if (targetPart === 1) {
         const p1Prompts = buildPart1Prompts(database, selectedPart1TopicId);
@@ -376,6 +522,7 @@ export function useSpeakingSession() {
     },
     [
       database,
+      isFullMock,
       part,
       selectedPart1TopicId,
       selectedSetId,
@@ -489,9 +636,9 @@ export function useSpeakingSession() {
     if (!database) return;
 
     if (part === 1) {
-      // Pick a fresh Part 2+3 set unless user pinned one
+      // Pick a fresh Part 2+3 set unless user pinned one (Full Mock always picks random)
       const nextSet =
-        selectedSetId !== "random"
+        !isFullMock && selectedSetId !== "random"
           ? database.sets.find((s) => s.id === selectedSetId) ?? database.sets[0]
           : database.sets[Math.floor(Math.random() * database.sets.length)];
       setActiveSetId(nextSet.id);
@@ -504,7 +651,11 @@ export function useSpeakingSession() {
       await startPartWithPrompts(2, [p2Prompt]);
     } else if (part === 2) {
       // Continue into the EXACT matching Part 3 questions for this Part 2 cue card
-      const matchedSet = resolveSet(database, selectedSetId, activeSetId);
+      const matchedSet = resolveSet(
+        database,
+        isFullMock ? "random" : selectedSetId,
+        activeSetId,
+      );
       const p3Prompts = pickRandomItems(matchedSet.part3Questions, 4).map(
         (q, idx) => ({
           id: `p3-${matchedSet.id}-${idx}`,
@@ -514,12 +665,14 @@ export function useSpeakingSession() {
       );
       await startPartWithPrompts(3, p3Prompts);
     } else {
-      // Finished Part 3 -> start a fresh test back at Part 1 setup
+      // Finished Part 3 -> start a fresh test back at setup
       stopActiveMedia();
       revokeRecordings(recordingsRef.current);
       recordingsRef.current = [];
+      mockResultsRef.current = {};
       setRecordings([]);
       setEvaluation(null);
+      setFullMockSummary(null);
       setError(null);
       setActiveSetId(null);
       setPart(1);
@@ -527,6 +680,7 @@ export function useSpeakingSession() {
     }
   }, [
     database,
+    isFullMock,
     part,
     selectedSetId,
     activeSetId,
@@ -539,8 +693,10 @@ export function useSpeakingSession() {
     stopActiveMedia();
     revokeRecordings(recordingsRef.current);
     recordingsRef.current = [];
+    mockResultsRef.current = {};
     setRecordings([]);
     setEvaluation(null);
+    setFullMockSummary(null);
     setError(null);
     setPhase("setup");
   }, [stopActiveMedia, revokeRecordings]);
@@ -548,11 +704,30 @@ export function useSpeakingSession() {
   const selectPart = useCallback(
     (nextPart: SpeakingPart) => {
       stopActiveMedia();
+      setIsFullMock(false);
       setPart(nextPart);
+      setFullMockSummary(null);
       setError(null);
       setPhase("setup");
     },
     [stopActiveMedia],
+  );
+
+  const selectFullMock = useCallback(() => {
+    stopActiveMedia();
+    setIsFullMock(true);
+    setPart(1);
+    setFullMockSummary(null);
+    setError(null);
+    setPhase("setup");
+  }, [stopActiveMedia]);
+
+  const removeHistoryEntry = useCallback(
+    async (id: string) => {
+      const updated = await deleteSpeakingHistoryEntry(id, userId);
+      setHistory(updated);
+    },
+    [userId],
   );
 
   const shuffleSelection = useCallback(() => {
@@ -576,6 +751,7 @@ export function useSpeakingSession() {
     wordsIndex: wordsIndex ?? {},
     isLoading: dbLoading,
     part,
+    isFullMock,
     phase,
     selectedPart1TopicId,
     setSelectedPart1TopicId,
@@ -598,8 +774,12 @@ export function useSpeakingSession() {
     ttsStatusMessage: ttsStatus.message,
     recordings,
     evaluation,
+    fullMockSummary,
+    history,
     error,
     selectPart,
+    selectFullMock,
+    removeHistoryEntry,
     shuffleSelection,
     startPart,
     replayQuestion,

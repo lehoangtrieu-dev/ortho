@@ -14,6 +14,7 @@ interface Props {
   onStartStudy: () => void;
   dueTodayCount?: number;
   speakingPart: SpeakingPart;
+  speakingIsFullMock?: boolean;
   speakingProgress?: string;
   speakingTopic?: string;
   spellScore?: number;
@@ -36,6 +37,7 @@ export const Navbar = ({
   onStartStudy,
   dueTodayCount = 0,
   speakingPart,
+  speakingIsFullMock = false,
   speakingProgress,
   speakingTopic,
   spellScore = 0,
@@ -94,8 +96,8 @@ export const Navbar = ({
               >
                 <option value="home">HOME</option>
                 <option value="vocab">VOCAB</option>
-                <option value="speaking">SPEAKING</option>
-                <option value="spell">SPELLING</option>
+                <option value="spell">SPELL</option>
+                <option value="speaking">SPEAK</option>
               </select>
               <ChevronDown
                 size={12}
@@ -109,14 +111,14 @@ export const Navbar = ({
               aria-label="Study mode"
               className="hidden sm:inline-flex items-center rounded-md border border-blue-950/15 bg-blue-950/3 p-0.5 shrink-0"
             >
-              {(["vocab", "speaking", "spell"] as AppMode[]).map((item) => {
+              {(["vocab", "spell", "speaking"] as AppMode[]).map((item) => {
                 const active = view === "study" && mode === item;
                 const label =
                   item === "vocab"
                     ? "Vocab"
                     : item === "speaking"
-                      ? "Speaking"
-                      : "Spelling";
+                      ? "Speak"
+                      : "Spell";
                 return (
                   <button
                     key={item}
@@ -188,8 +190,9 @@ export const Navbar = ({
           {showSpeakingStatus && (
             <div className="col-span-2 lg:col-span-1 lg:col-start-2 flex items-center justify-center gap-2.5 sm:gap-3 min-w-0 order-4 lg:order-2 pt-2.5 lg:pt-0 border-t border-blue-950/5 lg:border-t-0">
               <span className="border border-blue-950/20 bg-blue-950/3 text-blue-950/70 px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] whitespace-nowrap uppercase tracking-widest shrink-0">
-                Part {speakingPart}
-                {speakingProgress ? ` · ${speakingProgress}` : ""}
+                {speakingIsFullMock && !speakingProgress && !speakingTopic
+                  ? "Full Mock"
+                  : `Part ${speakingPart}${speakingProgress ? ` · ${speakingProgress}` : ""}`}
               </span>
               {speakingTopic && (
                 <>

@@ -125,9 +125,6 @@ export const HomePage = ({
           onOpenSettings={onOpenSettings}
         />
 
-        {/* IELTS Speaking Showcase */}
-        <SpeakingShowcaseSection onStartSpeaking={onStartSpeaking} />
-
         {/* Spelling Bee Showcase */}
         <SpellingShowcaseSection
           entries={corpus.entries}
@@ -135,6 +132,9 @@ export const HomePage = ({
           seed={visitSeed}
           onStartSpelling={onStartSpelling}
         />
+
+        {/* IELTS Speaking Showcase */}
+        <SpeakingShowcaseSection onStartSpeaking={onStartSpeaking} />
 
         {/* Minimal Closing CTA */}
         <section
@@ -155,7 +155,7 @@ export const HomePage = ({
                 onClick={onStartSpelling}
                 className="w-fit min-h-11 px-5 py-3 rounded-md text-xs uppercase tracking-widest border border-blue-300/30 text-white hover:bg-white/10 transition-all cursor-pointer inline-flex items-center gap-2 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
               >
-                <span>Spelling</span>
+                <span>Spell</span>
               </button>
 
               <button
@@ -163,7 +163,7 @@ export const HomePage = ({
                 onClick={onStartSpeaking}
                 className="w-fit min-h-11 px-5 py-3 rounded-md text-xs uppercase tracking-widest border border-blue-300/30 text-white hover:bg-white/10 transition-all cursor-pointer inline-flex items-center gap-2 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
               >
-                <span>Speaking</span>
+                <span>Speak</span>
               </button>
 
               <button

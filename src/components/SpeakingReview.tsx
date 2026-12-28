@@ -16,6 +16,7 @@ import type {
   CEFRLevel,
   SpeakingCorrectionCategory,
   SpeakingEvaluation,
+  SpeakingFullMockSummary,
   SpeakingPart,
   SpeakingRecordedAnswer,
   SpeakingTranscriptSegment,
@@ -36,6 +37,7 @@ import { useAuth } from "../lib/auth";
 interface Props {
   part: SpeakingPart;
   evaluation: SpeakingEvaluation | null;
+  fullMockSummary?: SpeakingFullMockSummary | null;
   recordings: SpeakingRecordedAnswer[];
   wordsIndex: Record<string, CEFRLevel>;
   error: string | null;
@@ -245,6 +247,7 @@ const InlineCorrection = ({
 export const SpeakingReview = ({
   part,
   evaluation,
+  fullMockSummary,
   recordings,
   wordsIndex,
   error,
@@ -408,6 +411,76 @@ export const SpeakingReview = ({
 
   return (
     <div className="w-full max-w-4xl mx-auto text-left py-4 space-y-10">
+      {/* Combined Full Mock Summary (Parts 1–3) */}
+      {fullMockSummary && (
+        <div className="p-5 sm:p-6 rounded-md border border-blue-950/20 bg-blue-950/[0.025] space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span className="text-[10px] uppercase tracking-widest text-blue-950/50">
+                Full Mock · Parts 1–3
+              </span>
+              <h2 className="text-xl sm:text-2xl font-black text-blue-950 tracking-tight mt-1">
+                Overall Result
+              </h2>
+            </div>
+
+            <div
+              className={`inline-flex items-baseline gap-3 px-5 py-2.5 rounded-md border ${bandBadgeStyle(fullMockSummary.overallBand)}`}
+            >
+              <span className="text-[10px] uppercase tracking-widest opacity-70">
+                Overall
+              </span>
+              <span className="text-3xl sm:text-4xl font-black tracking-tight tabular-nums">
+                {formatBand(fullMockSummary.overallBand)}
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2.5 pt-4 border-t border-blue-950/10">
+            {fullMockSummary.parts.map((p) => (
+              <div
+                key={p.part}
+                className="p-3 rounded-md border border-blue-950/15 bg-white flex items-baseline justify-between gap-2"
+              >
+                <span className="text-[10px] uppercase tracking-widest text-blue-950/55">
+                  Part {p.part}
+                </span>
+                <span className="text-sm sm:text-base font-black text-blue-950 tabular-nums">
+                  {formatBand(p.overallBand)}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[11px] text-blue-950/65 tabular-nums">
+            <span>
+              Fluency{" "}
+              <strong className="text-blue-950">
+                {formatBand(fullMockSummary.criteria.fluency)}
+              </strong>
+            </span>
+            <span>
+              Vocabulary{" "}
+              <strong className="text-blue-950">
+                {formatBand(fullMockSummary.criteria.vocabulary)}
+              </strong>
+            </span>
+            <span>
+              Grammar{" "}
+              <strong className="text-blue-950">
+                {formatBand(fullMockSummary.criteria.grammar)}
+              </strong>
+            </span>
+            <span>
+              Pronunciation{" "}
+              <strong className="text-blue-950">
+                {formatBand(fullMockSummary.criteria.pronunciation)}
+              </strong>
+            </span>
+          </div>
+        </div>
+      )}
+
       {/* Header & Estimated Overall Band */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-blue-950/15">
         <div>
