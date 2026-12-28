@@ -106,6 +106,27 @@ export const addCustomWordToSettings = async (
   return true;
 };
 
+export const removeCustomWordFromSettings = async (
+  word: string,
+  userId?: string,
+): Promise<boolean> => {
+  const normalized = word.trim().toLowerCase();
+  if (!normalized) return false;
+
+  const current = getLocalSettings();
+  const nextCustomWords = current.customWords.filter(
+    (w) => w.trim().toLowerCase() !== normalized,
+  );
+  if (nextCustomWords.length === current.customWords.length) return false;
+
+  const updated: UserSettings = {
+    ...current,
+    customWords: nextCustomWords,
+  };
+  await saveSettings(updated, userId);
+  return true;
+};
+
 /**
  * Speaking settings are stored locally so your personal Gemini API key
  * never leaves your browser or gets written to Firestore.

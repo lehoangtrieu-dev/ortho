@@ -7,7 +7,11 @@ import {
   useHomeSummary,
   hasSavedProgressSync,
 } from "./hooks/useHomeSummary";
-import { getSpeakingSettings } from "./lib/settings";
+import {
+  getSpeakingSettings,
+  removeCustomWordFromSettings,
+} from "./lib/settings";
+import { useAuth } from "./lib/auth";
 import {
   isSupertonicVoice,
   parseSupertonicVoiceId,
@@ -27,8 +31,9 @@ import { ExampleList } from "./components/ExampleList";
 import { TagGroup } from "./components/TagGroup";
 import { Button } from "./components/Button";
 import { Settings } from "./components/Settings";
+import { LearnedWords } from "./components/LearnedWords";
 import { Loader2 } from "lucide-react";
-import { TOPIC_MAPPING, type AppMode } from "./types";
+import { TOPIC_MAPPING, type AppMode, type CEFRLevel } from "./types";
 
 const MODE_STORAGE_KEY = "ortho_app_mode";
 
@@ -43,6 +48,9 @@ function getInitialMode(): AppMode {
 }
 
 export const App = () => {
+  const { user } = useAuth();
+  const userId = user?.uid;
+
   const [mode, setMode] = useState<AppMode>(getInitialMode);
   const [view, setView] = useState<AppView>(() =>
     hasSavedProgressSync() ? "study" : "home",
@@ -56,6 +64,7 @@ export const App = () => {
   const [summarySyncKey, setSummarySyncKey] = useState(0);
 
   const homeScrollRef = useRef<HTMLDivElement>(null);
+  const wordsDirtyRef = useRef(false);
   const homeSummary = useHomeSummary(summarySyncKey);
 
   const {
@@ -73,6 +82,8 @@ export const App = () => {
     status,
     completedIds,
     cardProgress,
+    allCardProgress,
+    removeCardProgressEntry,
     input,
     setInput,
     handleAction,
@@ -92,6 +103,7 @@ export const App = () => {
   const isSpellActive = spellSession.phase !== "gameover";
 
   const isSettings = view === "settings";
+  const isWords = view === "words";
   const isLearning =
     view === "study" &&
     mode === "vocab" &&
@@ -105,6 +117,8 @@ export const App = () => {
       document.title = "ortho.";
     } else if (view === "settings") {
       document.title = "Settings · ortho.";
+    } else if (view === "words") {
+      document.title = "Words · ortho.";
     } else if (mode === "speaking") {
       document.title = "Speaking · ortho.";
     } else if (mode === "spell") {
@@ -138,9 +152,17 @@ export const App = () => {
     }
   };
 
+  const syncIfWordsDirty = useCallback(() => {
+    if (!wordsDirtyRef.current) return;
+    wordsDirtyRef.current = false;
+    setSummarySyncKey((k) => k + 1);
+    refreshSession();
+  }, [refreshSession]);
+
   const setIsSettings: React.Dispatch<React.SetStateAction<boolean>> =
     useCallback(
       (action) => {
+        syncIfWordsDirty();
         setView((prevView) => {
           const nextBool =
             typeof action === "function"
@@ -155,7 +177,7 @@ export const App = () => {
           return "study";
         });
       },
-      [mode, isSpeakingActive, backToSetup, resetSpellSession],
+      [mode, isSpeakingActive, backToSetup, resetSpellSession, syncIfWordsDirty],
     );
 
   const handleGoHome = useCallback(() => {
@@ -163,6 +185,7 @@ export const App = () => {
       homeScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
+    syncIfWordsDirty();
     if (mode === "speaking") {
       backToSetup();
     }
@@ -172,9 +195,10 @@ export const App = () => {
     setActiveBumperId(null);
     setSummarySyncKey((k) => k + 1);
     setView("home");
-  }, [view, mode, backToSetup, resetSpellSession]);
+  }, [view, mode, backToSetup, resetSpellSession, syncIfWordsDirty]);
 
   const handleStartStudy = useCallback(() => {
+    syncIfWordsDirty();
     if (mode === "speaking") {
       backToSetup();
     }
@@ -188,10 +212,18 @@ export const App = () => {
       setActiveBumperId((id) => (id ?? 0) + 1);
     }
     setView("study");
-  }, [mode, backToSetup, resetSpellSession, hasLaunchedStudy, completedIds.length]);
+  }, [
+    mode,
+    backToSetup,
+    resetSpellSession,
+    hasLaunchedStudy,
+    completedIds.length,
+    syncIfWordsDirty,
+  ]);
 
   const handleModeChange = useCallback(
     (nextMode: AppMode) => {
+      syncIfWordsDirty();
       if (mode === "speaking") {
         backToSetup();
       }
@@ -224,10 +256,12 @@ export const App = () => {
       refreshSpellLevels,
       hasLaunchedStudy,
       completedIds.length,
+      syncIfWordsDirty,
     ],
   );
 
   const handleOpenSettings = useCallback(() => {
+    syncIfWordsDirty();
     setActiveBumperId(null);
     if (mode === "speaking" && isSpeakingActive) {
       backToSetup();
@@ -236,7 +270,39 @@ export const App = () => {
       resetSpellSession();
     }
     setView("settings");
+  }, [mode, isSpeakingActive, backToSetup, resetSpellSession, syncIfWordsDirty]);
+
+  const handleOpenWords = useCallback(() => {
+    setActiveBumperId(null);
+    if (mode === "speaking" && isSpeakingActive) {
+      backToSetup();
+    }
+    if (mode === "spell") {
+      resetSpellSession();
+    }
+    setView("words");
   }, [mode, isSpeakingActive, backToSetup, resetSpellSession]);
+
+  const handleCloseWords = useCallback(() => {
+    syncIfWordsDirty();
+    setView("study");
+  }, [syncIfWordsDirty]);
+
+  const handleRemoveLearnedWord = useCallback(
+    async (
+      level: CEFRLevel,
+      wordId: number,
+      wordText: string,
+      isCustom: boolean,
+    ) => {
+      removeCardProgressEntry(level, wordId);
+      if (isCustom) {
+        await removeCustomWordFromSettings(wordText, userId);
+      }
+      wordsDirtyRef.current = true;
+    },
+    [removeCardProgressEntry, userId],
+  );
 
   const handleScrollHomeTop = useCallback(() => {
     homeScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
@@ -259,11 +325,13 @@ export const App = () => {
     spellSession.phase === "gameover" ? "gameover" : "active";
 
   const animationKey =
-    mode === "speaking"
-      ? `speaking-${view}-${speakingStage}`
-      : mode === "spell"
-        ? `spell-${view}-${spellStage}`
-        : `vocab-${view}-${isLoading}-${status}`;
+    view === "words" || view === "settings"
+      ? `view-${view}`
+      : mode === "speaking"
+        ? `speaking-${view}-${speakingStage}`
+        : mode === "spell"
+          ? `spell-${view}-${spellStage}`
+          : `vocab-${view}-${isLoading}-${status}`;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -296,8 +364,10 @@ export const App = () => {
           totalVocab={vocab?.length || 1}
           cardProgress={cardProgress}
           isSettings={isSettings}
+          isWords={isWords}
           isLearning={isLearning}
           setIsSettings={setIsSettings}
+          onOpenWords={handleOpenWords}
         />
 
         {view === "home" ? (
@@ -334,7 +404,13 @@ export const App = () => {
               x: { duration: 0.25 },
             }}
           >
-            <div className="my-auto w-full flex flex-col items-center text-xl sm:text-3xl">
+            <div
+              className={
+                isWords
+                  ? "w-full flex flex-col items-center"
+                  : "my-auto w-full flex flex-col items-center text-xl sm:text-3xl"
+              }
+            >
               {isSettings ? (
                 <Settings
                   initialTab={mode === "speaking" ? "speaking" : "vocab"}
@@ -347,6 +423,13 @@ export const App = () => {
                       refreshSpellLevels();
                     }
                   }}
+                />
+              ) : isWords ? (
+                <LearnedWords
+                  cardProgress={allCardProgress}
+                  onRemoveWord={handleRemoveLearnedWord}
+                  onClose={handleCloseWords}
+                  onStartVocab={handleStartStudy}
                 />
               ) : mode === "speaking" ? (
                 <SpeakingMode

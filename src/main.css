@@ -37,6 +37,12 @@
   border-block-end: 2px solid var(--color-blue-950);
 }
 
+/* Defer layout/paint for off-screen learned word rows below the initial fold */
+.word-row-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 76px;
+}
+
 /* Inline review correction popovers (native Popover API + CSS Anchor Positioning) */
 [popover].correction-popover {
   opacity: 0;

@@ -4,7 +4,7 @@ import { AccountMenu } from "./AccountMenu";
 import type { AppMode, CardProgress, SpeakingPart } from "../types";
 import { SPELL_MAX_LIVES } from "../hooks/useSpellSession";
 
-export type AppView = "home" | "study" | "settings";
+export type AppView = "home" | "study" | "settings" | "words";
 
 interface Props {
   view: AppView;
@@ -25,8 +25,10 @@ interface Props {
   totalVocab: number;
   cardProgress?: CardProgress;
   isSettings: boolean;
+  isWords: boolean;
   isLearning: boolean;
   setIsSettings: React.Dispatch<React.SetStateAction<boolean>>;
+  onOpenWords: () => void;
 }
 
 export const Navbar = ({
@@ -48,8 +50,10 @@ export const Navbar = ({
   totalVocab,
   cardProgress,
   isSettings,
+  isWords,
   isLearning,
   setIsSettings,
+  onOpenWords,
 }: Props) => {
   const hasInProgressSession =
     completedIds.length > 0 && completedIds.length < totalVocab;
@@ -156,7 +160,9 @@ export const Navbar = ({
 
             <AccountMenu
               isSettings={isSettings}
+              isWords={isWords}
               setIsSettings={setIsSettings}
+              onOpenWords={onOpenWords}
             />
           </div>
 

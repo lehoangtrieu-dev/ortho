@@ -5,14 +5,21 @@ import { auth, googleProvider } from "../lib/firebase";
 import { deleteDoc, doc } from "firebase/firestore";
 import { db } from "../lib/firebase";
 import { useAuth } from "../lib/auth";
-import { Settings, LogIn, LogOut, Trash } from "lucide-react";
+import { Settings, BookOpen, LogIn, LogOut, Trash } from "lucide-react";
 
 interface Props {
   isSettings: boolean;
+  isWords: boolean;
   setIsSettings: React.Dispatch<React.SetStateAction<boolean>>;
+  onOpenWords: () => void;
 }
 
-export const AccountMenu = ({ isSettings, setIsSettings }: Props) => {
+export const AccountMenu = ({
+  isSettings,
+  isWords,
+  setIsSettings,
+  onOpenWords,
+}: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   const { user, setUser } = useAuth();
 
@@ -74,8 +81,23 @@ export const AccountMenu = ({ isSettings, setIsSettings }: Props) => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const wordsButton = !isWords && (
+    <button
+      type="button"
+      onClick={() => {
+        onOpenWords();
+        setIsOpen(false);
+      }}
+      className="w-full flex items-center px-4 py-2.5 text-[10px] uppercase tracking-widest text-blue-950/70 hover:bg-blue-950/5 hover:text-blue-950 transition-colors cursor-pointer"
+    >
+      <BookOpen size={14} />
+      <span className="ml-3">Words</span>
+    </button>
+  );
+
   const settingsButton = !isSettings && (
     <button
+      type="button"
       onClick={() => {
         setIsSettings(true);
         setIsOpen(false);
@@ -125,6 +147,7 @@ export const AccountMenu = ({ isSettings, setIsSettings }: Props) => {
                 </p>
               </div>
 
+              {wordsButton}
               {settingsButton}
 
               <div className="h-px w-full bg-blue-950/10" />
@@ -164,6 +187,7 @@ export const AccountMenu = ({ isSettings, setIsSettings }: Props) => {
                 <span className="ml-3">Sign in with Google</span>
               </button>
 
+              {wordsButton}
               {settingsButton}
             </div>
           )}

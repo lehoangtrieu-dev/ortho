@@ -172,16 +172,6 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
 
   const queryClient = useQueryClient();
 
-  const refreshSession = () => {
-    setSettings(getLocalSettings());
-    setCompletedIds([]);
-    setCurrentIndex(0);
-    setInput("");
-    setStatus("unanswered");
-    setAnsweredMode(null);
-    queryClient.resetQueries({ queryKey: ["vocab"] });
-  };
-
   const levels = useMemo(() => {
     const active =
       levelsParam ??
@@ -414,6 +404,24 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
     setAnsweredMode(null);
   };
 
+  const refreshSession = () => {
+    setSettings(getLocalSettings());
+    setCompletedIds([]);
+    setCurrentIndex(0);
+    setInput("");
+    setStatus("unanswered");
+    setAnsweredMode(null);
+    queryClient.resetQueries({ queryKey: ["vocab"] });
+  };
+
+  const removeCardProgressEntry = (level: CEFRLevel, wordId: number) => {
+    const targetKey = `${level}-${wordId}`;
+    setCardProgress((prev) =>
+      prev.filter((c) => !(c.level === level && c.wordId === wordId)),
+    );
+    setCompletedIds((prev) => prev.filter((k) => k !== targetKey));
+  };
+
   return {
     isLoading:
       authLoading ||
@@ -436,6 +444,8 @@ export function useQuizSession(levelsParam?: CEFRLevel[]) {
     status,
     completedIds,
     cardProgress: currentCardProgress,
+    allCardProgress: cardProgress,
+    removeCardProgressEntry,
     input,
     setInput,
     handleAction,
