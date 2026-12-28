@@ -388,8 +388,8 @@ export const WritingShowcaseSection = ({ onStartWriting }: Props) => {
                 exam focus<span className="text-blue-950/35">.</span>
               </h2>
               <p className="text-xs sm:text-sm text-blue-950/70 leading-relaxed">
-                Practice Academic Task 1 and Task 2 with clean vector visuals,
-                live word counts, and inline band-scored feedback.
+                Practice Task 1 charts and Task 2 essays with a live word count,
+                band scores, and inline fixes.
               </p>
             </div>
 
@@ -397,7 +397,7 @@ export const WritingShowcaseSection = ({ onStartWriting }: Props) => {
               <div className="py-2.5 flex items-center justify-between gap-4">
                 <span className="font-bold text-blue-950">Task 1</span>
                 <span className="text-blue-950/55">
-                  49 vector charts, maps &amp; diagrams
+                  49 charts, maps &amp; diagrams
                 </span>
               </div>
               <div className="py-2.5 flex items-center justify-between gap-4">
