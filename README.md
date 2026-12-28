@@ -1,6 +1,6 @@
 # ortho.
 
-> IELTS vocabulary, speaking, and spelling practice with SM-2 spaced repetition and local TTS.
+> IELTS vocabulary, spelling, speaking, and writing practice with SM-2 spaced repetition and local TTS.
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-172554?style=flat-square&logo=github&logoColor=white)](https://lehoangtrieu-dev.github.io/ortho/)
 [![React 19](https://img.shields.io/badge/React_19-20232a?style=flat-square&logo=react&logoColor=61DAFB)](https://react.dev/)
@@ -19,15 +19,7 @@
 - 1,839 entries from A1 to C1 (words, phrasal verbs, phrases, and idioms) across 12 IELTS topics that rotate weekly.
 - First-time words and informal idioms use drag and drop; later reviews switch to fill-in-the-blank.
 - Cards show IPA, definitions, example sentences, collocations, synonyms, and grammar patterns, scheduled with SM-2.
-
-### Speaking
-<p align="center">
-  <img src="assets/speaking.svg" alt="Ortho speaking mode and review" width="100%" />
-</p>
-
-- Parts 1-3 forecast bank: 46 Part 1 topics and 70 paired Part 2 cue cards + Part 3 follow-up sets.
-- Records from your mic and sends the audio to Gemini (bring your own API key, saved in `localStorage` only) for band scores across Fluency, Vocabulary, Grammar, and Pronunciation.
-- Transcript view highlights inline grammar, vocabulary, and pronunciation fixes with click popups, a collapsible Band 8 version you can listen to, and quick-add buttons to send words to Vocab.
+- Open `Words` from the profile menu to filter learned words (`Struggling`, `Learning`, `Mastered`, `Custom`), check next review dates, play audio, or reset progress.
 
 ### Spelling
 <p align="center">
@@ -37,12 +29,30 @@
 - 3-life spelling bee that ramps up in difficulty across whatever CEFR levels you picked in Vocab settings.
 - Has `Definition` and spoken `Sentence` hints, makes you retype missed words once before moving on, and syncs your high score to Firestore.
 
+### Speaking
+<p align="center">
+  <img src="assets/speaking.svg" alt="Ortho speaking mode and review" width="100%" />
+</p>
+
+- Parts 1-3 forecast bank (46 Part 1 topics and 70 paired Part 2 cue cards + Part 3 follow-up sets), plus a `Full` mock mode that runs Parts 1-3 back-to-back for a combined band score.
+- Records from your mic and sends the audio to Gemini (bring your own API key, saved in `localStorage` only) for band scores across Fluency, Vocabulary, Grammar, and Pronunciation, with recent band history synced to Firestore.
+- Transcript view highlights inline grammar, vocabulary, and pronunciation fixes with click popups, a collapsible Band 8 version you can listen to, and quick-add buttons to send words to Vocab.
+
+### Writing
+<p align="center">
+  <img src="assets/writing.svg" alt="Ortho writing mode and inline review" width="100%" />
+</p>
+
+- Academic Task 1 (49 built-in prompts rendered as vector line graphs, bar charts, pie charts, tables, maps, mixed charts, and illustrated process diagrams) and Task 2 (49 essays across all 5 IELTS essay types), grouped by type.
+- Custom mode lets you paste your own Task 1 or Task 2 prompt and paste (`Ctrl+V`) or upload any chart/map screenshot for multimodal Gemini grading.
+- Includes live word and paragraph counts, an optional exam timer (20 min Task 1 / 40 min Task 2), a toggleable spellchecker, inline 3-color essay diffs (`Grammar`, `Vocabulary`, `Coherence`) with Band 8 rewrites, `+ word` quick-add to Vocab, and Firestore-synced band history.
+
 <br>
 
 ## Audio / Local TTS
 
 - Uses browser `SpeechSynthesis` by default.
-- You can switch to [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) (`F1-F5`, `M1-M5`) in `Settings > Speaking` to run neural TTS locally in a Web Worker via `onnxruntime-web` (WebGPU with WASM fallback, ~398 MB cached once in browser storage). The selected voice is used in Vocab, Speaking, and Spelling.
+- You can switch to [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) (`F1-F5`, `M1-M5`) in `Settings > AI & Voice` to run neural TTS locally in a Web Worker via `onnxruntime-web` (WebGPU with WASM fallback, ~398 MB cached once in browser storage). The selected voice is used in Vocab, Spelling, and Speaking.
 
 <br>
 
@@ -83,7 +93,7 @@ npm run preview
 ```
 
 > [!NOTE]
-> `src/lib/firebase.ts` points to the demo Firebase project, so swap it out if you want to self-host. For Speaking reviews, paste your own Gemini API key in `Settings > Speaking` (stored locally in `localStorage`, never synced).
+> `src/lib/firebase.ts` points to the demo Firebase project, so swap it out if you want to self-host. For Speaking and Writing reviews, paste your own Gemini API key in `Settings > AI & Voice` (stored locally in `localStorage`, never synced).
 
 <br>
 

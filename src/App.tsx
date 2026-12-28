@@ -425,6 +425,7 @@ export const App = () => {
               onStartSession={handleStartStudy}
               onStartSpeaking={() => handleModeChange("speaking")}
               onStartSpelling={() => handleModeChange("spell")}
+              onStartWriting={() => handleModeChange("write")}
               onOpenSettings={handleOpenSettings}
               onScrollTop={handleScrollHomeTop}
             />

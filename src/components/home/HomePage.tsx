@@ -9,6 +9,7 @@ import { EditorialNavyBand } from "./EditorialNavyBand";
 import { TopicMatrixSection } from "./TopicMatrixSection";
 import { SpeakingShowcaseSection } from "./SpeakingShowcaseSection";
 import { SpellingShowcaseSection } from "./SpellingShowcaseSection";
+import { WritingShowcaseSection } from "./WritingShowcaseSection";
 
 interface Props {
   summary: HomeSummary;
@@ -17,6 +18,7 @@ interface Props {
   onStartSession: () => void;
   onStartSpeaking: () => void;
   onStartSpelling: () => void;
+  onStartWriting: () => void;
   onOpenSettings: () => void;
   onScrollTop: () => void;
 }
@@ -30,6 +32,7 @@ export const HomePage = ({
   onStartSession,
   onStartSpeaking,
   onStartSpelling,
+  onStartWriting,
   onOpenSettings,
   onScrollTop,
 }: Props) => {
@@ -136,12 +139,15 @@ export const HomePage = ({
         {/* IELTS Speaking Showcase */}
         <SpeakingShowcaseSection onStartSpeaking={onStartSpeaking} />
 
+        {/* IELTS Writing Showcase */}
+        <WritingShowcaseSection onStartWriting={onStartWriting} />
+
         {/* Minimal Closing CTA */}
         <section
           aria-labelledby="closing-cta-heading"
           className="w-full bg-blue-950 text-zinc-50 scroll-reveal"
         >
-          <div className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <h2
               id="closing-cta-heading"
               className="font-sans font-black text-3xl sm:text-5xl tracking-tight uppercase leading-[0.92] text-white"
@@ -149,11 +155,21 @@ export const HomePage = ({
               Ready to practice<span className="text-blue-300/45">?</span>
             </h2>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="grid grid-cols-3 lg:flex lg:items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
+              <button
+                type="button"
+                onClick={onStartSession}
+                className="col-span-3 lg:order-last w-full lg:w-fit min-h-11 px-6 py-3 rounded-md text-xs uppercase tracking-widest bg-white text-blue-950 font-bold hover:bg-blue-50 transition-all cursor-pointer inline-flex items-center justify-center gap-2.5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
+              >
+                <span className="lg:hidden">Start Vocab Session</span>
+                <span className="hidden lg:inline">Vocab</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
+
               <button
                 type="button"
                 onClick={onStartSpelling}
-                className="w-fit min-h-11 px-5 py-3 rounded-md text-xs uppercase tracking-widest border border-blue-300/30 text-white hover:bg-white/10 transition-all cursor-pointer inline-flex items-center gap-2 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
+                className="w-full lg:w-fit min-h-11 px-4 sm:px-5 py-3 rounded-md text-xs uppercase tracking-widest border border-blue-300/30 text-white hover:bg-white/10 transition-all cursor-pointer inline-flex items-center justify-center gap-2 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
               >
                 <span>Spell</span>
               </button>
@@ -161,18 +177,17 @@ export const HomePage = ({
               <button
                 type="button"
                 onClick={onStartSpeaking}
-                className="w-fit min-h-11 px-5 py-3 rounded-md text-xs uppercase tracking-widest border border-blue-300/30 text-white hover:bg-white/10 transition-all cursor-pointer inline-flex items-center gap-2 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
+                className="w-full lg:w-fit min-h-11 px-4 sm:px-5 py-3 rounded-md text-xs uppercase tracking-widest border border-blue-300/30 text-white hover:bg-white/10 transition-all cursor-pointer inline-flex items-center justify-center gap-2 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
               >
                 <span>Speak</span>
               </button>
 
               <button
                 type="button"
-                onClick={onStartSession}
-                className="w-fit min-h-11 px-6 py-3 rounded-md text-xs uppercase tracking-widest bg-white text-blue-950 font-bold hover:bg-blue-50 transition-all cursor-pointer inline-flex items-center gap-2.5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
+                onClick={onStartWriting}
+                className="w-full lg:w-fit min-h-11 px-4 sm:px-5 py-3 rounded-md text-xs uppercase tracking-widest border border-blue-300/30 text-white hover:bg-white/10 transition-all cursor-pointer inline-flex items-center justify-center gap-2 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-blue-200"
               >
-                <span>Vocab</span>
-                <ArrowRight size={15} aria-hidden="true" />
+                <span>Write</span>
               </button>
             </div>
           </div>
