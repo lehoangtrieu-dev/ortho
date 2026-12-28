@@ -3,6 +3,8 @@ import type {
   SpeakingEvaluation,
   SpeakingPart,
   SpeakingRecordedAnswer,
+  WritingEvaluation,
+  WritingTask,
 } from "../types";
 
 interface RawGeminiModel {
@@ -378,6 +380,289 @@ export async function evaluateSpeakingPart(params: {
 
   try {
     return JSON.parse(rawText) as SpeakingEvaluation;
+  } catch {
+    throw new Error("Could not parse Gemini evaluation JSON. Please retry.");
+  }
+}
+
+const WRITING_EVALUATION_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    overallBand: {
+      type: "NUMBER",
+      description:
+        "Estimated IELTS Academic Writing band score in 0.5 increments (e.g. 6.0, 6.5, 7.0, 7.5).",
+    },
+    criteria: {
+      type: "OBJECT",
+      properties: {
+        taskAchievement: {
+          type: "OBJECT",
+          properties: {
+            band: { type: "NUMBER" },
+            feedback: { type: "STRING" },
+          },
+          required: ["band", "feedback"],
+        },
+        coherenceAndCohesion: {
+          type: "OBJECT",
+          properties: {
+            band: { type: "NUMBER" },
+            feedback: { type: "STRING" },
+          },
+          required: ["band", "feedback"],
+        },
+        lexicalResource: {
+          type: "OBJECT",
+          properties: {
+            band: { type: "NUMBER" },
+            feedback: { type: "STRING" },
+          },
+          required: ["band", "feedback"],
+        },
+        grammaticalRangeAndAccuracy: {
+          type: "OBJECT",
+          properties: {
+            band: { type: "NUMBER" },
+            feedback: { type: "STRING" },
+          },
+          required: ["band", "feedback"],
+        },
+      },
+      required: [
+        "taskAchievement",
+        "coherenceAndCohesion",
+        "lexicalResource",
+        "grammaticalRangeAndAccuracy",
+      ],
+    },
+    strengths: {
+      type: "ARRAY",
+      items: { type: "STRING" },
+      description: "2-3 concise strengths observed in the essay or report.",
+    },
+    improvements: {
+      type: "ARRAY",
+      items: { type: "STRING" },
+      description:
+        "2-3 concrete, high-impact actions to raise the band score.",
+    },
+    paragraphs: {
+      type: "ARRAY",
+      description:
+        "Ordered paragraphs reconstructing the candidate's full written response verbatim, preserving their paragraph breaks, with tight inline corrections embedded where errors or upgrades occur.",
+      items: {
+        type: "OBJECT",
+        properties: {
+          segments: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                text: {
+                  type: "STRING",
+                  description:
+                    "Verbatim text from the candidate's essay. When isCorrection is false: unchanged text. When isCorrection is true: the exact faulty phrase (1-6 words) written by the candidate, or empty string if inserting a missing word.",
+                },
+                isCorrection: {
+                  type: "BOOLEAN",
+                  description:
+                    "False for unchanged text; true for an inline correction or academic upgrade.",
+                },
+                corrected: {
+                  type: "STRING",
+                  description:
+                    "When isCorrection is true: the Band 8.0+ academic replacement phrase (or empty string to delete redundant wording). Empty string when isCorrection is false.",
+                },
+                category: {
+                  type: "STRING",
+                  enum: ["grammar", "vocabulary", "coherence"],
+                  description:
+                    "Error category when isCorrection is true: 'grammar' (tense, articles, agreement, punctuation, clauses, spelling), 'vocabulary' (collocations, precision, academic register), or 'coherence' (linking devices, referencing, clarity, factual accuracy vs chart/prompt).",
+                },
+                reason: {
+                  type: "STRING",
+                  description:
+                    "Short 1-sentence explanation for the popup when isCorrection is true. Empty string when isCorrection is false.",
+                },
+              },
+              required: ["text", "isCorrection"],
+            },
+          },
+        },
+        required: ["segments"],
+      },
+    },
+    band8Version: {
+      type: "STRING",
+      description:
+        "A cohesive Band 8.0+ Academic IELTS rewrite preserving the candidate's core stance or key selected features, formatted with blank lines (\\n\\n) between paragraphs (~160-190 words for Task 1, ~260-300 words for Task 2).",
+    },
+    upgradedVocab: {
+      type: "ARRAY",
+      items: { type: "STRING" },
+      description:
+        "0-8 useful single words or short academic phrases (base/dictionary form, lowercase) from your corrections or Band 8 rewrite worth studying.",
+    },
+  },
+  required: [
+    "overallBand",
+    "criteria",
+    "strengths",
+    "improvements",
+    "paragraphs",
+    "band8Version",
+    "upgradedVocab",
+  ],
+};
+
+function buildWritingSystemInstruction(
+  task: WritingTask,
+  wordCount: number,
+): string {
+  const minWords = task === 1 ? 150 : 250;
+  const taskLabel =
+    task === 1
+      ? "IELTS Academic Writing Task 1 (Data/Process Summary, minimum 150 words)"
+      : "IELTS Academic Writing Task 2 (Formal Essay, minimum 250 words)";
+
+  return `You are a certified, rigorous, and helpful IELTS Academic Writing Examiner evaluating a candidate's response for ${taskLabel}.
+
+Candidate word count: ${wordCount} words (official minimum: ${minWords} words).
+
+INSTRUCTIONS:
+1. Evaluate strictly against the 4 official IELTS Academic Writing criteria in 0.5 increments (e.g., 5.5, 6.0, 6.5, 7.0, 7.5, 8.0):
+   - "taskAchievement": ${
+     task === 1
+       ? "Task Achievement — clear overview, accurate key figures/comparisons verified strictly against the provided chart/table/process data, appropriate tone (no personal opinions)."
+       : "Task Response — clear position throughout, all parts of the prompt addressed, well-developed arguments with relevant examples."
+   }${
+     wordCount < minWords
+       ? ` Note: response is under ${minWords} words (${wordCount} words), which limits Task ${task === 1 ? "Achievement" : "Response"} depth.`
+       : ""
+   }
+   - "coherenceAndCohesion": logical paragraphing, clear progression, accurate referencing and cohesive devices without mechanical overuse.
+   - "lexicalResource": range, precision, natural collocations, academic register, and spelling accuracy.
+   - "grammaticalRangeAndAccuracy": sentence variety, complex structures, punctuation, and error frequency.
+   Compute "overallBand" as the IELTS average rounded to the nearest 0.5.
+2. Reconstruct the candidate's FULL written response inside "paragraphs", preserving their exact paragraph breaks. Do NOT silently fix mistakes inside unchanged segments (isCorrection: false).
+3. Split out ONLY tight spans (1–6 words) where there is an error or a clear high-impact academic upgrade as correction segments (isCorrection: true):
+   - "text": the exact faulty words written by the candidate (including spelling typos)
+   - "corrected": the natural Band 8.0+ academic fix
+   - "category":
+     * "grammar" for tense, articles, subject-verb agreement, prepositions, sentence fragments/run-ons, punctuation, or spelling typos
+     * "vocabulary" for weak/informal word choice, unnatural collocations, or imprecise wording
+     * "coherence" for clumsy/overused linkers, unclear pronoun reference, redundancy, or inaccurate figures/data claims
+   - "reason": crisp 1-sentence explanation shown in a popup when the learner taps the fix.
+4. Keep corrections focused and readable — do not rewrite already strong clauses.
+5. In "band8Version", write a natural, realistic Band 8.0+ IELTS Academic rewrite separated by double newlines (\\n\\n) between paragraphs (${
+    task === 1 ? "160–190 words" : "260–300 words"
+  }) that keeps the candidate's main ideas/position while demonstrating clear structure, precise academic vocabulary, and varied grammar.
+6. In "upgradedVocab", list 0–8 high-value base-form academic words (lowercase, single words preferred, e.g. "fluctuate", "mitigate", "prevalent", "disparity") from your corrections or Band 8 version.
+7. Keep criteria feedback, strengths, and improvements concise, direct, and actionable.`;
+}
+
+/**
+ * Evaluates an IELTS Academic Writing Task 1 or Task 2 response using the user's BYOK Gemini key.
+ */
+export async function evaluateWritingTask(params: {
+  apiKey: string;
+  model: string;
+  task: WritingTask;
+  promptText: string;
+  dataSummary?: string;
+  essayText: string;
+  wordCount: number;
+}): Promise<WritingEvaluation> {
+  const { apiKey, model, task, promptText, dataSummary, essayText, wordCount } =
+    params;
+
+  const trimmedKey = apiKey.trim();
+  if (!trimmedKey) {
+    throw new Error(
+      "Missing Gemini API key. Add your key in Settings to get AI feedback.",
+    );
+  }
+
+  const trimmedEssay = essayText.trim();
+  if (!trimmedEssay) {
+    throw new Error("Write your response before submitting for review.");
+  }
+
+  const userContent = [
+    `TASK ${task} PROMPT:\n${promptText.trim()}`,
+    dataSummary?.trim()
+      ? `REFERENCE DATA / VISUAL DETAILS (verify candidate figures against this):\n${dataSummary.trim()}`
+      : null,
+    `CANDIDATE RESPONSE (${wordCount} words):\n${trimmedEssay}`,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-goog-api-key": trimmedKey,
+    },
+    body: JSON.stringify({
+      contents: [
+        {
+          parts: [
+            { text: buildWritingSystemInstruction(task, wordCount) },
+            { text: userContent },
+          ],
+        },
+      ],
+      generationConfig: {
+        response_mime_type: "application/json",
+        response_schema: WRITING_EVALUATION_SCHEMA,
+        temperature: 0.3,
+      },
+    }),
+  });
+
+  if (!response.ok) {
+    let detail = "";
+    try {
+      const errBody = await response.json();
+      detail = errBody?.error?.message || "";
+    } catch {
+      // ignore non-JSON error body
+    }
+
+    if (
+      response.status === 400 ||
+      response.status === 401 ||
+      response.status === 403
+    ) {
+      throw new Error(
+        detail ||
+          "Your Gemini API key was rejected. Double-check it in Settings.",
+      );
+    }
+    if (response.status === 429) {
+      throw new Error(
+        "Gemini rate limit reached. Wait a moment and click Retry (your essay is saved).",
+      );
+    }
+    throw new Error(
+      detail || `Gemini request failed with status ${response.status}.`,
+    );
+  }
+
+  const json = await response.json();
+  const rawText: string | undefined =
+    json?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+  if (!rawText) {
+    throw new Error("Gemini returned an empty response. Click Retry.");
+  }
+
+  try {
+    return JSON.parse(rawText) as WritingEvaluation;
   } catch {
     throw new Error("Could not parse Gemini evaluation JSON. Please retry.");
   }

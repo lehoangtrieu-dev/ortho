@@ -1,10 +1,16 @@
-import { ArrowRight, ChevronDown, Heart } from "lucide-react";
+import { ArrowRight, ChevronDown, Heart, Pause, Play } from "lucide-react";
 import { StatusPill } from "./StatusPill";
 import { AccountMenu } from "./AccountMenu";
-import type { AppMode, CardProgress, SpeakingPart } from "../types";
+import type { AppMode, CardProgress, SpeakingPart, WritingTask } from "../types";
 import { SPELL_MAX_LIVES } from "../hooks/useSpellSession";
 
 export type AppView = "home" | "study" | "settings" | "words";
+
+function formatClock(seconds: number): string {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins}:${secs.toString().padStart(2, "0")}`;
+}
 
 interface Props {
   view: AppView;
@@ -21,6 +27,15 @@ interface Props {
   spellBest?: number;
   spellLivesLeft?: number;
   spellActive?: boolean;
+  writingTask?: WritingTask;
+  writingActive?: boolean;
+  writingWordCount?: number;
+  writingMinWords?: number;
+  writingTimerEnabled?: boolean;
+  writingTimerPaused?: boolean;
+  writingSecondsLeft?: number;
+  writingElapsedSeconds?: number;
+  onToggleWritingPause?: () => void;
   completedIds: string[];
   totalVocab: number;
   cardProgress?: CardProgress;
@@ -46,6 +61,15 @@ export const Navbar = ({
   spellBest = 0,
   spellLivesLeft = SPELL_MAX_LIVES,
   spellActive = false,
+  writingTask = 2,
+  writingActive = false,
+  writingWordCount = 0,
+  writingMinWords = 250,
+  writingTimerEnabled = true,
+  writingTimerPaused = false,
+  writingSecondsLeft = 0,
+  writingElapsedSeconds = 0,
+  onToggleWritingPause,
   completedIds,
   totalVocab,
   cardProgress,
@@ -67,6 +91,7 @@ export const Navbar = ({
   const showVocabStatus = view === "study" && mode === "vocab" && isLearning;
   const showSpeakingStatus = view === "study" && mode === "speaking";
   const showSpellStatus = view === "study" && mode === "spell" && spellActive;
+  const showWriteStatus = view === "study" && mode === "write" && writingActive;
 
   return (
     <header className="relative z-30 w-full shrink-0 border-b border-blue-950/5 bg-white/50 backdrop-blur-md">
@@ -102,6 +127,7 @@ export const Navbar = ({
                 <option value="vocab">VOCAB</option>
                 <option value="spell">SPELL</option>
                 <option value="speaking">SPEAK</option>
+                <option value="write">WRITE</option>
               </select>
               <ChevronDown
                 size={12}
@@ -115,30 +141,34 @@ export const Navbar = ({
               aria-label="Study mode"
               className="hidden sm:inline-flex items-center rounded-md border border-blue-950/15 bg-blue-950/3 p-0.5 shrink-0"
             >
-              {(["vocab", "spell", "speaking"] as AppMode[]).map((item) => {
-                const active = view === "study" && mode === item;
-                const label =
-                  item === "vocab"
-                    ? "Vocab"
-                    : item === "speaking"
-                      ? "Speak"
-                      : "Spell";
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => onModeChange(item)}
-                    className={`px-2.5 py-1 rounded-sm text-[10px] uppercase tracking-widest transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-950 ${
-                      active
-                        ? "bg-blue-950 text-white font-bold"
-                        : "text-blue-950/55 hover:text-blue-950"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
+              {(["vocab", "spell", "speaking", "write"] as AppMode[]).map(
+                (item) => {
+                  const active = view === "study" && mode === item;
+                  const label =
+                    item === "vocab"
+                      ? "Vocab"
+                      : item === "speaking"
+                        ? "Speak"
+                        : item === "write"
+                          ? "Write"
+                          : "Spell";
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => onModeChange(item)}
+                      className={`px-2.5 py-1 rounded-sm text-[10px] uppercase tracking-widest transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-950 ${
+                        active
+                          ? "bg-blue-950 text-white font-bold"
+                          : "text-blue-950/55 hover:text-blue-950"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                },
+              )}
             </div>
           </div>
 
@@ -239,6 +269,58 @@ export const Navbar = ({
                   />
                 ))}
               </span>
+            </div>
+          )}
+
+          {showWriteStatus && (
+            <div className="col-span-2 lg:col-span-1 lg:col-start-2 flex items-center justify-center gap-2.5 sm:gap-3.5 order-4 lg:order-2 pt-2.5 lg:pt-0 border-t border-blue-950/5 lg:border-t-0 text-[10px] sm:text-xs uppercase tracking-widest text-blue-950/60 tabular-nums">
+              <span className="border border-blue-950/20 bg-blue-950/3 text-blue-950/75 px-2.5 py-0.5 rounded-full text-[9px] sm:text-[10px] whitespace-nowrap shrink-0">
+                Task {writingTask}
+              </span>
+              <span className="text-blue-950/20">•</span>
+              <span
+                className={
+                  writingWordCount >= writingMinWords
+                    ? "text-emerald-700 font-bold"
+                    : "text-blue-950/70"
+                }
+              >
+                {writingWordCount}/{writingMinWords}w
+              </span>
+              <span className="text-blue-950/20">•</span>
+              {writingTimerEnabled ? (
+                <div className="inline-flex items-center gap-1.5">
+                  <span
+                    className={
+                      writingSecondsLeft === 0
+                        ? "text-rose-600 font-bold"
+                        : writingSecondsLeft <= 300
+                          ? "text-amber-700 font-bold"
+                          : "text-blue-950 font-bold"
+                    }
+                  >
+                    {formatClock(writingSecondsLeft)}
+                  </span>
+                  {onToggleWritingPause && (
+                    <button
+                      type="button"
+                      onClick={onToggleWritingPause}
+                      aria-label={writingTimerPaused ? "Resume timer" : "Pause timer"}
+                      className="p-1 rounded text-blue-950/45 hover:text-blue-950 hover:bg-blue-950/5 transition-colors cursor-pointer"
+                    >
+                      {writingTimerPaused ? (
+                        <Play size={11} />
+                      ) : (
+                        <Pause size={11} />
+                      )}
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <span className="text-blue-950/50">
+                  {formatClock(writingElapsedSeconds)}
+                </span>
+              )}
             </div>
           )}
         </div>

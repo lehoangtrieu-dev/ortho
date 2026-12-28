@@ -55,7 +55,7 @@ export const TOPIC_MAPPING = {
   COH: "Discourse & Cohesion",
 };
 
-export type AppMode = "vocab" | "speaking" | "spell";
+export type AppMode = "vocab" | "speaking" | "spell" | "write";
 
 export type SpeakingPart = 1 | 2 | 3;
 
@@ -185,4 +185,164 @@ export interface SpeakingSettings {
   geminiModel: string;
   speechRate: number;
   voiceURI: string;
+}
+
+export type WritingTask = 1 | 2;
+
+export type WritingMapZoneTone =
+  | "building"
+  | "green"
+  | "water"
+  | "road"
+  | "accent"
+  | "plain";
+
+export interface WritingMapZone {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  label: string;
+  tone?: WritingMapZoneTone;
+}
+
+export interface WritingMapPanel {
+  label: string;
+  zones: WritingMapZone[];
+}
+
+export type WritingSingleVisual =
+  | {
+      kind: "line";
+      title: string;
+      subtitle?: string;
+      unit: string;
+      xLabels: string[];
+      series: { name: string; values: number[] }[];
+    }
+  | {
+      kind: "bar";
+      title: string;
+      subtitle?: string;
+      unit: string;
+      categories: string[];
+      series: { name: string; values: number[] }[];
+    }
+  | {
+      kind: "table";
+      title: string;
+      subtitle?: string;
+      headers: string[];
+      rows: (string | number)[][];
+    }
+  | {
+      kind: "process";
+      title: string;
+      subtitle?: string;
+      steps: { title: string; detail: string }[];
+    }
+  | {
+      kind: "pie";
+      title: string;
+      subtitle?: string;
+      unit?: string;
+      charts: {
+        label: string;
+        slices: { name: string; value: number }[];
+      }[];
+    }
+  | {
+      kind: "map";
+      title: string;
+      subtitle?: string;
+      showCompass?: boolean;
+      panels: WritingMapPanel[];
+    };
+
+export type WritingTask1Visual =
+  | WritingSingleVisual
+  | {
+      kind: "combo";
+      title: string;
+      subtitle?: string;
+      items: WritingSingleVisual[];
+    };
+
+export interface WritingTask1Prompt {
+  id: string;
+  title: string;
+  category:
+    | "Line Graph"
+    | "Bar Chart"
+    | "Table"
+    | "Pie Chart"
+    | "Process"
+    | "Map"
+    | "Mixed Chart";
+  prompt: string;
+  visual: WritingTask1Visual;
+  dataSummary: string;
+}
+
+export interface WritingTask2Prompt {
+  id: string;
+  title: string;
+  essayType:
+    | "Opinion"
+    | "Discussion"
+    | "Problem & Solution"
+    | "Advantages & Disadvantages"
+    | "Two-Part";
+  prompt: string;
+}
+
+export interface WritingDatabase {
+  task1: WritingTask1Prompt[];
+  task2: WritingTask2Prompt[];
+}
+
+export type WritingCorrectionCategory = "grammar" | "vocabulary" | "coherence";
+
+export interface WritingTextSegment {
+  text: string;
+  isCorrection: boolean;
+  corrected?: string;
+  category?: WritingCorrectionCategory;
+  reason?: string;
+}
+
+export interface WritingParagraphReview {
+  segments: WritingTextSegment[];
+}
+
+export interface WritingCriteriaBands {
+  task: number;
+  coherence: number;
+  vocabulary: number;
+  grammar: number;
+}
+
+export interface WritingEvaluation {
+  overallBand: number;
+  criteria: {
+    taskAchievement: SpeakingCriteriaScore;
+    coherenceAndCohesion: SpeakingCriteriaScore;
+    lexicalResource: SpeakingCriteriaScore;
+    grammaticalRangeAndAccuracy: SpeakingCriteriaScore;
+  };
+  strengths: string[];
+  improvements: string[];
+  paragraphs: WritingParagraphReview[];
+  band8Version: string;
+  upgradedVocab: string[];
+}
+
+export interface WritingHistoryEntry {
+  id: string;
+  date: string;
+  task: WritingTask;
+  title: string;
+  wordCount: number;
+  overallBand: number;
+  criteria: WritingCriteriaBands;
 }

@@ -3,6 +3,7 @@ import { motion, cubicBezier, MotionConfig } from "framer-motion";
 import { useQuizSession } from "./hooks/useQuizSession";
 import { useSpeakingSession } from "./hooks/useSpeakingSession";
 import { useSpellSession } from "./hooks/useSpellSession";
+import { useWritingSession } from "./hooks/useWritingSession";
 import {
   useHomeSummary,
   hasSavedProgressSync,
@@ -26,6 +27,7 @@ import { FillInTheBlank } from "./components/FillInTheBlank";
 import { DragAndDrop } from "./components/DragAndDrop";
 import { SpeakingMode } from "./components/SpeakingMode";
 import { SpellMode } from "./components/SpellMode";
+import { WritingMode } from "./components/WritingMode";
 import { WordHeader } from "./components/WordHeader";
 import { ExampleList } from "./components/ExampleList";
 import { TagGroup } from "./components/TagGroup";
@@ -40,7 +42,9 @@ const MODE_STORAGE_KEY = "ortho_app_mode";
 function getInitialMode(): AppMode {
   try {
     const saved = localStorage.getItem(MODE_STORAGE_KEY);
-    if (saved === "speaking" || saved === "spell") return saved;
+    if (saved === "speaking" || saved === "spell" || saved === "write") {
+      return saved;
+    }
     return "vocab";
   } catch {
     return "vocab";
@@ -98,9 +102,17 @@ export const App = () => {
   const { resetSession: resetSpellSession, refreshLevels: refreshSpellLevels } =
     spellSession;
 
+  const writingSession = useWritingSession();
+  const {
+    phase: writingPhase,
+    wordCount: writingWordCount,
+    backToSetup: backWritingToSetup,
+  } = writingSession;
+
   const isSpeakingActive =
     speakingSession.phase !== "setup" && speakingSession.phase !== "review";
   const isSpellActive = spellSession.phase !== "gameover";
+  const isWritingActive = writingPhase === "writing";
 
   const isSettings = view === "settings";
   const isWords = view === "words";
@@ -123,6 +135,8 @@ export const App = () => {
       document.title = "Speaking · ortho.";
     } else if (mode === "spell") {
       document.title = "Spelling · ortho.";
+    } else if (mode === "write") {
+      document.title = "Writing · ortho.";
     } else {
       document.title = "Study · ortho.";
     }
@@ -230,6 +244,21 @@ export const App = () => {
       if (mode === "spell") {
         resetSpellSession();
       }
+      if (
+        nextMode === "write" &&
+        mode === "write" &&
+        view === "study" &&
+        writingPhase !== "setup"
+      ) {
+        if (
+          writingPhase === "writing" &&
+          writingWordCount > 0 &&
+          !window.confirm("Leave your current essay and return to Write setup?")
+        ) {
+          return;
+        }
+        backWritingToSetup();
+      }
       setMode(nextMode);
       persistMode(nextMode);
 
@@ -253,6 +282,9 @@ export const App = () => {
       view,
       backToSetup,
       resetSpellSession,
+      writingPhase,
+      writingWordCount,
+      backWritingToSetup,
       refreshSpellLevels,
       hasLaunchedStudy,
       completedIds.length,
@@ -331,7 +363,9 @@ export const App = () => {
         ? `speaking-${view}-${speakingStage}`
         : mode === "spell"
           ? `spell-${view}-${spellStage}`
-          : `vocab-${view}-${isLoading}-${status}`;
+          : mode === "write"
+            ? `write-${view}-${writingPhase}`
+            : `vocab-${view}-${isLoading}-${status}`;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -360,6 +394,15 @@ export const App = () => {
           spellBest={spellSession.best}
           spellLivesLeft={spellSession.livesLeft}
           spellActive={isSpellActive}
+          writingTask={writingSession.activePrompt?.task ?? writingSession.task}
+          writingActive={isWritingActive}
+          writingWordCount={writingSession.wordCount}
+          writingMinWords={writingSession.minWords}
+          writingTimerEnabled={writingSession.timerEnabled}
+          writingTimerPaused={writingSession.timerPaused}
+          writingSecondsLeft={writingSession.secondsLeft}
+          writingElapsedSeconds={writingSession.elapsedSeconds}
+          onToggleWritingPause={writingSession.toggleTimerPaused}
           completedIds={completedIds}
           totalVocab={vocab?.length || 1}
           cardProgress={cardProgress}
@@ -406,14 +449,21 @@ export const App = () => {
           >
             <div
               className={
-                isWords
+                isWords ||
+                (view === "study" &&
+                  mode === "write" &&
+                  (writingPhase === "writing" || writingPhase === "review"))
                   ? "w-full flex flex-col items-center"
                   : "my-auto w-full flex flex-col items-center text-xl sm:text-3xl"
               }
             >
               {isSettings ? (
                 <Settings
-                  initialTab={mode === "speaking" ? "speaking" : "vocab"}
+                  initialTab={
+                    mode === "speaking" || mode === "write"
+                      ? "speaking"
+                      : "vocab"
+                  }
                   onClose={() => {
                     setSummarySyncKey((k) => k + 1);
                     setView("study");
@@ -434,6 +484,11 @@ export const App = () => {
               ) : mode === "speaking" ? (
                 <SpeakingMode
                   session={speakingSession}
+                  onOpenSettings={handleOpenSettings}
+                />
+              ) : mode === "write" ? (
+                <WritingMode
+                  session={writingSession}
                   onOpenSettings={handleOpenSettings}
                 />
               ) : mode === "spell" ? (

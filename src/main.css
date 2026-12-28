@@ -43,6 +43,59 @@
   contain-intrinsic-size: auto none auto 76px;
 }
 
+/* Auto-growing writing editor textarea (progressive enhancement via field-sizing) */
+.writing-textarea {
+  width: 100%;
+  min-block-size: 20rem;
+}
+
+@supports (field-sizing: content) {
+  .writing-textarea {
+    field-sizing: content;
+    height: auto;
+    min-block-size: 16lh;
+    max-block-size: 65vh;
+  }
+}
+
+.writing-prompt-input {
+  width: 100%;
+  min-block-size: 5rem;
+}
+
+@supports (field-sizing: content) {
+  .writing-prompt-input {
+    field-sizing: content;
+    height: auto;
+    min-block-size: 4lh;
+    max-block-size: 14lh;
+  }
+}
+
+/* Accessible scrollable Task 1 data table with sticky column & row headers */
+.writing-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(420px, 60vh);
+}
+
+.writing-table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.writing-table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.writing-table-wrapper tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
 /* Inline review correction popovers (native Popover API + CSS Anchor Positioning) */
 [popover].correction-popover {
   opacity: 0;

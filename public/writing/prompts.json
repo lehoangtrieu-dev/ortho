@@ -1,0 +1,3785 @@
+{
+  "task1": [
+    {
+      "id": "t1-wire-manufacturing",
+      "title": "Wire Manufacturing Process",
+      "category": "Process",
+      "prompt": "The diagram below shows the process by which wire is made. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "process",
+        "title": "Industrial Steel Wire Production",
+        "subtitle": "Eight-stage manufacturing sequence from ore to finished coil",
+        "steps": [
+          {
+            "title": "1. Coking Coal & Iron Ore",
+            "detail": "Coking coal and iron ore are fed together into a blast furnace heated to roughly 1,300 °C."
+          },
+          {
+            "title": "2. Blast Furnace Smelting",
+            "detail": "Raw materials melt into molten iron, which is tapped off from the base of the furnace."
+          },
+          {
+            "title": "3. Casting into Billets",
+            "detail": "Molten metal is poured into moulds to solidify into long rectangular steel billets."
+          },
+          {
+            "title": "4. Hot Rolling",
+            "detail": "Reheated billets pass through heavy rollers to form thinner cylindrical metal rods."
+          },
+          {
+            "title": "5. Pickling (Acid Bath)",
+            "detail": "Rods are dipped in an acid bath to strip away surface rust and oxide scale."
+          },
+          {
+            "title": "6. Wire Drawing",
+            "detail": "Cleaned rods are pulled through progressively narrower dies to achieve the target wire gauge."
+          },
+          {
+            "title": "7. Annealing (Heat Treatment)",
+            "detail": "Drawn wire is heated and cooled in a controlled furnace to restore flexibility and strength."
+          },
+          {
+            "title": "8. Coiling & Packaging",
+            "detail": "Finished wire is wound onto large industrial spools ready for inspection and shipping."
+          }
+        ]
+      },
+      "dataSummary": "Eight-stage linear industrial process for making wire: 1. Coking coal and iron ore loaded into a blast furnace (~1,300 °C). 2. Smelting produces molten iron. 3. Casting into solid steel billets. 4. Hot rolling presses billets into thinner metal rods. 5. Acid pickling removes rust/scale. 6. Wire drawing pulls rods through narrower dies to reduce diameter. 7. Annealing heat-treats wire for flexibility. 8. Coiling onto spools for distribution."
+    },
+    {
+      "id": "t1-igloo-construction",
+      "title": "Building an Igloo from Snow",
+      "category": "Process",
+      "prompt": "The diagram below presents how an igloo is made out of snow. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "process",
+        "title": "Traditional Igloo Construction",
+        "subtitle": "Six-stage manual construction using hard-packed snow",
+        "steps": [
+          {
+            "title": "1. Cutting Snow Blocks",
+            "detail": "A snow saw cuts firm, hard-packed snow into rectangular blocks (approx. 40 × 15 × 20 cm)."
+          },
+          {
+            "title": "2. Laying the Base Ring",
+            "detail": "Large blocks are arranged in a circle and their top edges are bevelled to form a rising spiral."
+          },
+          {
+            "title": "3. Building the Dome",
+            "detail": "Successive tiers lean slightly inward until a single keystone block seals the top of the dome."
+          },
+          {
+            "title": "4. Digging the Entrance Tunnel",
+            "detail": "A trench is dug underneath the base wall so a low entrance tunnel traps warm air inside."
+          },
+          {
+            "title": "5. Sealing Gaps",
+            "detail": "Loose snow is packed over the exterior seams and smoothed by hand to block cold wind."
+          },
+          {
+            "title": "6. Ventilation & Interior",
+            "detail": "Small air holes are poked in the roof/walls, and raised snow platforms are shaped for sleeping."
+          }
+        ]
+      },
+      "dataSummary": "Six-stage process for building an igloo: 1. Hard-packed snow cut with a saw into blocks (~40x15x20 cm). 2. Base circle laid with bevelled edges to create an upward spiral. 3. Rows angled inward and capped with a top keystone block. 4. Low entrance tunnel dug beneath the wall to retain heat. 5. Loose snow packed into exterior joints for insulation. 6. Ventilation holes pierced and raised sleeping platforms carved inside."
+    },
+    {
+      "id": "t1-uk-commute-2009",
+      "title": "UK Commute Time & Transport Methods (2009)",
+      "category": "Mixed Chart",
+      "prompt": "The charts below show the average time UK workers spent traveling to work and their methods of transportation in 2009. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "combo",
+        "title": "UK Workers' Commuting Patterns (2009)",
+        "subtitle": "Average one-way travel duration and transport share",
+        "items": [
+          {
+            "kind": "bar",
+            "title": "Average One-Way Commute Time by Transport Mode",
+            "unit": "m",
+            "categories": [
+              "Train",
+              "Bus",
+              "Car",
+              "Bicycle",
+              "Walk"
+            ],
+            "series": [
+              {
+                "name": "Minutes",
+                "values": [
+                  54,
+                  36,
+                  24,
+                  19,
+                  14
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "pie",
+            "title": "Share of UK Commuters by Mode (2009)",
+            "unit": "%",
+            "charts": [
+              {
+                "label": "All UK Workers",
+                "slices": [
+                  {
+                    "name": "Car",
+                    "value": 68
+                  },
+                  {
+                    "name": "Walk",
+                    "value": 11
+                  },
+                  {
+                    "name": "Bus",
+                    "value": 9
+                  },
+                  {
+                    "name": "Train",
+                    "value": 8
+                  },
+                  {
+                    "name": "Bicycle",
+                    "value": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two charts for UK commuters in 2009. Bar chart (average one-way commute time in minutes): Train 54 min (longest), Bus 36 min, Car 24 min, Bicycle 19 min, Walk 14 min (shortest). Pie chart (share of UK commuters): Car 68% (dominant), Walk 11%, Bus 9%, Train 8%, Bicycle 4%."
+    },
+    {
+      "id": "t1-uk-accommodation",
+      "title": "Accommodation Types Across UK City Regions",
+      "category": "Table",
+      "prompt": "The table shows the proportions of residents living in four types of accommodation across different regions of a city in the UK. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "table",
+        "title": "Residents by Accommodation Type & City Region",
+        "subtitle": "Percentage of residents per region",
+        "headers": [
+          "City Region",
+          "Flat / Apt",
+          "Terraced",
+          "Semi-Detached",
+          "Detached"
+        ],
+        "rows": [
+          [
+            "City Centre",
+            "68%",
+            "19%",
+            "9%",
+            "4%"
+          ],
+          [
+            "Inner Suburbs",
+            "31%",
+            "38%",
+            "22%",
+            "9%"
+          ],
+          [
+            "Outer Suburbs",
+            "12%",
+            "21%",
+            "41%",
+            "26%"
+          ],
+          [
+            "Rural Fringe",
+            "5%",
+            "14%",
+            "32%",
+            "49%"
+          ]
+        ]
+      },
+      "dataSummary": "Table of percentage of residents in four housing types across four regions of a UK city: City Centre: Flat 68%, Terraced 19%, Semi-Detached 9%, Detached 4%. Inner Suburbs: Flat 31%, Terraced 38%, Semi-Detached 22%, Detached 9%. Outer Suburbs: Flat 12%, Terraced 21%, Semi-Detached 41%, Detached 26%. Rural Fringe: Flat 5%, Terraced 14%, Semi-Detached 32%, Detached 49%. Flats dominate central areas while larger semi-detached and detached houses dominate outer/rural areas."
+    },
+    {
+      "id": "t1-uk-uni-satisfaction",
+      "title": "Student Satisfaction with UK University Facilities (2007)",
+      "category": "Bar Chart",
+      "prompt": "The charts show how satisfied students were with several types of facilities at a university in the UK in the year 2007. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "bar",
+        "title": "Student Satisfaction with University Facilities (2007)",
+        "subtitle": "Percentage of undergraduates and postgraduates satisfied",
+        "unit": "%",
+        "categories": [
+          "Library",
+          "IT Labs",
+          "Sports",
+          "Cafeteria",
+          "Housing"
+        ],
+        "series": [
+          {
+            "name": "Undergraduates",
+            "values": [
+              86,
+              74,
+              68,
+              52,
+              47
+            ]
+          },
+          {
+            "name": "Postgraduates",
+            "values": [
+              91,
+              82,
+              54,
+              49,
+              61
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Grouped bar chart of student satisfaction (%) at a UK university in 2007 across 5 facilities for Undergraduates vs Postgraduates: Library (UG 86%, PG 91% — highest for both), IT Labs (UG 74%, PG 82%), Sports (UG 68%, PG 54%), Cafeteria (UG 52%, PG 49%), Housing (UG 47%, PG 61%)."
+    },
+    {
+      "id": "t1-masters-costs-2007",
+      "title": "Annual Costs for Master's Programs (2007)",
+      "category": "Table",
+      "prompt": "The table below shows the annual costs for students studying in Master's programs in three different countries in 2007. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "table",
+        "title": "Annual Master's Study Costs by Country (2007)",
+        "subtitle": "Average annual cost in USD ($)",
+        "headers": [
+          "Expense Category",
+          "United States",
+          "United Kingdom",
+          "Australia"
+        ],
+        "rows": [
+          [
+            "Tuition Fees",
+            "$28,500",
+            "$19,200",
+            "$17,800"
+          ],
+          [
+            "Accommodation",
+            "$9,600",
+            "$8,400",
+            "$7,900"
+          ],
+          [
+            "Food & Living",
+            "$4,800",
+            "$4,200",
+            "$4,100"
+          ],
+          [
+            "Books & Materials",
+            "$1,400",
+            "$1,100",
+            "$1,000"
+          ],
+          [
+            "Total Annual Cost",
+            "$44,300",
+            "$32,900",
+            "$30,800"
+          ]
+        ]
+      },
+      "dataSummary": "Table of annual Master's study costs (USD) in 2007: US total $44,300 (Tuition $28,500, Accommodation $9,600, Food $4,800, Books $1,400); UK total $32,900 (Tuition $19,200, Accommodation $8,400, Food $4,200, Books $1,100); Australia total $30,800 (Tuition $17,800, Accommodation $7,900, Food $4,100, Books $1,000). Tuition is the largest cost in every country, and the US is most expensive across every category."
+    },
+    {
+      "id": "t1-top200-universities",
+      "title": "Global Top 200 Universities by Subject (2011)",
+      "category": "Table",
+      "prompt": "The table displays the number of universities from five countries that were listed in the global top 200 in 2011 across three subject areas. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "table",
+        "title": "Universities in the Global Top 200 by Subject (2011)",
+        "subtitle": "Number of ranked institutions per country",
+        "headers": [
+          "Country",
+          "Biology",
+          "Medicine",
+          "Psychology"
+        ],
+        "rows": [
+          [
+            "United States",
+            69,
+            68,
+            72
+          ],
+          [
+            "United Kingdom",
+            30,
+            29,
+            34
+          ],
+          [
+            "Germany",
+            18,
+            16,
+            12
+          ],
+          [
+            "Australia",
+            11,
+            12,
+            14
+          ],
+          [
+            "Canada",
+            9,
+            10,
+            11
+          ]
+        ]
+      },
+      "dataSummary": "Table of universities in the global top 200 in 2011 across Biology, Medicine, and Psychology: United States dominated (Biology 69, Medicine 68, Psychology 72); United Kingdom ranked second (30, 29, 34); Germany third (18, 16, 12); Australia (11, 12, 14); Canada (9, 10, 11)."
+    },
+    {
+      "id": "t1-unemployment-9countries",
+      "title": "Unemployment Rates Across Nine Countries (1994 & 2004)",
+      "category": "Table",
+      "prompt": "The table below shows the percentage of the labour force unemployed across nine countries in 1994 and 2004. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "table",
+        "title": "Labour Force Unemployment Rate (1994 vs 2004)",
+        "subtitle": "Percentage of total workforce",
+        "headers": [
+          "Country",
+          "1994",
+          "2004",
+          "Change"
+        ],
+        "rows": [
+          [
+            "Poland",
+            "14.4%",
+            "19.0%",
+            "+4.6%"
+          ],
+          [
+            "Germany",
+            "8.4%",
+            "9.8%",
+            "+1.4%"
+          ],
+          [
+            "Japan",
+            "2.9%",
+            "4.7%",
+            "+1.8%"
+          ],
+          [
+            "Italy",
+            "11.1%",
+            "8.0%",
+            "-3.1%"
+          ],
+          [
+            "Canada",
+            "10.4%",
+            "7.2%",
+            "-3.2%"
+          ],
+          [
+            "Australia",
+            "9.7%",
+            "5.4%",
+            "-4.3%"
+          ],
+          [
+            "United States",
+            "6.1%",
+            "5.5%",
+            "-0.6%"
+          ],
+          [
+            "United Kingdom",
+            "9.6%",
+            "4.7%",
+            "-4.9%"
+          ],
+          [
+            "Ireland",
+            "14.3%",
+            "4.5%",
+            "-9.8%"
+          ]
+        ]
+      },
+      "dataSummary": "Table of unemployment (%) in 9 countries in 1994 vs 2004: Increased in Poland (14.4% to 19.0%, highest in 2004), Germany (8.4% to 9.8%), and Japan (2.9% to 4.7%). Decreased in 6 countries, most dramatically in Ireland (14.3% down to 4.5%, lowest in 2004), UK (9.6% to 4.7%), Australia (9.7% to 5.4%), Canada (10.4% to 7.2%), Italy (11.1% to 8.0%), and US (6.1% to 5.5%)."
+    },
+    {
+      "id": "t1-gb-driving-licenses",
+      "title": "Great Britain Driving Licences & Young Applicants",
+      "category": "Mixed Chart",
+      "prompt": "The bar chart shows the percentage of men and women in Great Britain who had driving licenses, and another bar chart shows the percentage of men and women who applied for driving licenses at the age of 17-20. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "combo",
+        "title": "Driving Licences in Great Britain by Gender",
+        "items": [
+          {
+            "kind": "bar",
+            "title": "Adults Holding a Full Driving Licence",
+            "unit": "%",
+            "categories": [
+              "1976",
+              "1986",
+              "1996",
+              "2006"
+            ],
+            "series": [
+              {
+                "name": "Men",
+                "values": [
+                  69,
+                  74,
+                  81,
+                  80
+                ]
+              },
+              {
+                "name": "Women",
+                "values": [
+                  29,
+                  41,
+                  55,
+                  63
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "bar",
+            "title": "17–20 Age Group Applying for a Licence",
+            "unit": "%",
+            "categories": [
+              "1976",
+              "1986",
+              "1996",
+              "2006"
+            ],
+            "series": [
+              {
+                "name": "Men",
+                "values": [
+                  52,
+                  58,
+                  54,
+                  43
+                ]
+              },
+              {
+                "name": "Women",
+                "values": [
+                  31,
+                  44,
+                  48,
+                  39
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two bar charts for Great Britain (1976, 1986, 1996, 2006). Top chart (% adults holding a full driving licence): Men rose from 69% to 74%, 81%, then 80%; Women climbed sharply from 29% to 41%, 55%, and 63% (narrowing the gender gap). Bottom chart (% of 17–20-year-olds applying): Men rose 52% -> 58%, then fell to 54% and 43%; Women rose 31% -> 44% -> 48%, then dropped to 39% in 2006."
+    },
+    {
+      "id": "t1-australian-student-rooms",
+      "title": "Australian University Student Rooms (1 vs 2 People)",
+      "category": "Map",
+      "prompt": "The plans below show a student room for two people and a student room for one person at an Australian university. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "map",
+        "title": "University Dormitory Room Layouts",
+        "subtitle": "Floor plan comparison (Shared Room $350/wk vs Single Room $200/wk)",
+        "panels": [
+          {
+            "label": "Room for Two (6m × 4m · $350/wk)",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 72,
+                "h": 52,
+                "label": "Bathroom",
+                "tone": "water"
+              },
+              {
+                "x": 88,
+                "y": 10,
+                "w": 96,
+                "h": 40,
+                "label": "Kitchen\n(Sink · Stove · MW)",
+                "tone": "accent"
+              },
+              {
+                "x": 190,
+                "y": 10,
+                "w": 100,
+                "h": 52,
+                "label": "Bed 1",
+                "tone": "building"
+              },
+              {
+                "x": 10,
+                "y": 74,
+                "w": 66,
+                "h": 50,
+                "label": "Study\nDesk 1",
+                "tone": "plain"
+              },
+              {
+                "x": 96,
+                "y": 74,
+                "w": 100,
+                "h": 50,
+                "label": "Dining Table\n& Chairs",
+                "tone": "green"
+              },
+              {
+                "x": 214,
+                "y": 74,
+                "w": 76,
+                "h": 50,
+                "label": "Cupboards\n& Bookshelf",
+                "tone": "plain"
+              },
+              {
+                "x": 10,
+                "y": 138,
+                "w": 104,
+                "h": 52,
+                "label": "Bed 2",
+                "tone": "building"
+              },
+              {
+                "x": 122,
+                "y": 138,
+                "w": 80,
+                "h": 52,
+                "label": "Study\nDesk 2",
+                "tone": "plain"
+              },
+              {
+                "x": 214,
+                "y": 146,
+                "w": 76,
+                "h": 44,
+                "label": "Entrance\nDoor",
+                "tone": "road"
+              }
+            ]
+          },
+          {
+            "label": "Room for One (6m × 2.5m · $200/wk)",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 78,
+                "h": 58,
+                "label": "Bathroom",
+                "tone": "water"
+              },
+              {
+                "x": 96,
+                "y": 10,
+                "w": 112,
+                "h": 48,
+                "label": "Kitchenette\n(Sink · Stove · MW)",
+                "tone": "accent"
+              },
+              {
+                "x": 216,
+                "y": 10,
+                "w": 74,
+                "h": 58,
+                "label": "Cupboard",
+                "tone": "plain"
+              },
+              {
+                "x": 10,
+                "y": 84,
+                "w": 116,
+                "h": 54,
+                "label": "Single Bed",
+                "tone": "building"
+              },
+              {
+                "x": 138,
+                "y": 84,
+                "w": 76,
+                "h": 54,
+                "label": "Study Desk\n& Chair",
+                "tone": "plain"
+              },
+              {
+                "x": 224,
+                "y": 84,
+                "w": 66,
+                "h": 54,
+                "label": "TV",
+                "tone": "green"
+              },
+              {
+                "x": 214,
+                "y": 150,
+                "w": 76,
+                "h": 40,
+                "label": "Entrance\nDoor",
+                "tone": "road"
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Floor plans comparing a shared two-person room (6m x 4m, $350/week) and a single-person room (6m x 2.5m, $200/week) at an Australian university. Both have an en-suite bathroom, kitchen area (sink, stove, microwave), entrance door, study desk, bed, and cupboard. The two-person room is wider (4m vs 2.5m), includes 2 beds, 2 study desks, a dining table with chairs, and extra bookshelves/cupboards, whereas the single room is narrower, lacks a dining table, and includes a TV opposite the bed."
+    },
+    {
+      "id": "t1-football-attendance",
+      "title": "European Top-Level Football Attendance (1980–2004)",
+      "category": "Line Graph",
+      "prompt": "The graph below shows the average number of people attending top-level football matches in three European countries from 1980 to 2004. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "line",
+        "title": "Average Top-Flight Football Match Attendance",
+        "subtitle": "Thousands of spectators per match, 1980–2004",
+        "unit": "k",
+        "xLabels": [
+          "1980",
+          "1984",
+          "1988",
+          "1992",
+          "1996",
+          "2000",
+          "2004"
+        ],
+        "series": [
+          {
+            "name": "Italy",
+            "values": [
+              33,
+              38,
+              30,
+              34,
+              29,
+              30,
+              25
+            ]
+          },
+          {
+            "name": "United Kingdom",
+            "values": [
+              26,
+              20,
+              19,
+              22,
+              27,
+              32,
+              35
+            ]
+          },
+          {
+            "name": "Germany",
+            "values": [
+              24,
+              19,
+              18,
+              25,
+              31,
+              31,
+              37
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Line graph of average top-level football attendance (thousands per match) in Italy, UK, and Germany from 1980 to 2004: Italy started highest at 33k, peaked at 38k in 1984, then declined unevenly to 25k in 2004 (lowest). UK dipped from 26k in 1980 to 19k in 1988 before climbing steadily to 35k in 2004. Germany fell from 24k to 18k in 1988, then surged sharply to overtake both countries and reach 37k in 2004."
+    },
+    {
+      "id": "t1-africa-telephone",
+      "title": "Telephone Subscribers in Africa (1994–2004)",
+      "category": "Line Graph",
+      "prompt": "The graph below gives information about telephone subscribers per 1000 inhabitants in Africa between 1994 and 2004. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "line",
+        "title": "Telephone Subscribers in Africa (1994–2004)",
+        "subtitle": "Fixed-line vs mobile subscribers per 1,000 inhabitants",
+        "unit": "",
+        "xLabels": [
+          "1994",
+          "1996",
+          "1998",
+          "2000",
+          "2002",
+          "2004"
+        ],
+        "series": [
+          {
+            "name": "Mobile Phones",
+            "values": [
+              1,
+              3,
+              7,
+              19,
+              44,
+              88
+            ]
+          },
+          {
+            "name": "Fixed Landlines",
+            "values": [
+              16,
+              19,
+              22,
+              25,
+              28,
+              31
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Line graph of telephone subscribers per 1,000 inhabitants in Africa (1994–2004): Fixed landlines grew slowly and steadily from 16 in 1994 to 31 in 2004. Mobile subscriptions began near zero (1 in 1994, 7 in 1998), accelerated sharply to 19 in 2000, overtook fixed lines around 2001, and surged to 44 in 2002 and 88 per 1,000 in 2004 (nearly triple fixed lines)."
+    },
+    {
+      "id": "t1-us-living-alone",
+      "title": "US Residents Living Alone by Age (1850–2000)",
+      "category": "Bar Chart",
+      "prompt": "The chart shows the percentage of individuals living alone across five distinct age categories in the United States from 1850 to 2000. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "bar",
+        "title": "Percentage of US Individuals Living Alone by Age",
+        "subtitle": "Share of each age group living in single-person households",
+        "unit": "%",
+        "categories": [
+          "17–26",
+          "27–36",
+          "37–46",
+          "47–54",
+          "55–64"
+        ],
+        "series": [
+          {
+            "name": "1850",
+            "values": [
+              2,
+              3,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "name": "1900",
+            "values": [
+              3,
+              4,
+              5,
+              6,
+              8
+            ]
+          },
+          {
+            "name": "1950",
+            "values": [
+              4,
+              5,
+              7,
+              9,
+              13
+            ]
+          },
+          {
+            "name": "2000",
+            "values": [
+              11,
+              14,
+              13,
+              15,
+              18
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Grouped bar chart of percentage of Americans living alone across five age groups in 1850, 1900, 1950, and 2000: All age brackets rose dramatically between 1850 and 2000, with the sharpest jump between 1950 and 2000. 55–64 was highest in every year (5% -> 8% -> 13% -> 18%). 47–54 rose 4% -> 6% -> 9% -> 15%; 37–46 rose 3% -> 5% -> 7% -> 13%; 27–36 rose 3% -> 4% -> 5% -> 14%; 17–26 rose 2% -> 3% -> 4% -> 11%."
+    },
+    {
+      "id": "t1-home-smokery",
+      "title": "Structure & Operation of a Home Smokery",
+      "category": "Process",
+      "prompt": "Smoked foods are popular worldwide because of their special flavour and their long shelf life. The diagram below shows the structure of a home smokery and how it is used. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "process",
+        "title": "Home Smokery Structure & Smoking Process",
+        "subtitle": "Underground air-intake and above-ground smoking chamber",
+        "steps": [
+          {
+            "title": "1. Air Intake Pit",
+            "detail": "Fresh air enters an underground pit dug into the ground, covered by a removable wooden lid."
+          },
+          {
+            "title": "2. Connecting Pipe",
+            "detail": "A horizontal pipe near the bottom channels fresh oxygen into an adjacent underground firebox."
+          },
+          {
+            "title": "3. Firebox & Logs",
+            "detail": "A lid-covered chamber holds burning wood logs, which smoulder slowly to generate dense smoke."
+          },
+          {
+            "title": "4. Rising Smoke Flue",
+            "detail": "An angled flue pipe carries cooled smoke upward from the firebox into an above-ground smoking box."
+          },
+          {
+            "title": "5. Smoking Chamber",
+            "detail": "Fish or meat hangs from metal hooks inside a brick-based wooden box while smoke circulates around it."
+          },
+          {
+            "title": "6. Top Exhaust Vent",
+            "detail": "Used smoke escapes through a narrow vent at the top, maintaining continuous natural airflow."
+          }
+        ]
+      },
+      "dataSummary": "Six-part diagram of a home smokery: 1. Underground air intake pit with lid draws in fresh air. 2. Bottom pipe feeds air into the firebox. 3. Second underground pit (firebox with lid) burns wood logs to create smoke. 4. Angled pipe channels smoke upward into an above-ground box on bricks. 5. Food hangs inside the smoking chamber to absorb flavour and preserve. 6. Top vent releases exhaust smoke to keep airflow moving."
+    },
+    {
+      "id": "t1-europe-sports-1999-2009",
+      "title": "Participation in Seven Sports (1999 vs 2009)",
+      "category": "Table",
+      "prompt": "The table below shows the change in the percentages of people playing seven different sports in a European country from 1999 to 2009. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "table",
+        "title": "Sports Participation in a European Country (1999–2009)",
+        "subtitle": "Percentage of population playing each sport",
+        "headers": [
+          "Sport",
+          "1999",
+          "2009",
+          "Change"
+        ],
+        "rows": [
+          [
+            "Football",
+            "32%",
+            "34%",
+            "+2%"
+          ],
+          [
+            "Swimming",
+            "18%",
+            "24%",
+            "+6%"
+          ],
+          [
+            "Basketball",
+            "12%",
+            "16%",
+            "+4%"
+          ],
+          [
+            "Tennis",
+            "14%",
+            "11%",
+            "-3%"
+          ],
+          [
+            "Yoga",
+            "5%",
+            "13%",
+            "+8%"
+          ],
+          [
+            "Volleyball",
+            "9%",
+            "8%",
+            "-1%"
+          ],
+          [
+            "Golf",
+            "7%",
+            "6%",
+            "-1%"
+          ]
+        ]
+      },
+      "dataSummary": "Table of sports participation (%) in a European country in 1999 and 2009: Football remained most popular (32% to 34%). Swimming rose 18% to 24%, Basketball 12% to 16%, and Yoga saw the largest jump from 5% to 13% (+8 points). Participation declined slightly in Tennis (14% to 11%), Volleyball (9% to 8%), and Golf (7% to 6%)."
+    },
+    {
+      "id": "t1-newtown-theater",
+      "title": "Newtown Theater (2000 vs Now)",
+      "category": "Map",
+      "prompt": "The plans below show Newtown Theater in 2000 and Newtown Theater now. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "map",
+        "title": "Newtown Theater Renovation",
+        "subtitle": "Ground-floor layout in 2000 compared with today",
+        "panels": [
+          {
+            "label": "Newtown Theater — 2000",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 66,
+                "h": 48,
+                "label": "Dressing\nRooms",
+                "tone": "plain"
+              },
+              {
+                "x": 84,
+                "y": 10,
+                "w": 132,
+                "h": 48,
+                "label": "Main Stage",
+                "tone": "accent"
+              },
+              {
+                "x": 224,
+                "y": 10,
+                "w": 66,
+                "h": 48,
+                "label": "Storage",
+                "tone": "plain"
+              },
+              {
+                "x": 46,
+                "y": 68,
+                "w": 208,
+                "h": 66,
+                "label": "Auditorium Seating\n(300 seats)",
+                "tone": "building"
+              },
+              {
+                "x": 10,
+                "y": 146,
+                "w": 72,
+                "h": 44,
+                "label": "Ticket\nOffice",
+                "tone": "plain"
+              },
+              {
+                "x": 92,
+                "y": 146,
+                "w": 116,
+                "h": 44,
+                "label": "Main Entrance\n& Lobby",
+                "tone": "road"
+              },
+              {
+                "x": 218,
+                "y": 146,
+                "w": 72,
+                "h": 44,
+                "label": "Admin\nOffice",
+                "tone": "plain"
+              }
+            ]
+          },
+          {
+            "label": "Newtown Theater — Now",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 58,
+                "h": 48,
+                "label": "Dressing\nRooms",
+                "tone": "plain"
+              },
+              {
+                "x": 76,
+                "y": 10,
+                "w": 148,
+                "h": 48,
+                "label": "Expanded Stage\n& Lighting",
+                "tone": "accent"
+              },
+              {
+                "x": 232,
+                "y": 10,
+                "w": 58,
+                "h": 48,
+                "label": "Showers",
+                "tone": "water"
+              },
+              {
+                "x": 10,
+                "y": 68,
+                "w": 52,
+                "h": 66,
+                "label": "Café &\nBar",
+                "tone": "green"
+              },
+              {
+                "x": 70,
+                "y": 68,
+                "w": 160,
+                "h": 66,
+                "label": "Auditorium\n(450 seats)",
+                "tone": "building"
+              },
+              {
+                "x": 238,
+                "y": 68,
+                "w": 52,
+                "h": 66,
+                "label": "Media\nRoom",
+                "tone": "plain"
+              },
+              {
+                "x": 10,
+                "y": 146,
+                "w": 72,
+                "h": 44,
+                "label": "Restaurant",
+                "tone": "green"
+              },
+              {
+                "x": 92,
+                "y": 146,
+                "w": 116,
+                "h": 44,
+                "label": "Glass Foyer\n& Box Office",
+                "tone": "road"
+              },
+              {
+                "x": 218,
+                "y": 146,
+                "w": 72,
+                "h": 44,
+                "label": "Gift Shop",
+                "tone": "accent"
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Floor plans comparing Newtown Theater in 2000 and now. The stage was expanded with new lighting, storage was converted into showers, and auditorium capacity grew from 300 to 450 seats. A new café/bar (west) and media room (east) were added flanking the auditorium. At the front, the old ticket office became a restaurant, the admin office became a gift shop, and the main lobby became an expanded glass foyer housing the relocated box office."
+    },
+    {
+      "id": "t1-young-teachers-2010-2017",
+      "title": "Secondary Teachers Under 30 in Four Countries (2010–2017)",
+      "category": "Line Graph",
+      "prompt": "The graph below shows the percentage of secondary school teachers under 30 years of age in four countries between 2010 and 2017. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "line",
+        "title": "Secondary Teachers Aged Under 30 (2010–2017)",
+        "subtitle": "Percentage of secondary teaching workforce",
+        "unit": "%",
+        "xLabels": [
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017"
+        ],
+        "series": [
+          {
+            "name": "United Kingdom",
+            "values": [
+              22,
+              21,
+              20,
+              22,
+              23,
+              24,
+              23,
+              25
+            ]
+          },
+          {
+            "name": "Germany",
+            "values": [
+              11,
+              10,
+              10,
+              9,
+              9,
+              8,
+              8,
+              7
+            ]
+          },
+          {
+            "name": "Japan",
+            "values": [
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21
+            ]
+          },
+          {
+            "name": "Italy",
+            "values": [
+              5,
+              5,
+              4,
+              4,
+              3,
+              3,
+              3,
+              2
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Line graph of secondary teachers under 30 (%) from 2010 to 2017 in 4 countries: UK remained highest, edging up from 22% to 25% after a slight dip to 20% in 2012. Japan grew steadily every year from 14% to 21%. Germany declined gradually from 11% to 7%. Italy stayed lowest throughout, falling from 5% to just 2% in 2017."
+    },
+    {
+      "id": "t1-chipboard-furniture",
+      "title": "Chipboard Production & Furniture Manufacturing",
+      "category": "Process",
+      "prompt": "The diagram below shows how chipboard is created from wood and then used to make furniture. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "process",
+        "title": "From Timber to Chipboard Furniture",
+        "subtitle": "Two-phase wood preparation and board manufacturing workflow",
+        "steps": [
+          {
+            "title": "1. Harvesting & Trimming",
+            "detail": "Trees are felled and trimmed of branches into clean logs ready for debarking."
+          },
+          {
+            "title": "2. Chipping & Screening",
+            "detail": "Logs are fed into a chipper to produce small wood chips, which are screened for uniform size."
+          },
+          {
+            "title": "3. Drying & Blending",
+            "detail": "Wood chips are kiln-dried to remove moisture and mixed thoroughly with synthetic resin glue."
+          },
+          {
+            "title": "4. Hot Pressing",
+            "detail": "Resin-coated chips are spread into mats and compressed under high heat and pressure into solid boards."
+          },
+          {
+            "title": "5. Cooling, Sanding & Cutting",
+            "detail": "Pressed chipboard panels are cooled, sanded smooth, and trimmed into standard sheet dimensions."
+          },
+          {
+            "title": "6. Laminating & Assembly",
+            "detail": "Sheets are coated with decorative veneer/melamine and cut/drilled into flat-pack furniture."
+          }
+        ]
+      },
+      "dataSummary": "Six-stage process of making chipboard and furniture: 1. Trees harvested and trimmed into logs. 2. Logs chipped into small uniform wood chips. 3. Chips dried and blended with resin glue. 4. Hot-pressed under high temperature/pressure into dense boards. 5. Cooled, sanded smooth, and trimmed into panels. 6. Laminated with decorative veneer and assembled into furniture."
+    },
+    {
+      "id": "t1-australia-trade-2004-2009",
+      "title": "Australia's Trade Values with Three Countries (2004–2009)",
+      "category": "Mixed Chart",
+      "prompt": "The charts illustrate Australia's trade values with three different countries from 2004 to 2009. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "combo",
+        "title": "Australia's Bilateral Trade (2004–2009)",
+        "subtitle": "Annual exports and imports in billions of Australian dollars (AUD $B)",
+        "items": [
+          {
+            "kind": "line",
+            "title": "Australian Exports (AUD $B)",
+            "unit": "B",
+            "xLabels": [
+              "2004",
+              "2005",
+              "2006",
+              "2007",
+              "2008",
+              "2009"
+            ],
+            "series": [
+              {
+                "name": "Japan",
+                "values": [
+                  22,
+                  26,
+                  31,
+                  33,
+                  41,
+                  46
+                ]
+              },
+              {
+                "name": "China",
+                "values": [
+                  11,
+                  16,
+                  20,
+                  24,
+                  32,
+                  42
+                ]
+              },
+              {
+                "name": "United States",
+                "values": [
+                  10,
+                  10,
+                  11,
+                  11,
+                  12,
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "line",
+            "title": "Australian Imports (AUD $B)",
+            "unit": "B",
+            "xLabels": [
+              "2004",
+              "2005",
+              "2006",
+              "2007",
+              "2008",
+              "2009"
+            ],
+            "series": [
+              {
+                "name": "China",
+                "values": [
+                  18,
+                  22,
+                  26,
+                  30,
+                  35,
+                  38
+                ]
+              },
+              {
+                "name": "United States",
+                "values": [
+                  21,
+                  22,
+                  24,
+                  25,
+                  26,
+                  23
+                ]
+              },
+              {
+                "name": "Japan",
+                "values": [
+                  17,
+                  18,
+                  18,
+                  19,
+                  20,
+                  17
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two line graphs showing Australia's exports and imports (AUD billions) with Japan, China, and the US (2004–2009). Exports: Japan remained highest, rising from $22B to $46B; China grew fastest, almost quadrupling from $11B to $42B; US stayed flat around $10–12B. Imports: China overtook the US in 2006 and climbed from $18B to $38B; US hovered between $21B and $26B (ending at $23B); Japan remained steady at $17–20B (ending at $17B)."
+    },
+    {
+      "id": "t1-village-1910-2010",
+      "title": "Village Transformation (1910 vs 2010)",
+      "category": "Map",
+      "prompt": "The maps below show a part of a village in 1910 and the same part of the village in 2010. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "map",
+        "title": "Village Redevelopment (1910–2010)",
+        "showCompass": true,
+        "panels": [
+          {
+            "label": "Village — 1910",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 92,
+                "h": 66,
+                "label": "Large\nHouse",
+                "tone": "building"
+              },
+              {
+                "x": 112,
+                "y": 10,
+                "w": 76,
+                "h": 66,
+                "label": "Cottages\n(x4)",
+                "tone": "building"
+              },
+              {
+                "x": 198,
+                "y": 10,
+                "w": 92,
+                "h": 66,
+                "label": "Orchard &\nFarmland",
+                "tone": "green"
+              },
+              {
+                "x": 10,
+                "y": 84,
+                "w": 280,
+                "h": 24,
+                "label": "London Road",
+                "tone": "road"
+              },
+              {
+                "x": 10,
+                "y": 118,
+                "w": 78,
+                "h": 72,
+                "label": "Post Office\n& Butcher",
+                "tone": "accent"
+              },
+              {
+                "x": 98,
+                "y": 118,
+                "w": 96,
+                "h": 72,
+                "label": "Village\nGreen",
+                "tone": "green"
+              },
+              {
+                "x": 204,
+                "y": 118,
+                "w": 86,
+                "h": 72,
+                "label": "Primary\nSchool",
+                "tone": "building"
+              }
+            ]
+          },
+          {
+            "label": "Village — 2010",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 92,
+                "h": 66,
+                "label": "Retirement\nHome",
+                "tone": "accent"
+              },
+              {
+                "x": 112,
+                "y": 10,
+                "w": 76,
+                "h": 66,
+                "label": "Apartment\nBlocks",
+                "tone": "building"
+              },
+              {
+                "x": 198,
+                "y": 10,
+                "w": 92,
+                "h": 66,
+                "label": "Housing\nEstate",
+                "tone": "building"
+              },
+              {
+                "x": 10,
+                "y": 84,
+                "w": 280,
+                "h": 24,
+                "label": "London Road (Widened)",
+                "tone": "road"
+              },
+              {
+                "x": 10,
+                "y": 118,
+                "w": 78,
+                "h": 72,
+                "label": "Supermarket\n& Car Park",
+                "tone": "accent"
+              },
+              {
+                "x": 98,
+                "y": 118,
+                "w": 96,
+                "h": 72,
+                "label": "Café &\nSmall Park",
+                "tone": "green"
+              },
+              {
+                "x": 204,
+                "y": 118,
+                "w": 86,
+                "h": 72,
+                "label": "Expanded\nSchool",
+                "tone": "building"
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two maps comparing part of a village in 1910 and 2010 split by London Road. North of the road: the Large House became a Retirement Home, the 4 cottages were replaced by Apartment Blocks, and the Orchard & Farmland was developed into a Housing Estate. South of the road: the Post Office & Butcher became a Supermarket & Car Park, the Village Green shrank into a Café & Small Park, and the Primary School remained in the southeast but was expanded."
+    },
+    {
+      "id": "t1-intl-students-ca-us",
+      "title": "International Students in Canada & the US (2002–2003)",
+      "category": "Mixed Chart",
+      "prompt": "The tables below show the number of international students studying in Canada and the United States by country of origin in 2002 and 2003. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "combo",
+        "title": "International Students in Canada and the US (2002–2003)",
+        "items": [
+          {
+            "kind": "table",
+            "title": "Canada — Students by Country of Origin",
+            "headers": [
+              "Origin",
+              "2002",
+              "2003",
+              "% Change"
+            ],
+            "rows": [
+              [
+                "China",
+                "5,400",
+                "7,850",
+                "+45%"
+              ],
+              [
+                "India",
+                "2,100",
+                "2,835",
+                "+35%"
+              ],
+              [
+                "United States",
+                "5,000",
+                "5,450",
+                "+9%"
+              ],
+              [
+                "Total (All Origins)",
+                "59,870",
+                "70,004",
+                "+17%"
+              ]
+            ]
+          },
+          {
+            "kind": "table",
+            "title": "United States — Students by Country of Origin",
+            "headers": [
+              "Origin",
+              "2002",
+              "2003",
+              "% Change"
+            ],
+            "rows": [
+              [
+                "India",
+                "66,836",
+                "74,603",
+                "+12%"
+              ],
+              [
+                "China",
+                "63,211",
+                "64,757",
+                "+2%"
+              ],
+              [
+                "Canada",
+                "26,514",
+                "26,513",
+                "0%"
+              ],
+              [
+                "Total (All Origins)",
+                "582,996",
+                "586,323",
+                "+1%"
+              ]
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two tables comparing international student enrolments in Canada and the US in 2002 and 2003. The US hosted far more students overall (~586k vs ~70k in Canada), but Canada grew much faster (+17% vs +1%). In Canada: China rose +45% (5,400 to 7,850), India +35% (2,100 to 2,835), US +9% (5,000 to 5,450). In the US: India led and grew +12% (66,836 to 74,603), China edged up +2% (63,211 to 64,757), while Canadian students stayed virtually unchanged (26,514 to 26,513)."
+    },
+    {
+      "id": "t1-australian-destinations",
+      "title": "Top 7 Destinations Visited by Australians (1999 & 2009)",
+      "category": "Table",
+      "prompt": "The table below gives information on the number of Australian people who visited the seven most popular destinations in 1999 and 2009. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "table",
+        "title": "Australian Outbound Visitors to Seven Destinations",
+        "subtitle": "Number of visitors (thousands)",
+        "headers": [
+          "Destination",
+          "1999 (k)",
+          "2009 (k)",
+          "Growth"
+        ],
+        "rows": [
+          [
+            "New Zealand",
+            500,
+            1005,
+            "+101%"
+          ],
+          [
+            "United Kingdom",
+            310,
+            445,
+            "+44%"
+          ],
+          [
+            "United States",
+            345,
+            570,
+            "+65%"
+          ],
+          [
+            "Indonesia",
+            280,
+            560,
+            "+100%"
+          ],
+          [
+            "Fiji",
+            115,
+            240,
+            "+109%"
+          ],
+          [
+            "China",
+            85,
+            290,
+            "+241%"
+          ],
+          [
+            "Japan",
+            65,
+            195,
+            "+200%"
+          ]
+        ]
+      },
+      "dataSummary": "Table of Australian outbound visitors (in thousands) to 7 destinations in 1999 and 2009: Visits grew strongly across all 7 destinations. New Zealand stayed #1, doubling from 500k to 1,005k. US rose 345k to 570k, Indonesia doubled 280k to 560k, UK rose 310k to 445k, Fiji more than doubled 115k to 240k. China (+241%, 85k to 290k) and Japan (+200%, 65k to 195k) recorded the fastest percentage growth."
+    },
+    {
+      "id": "t1-brindell-1800-2000",
+      "title": "Development of Brindell (1800, 1900 & 2000)",
+      "category": "Map",
+      "prompt": "The diagrams below show the development of a town called Brindell and the local areas in 1800, 1900 and 2000. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "map",
+        "title": "Evolution of Brindell (1800–2000)",
+        "showCompass": true,
+        "panels": [
+          {
+            "label": "Brindell — 1800",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 120,
+                "h": 80,
+                "label": "Farmland\n(Crops)",
+                "tone": "green"
+              },
+              {
+                "x": 138,
+                "y": 10,
+                "w": 24,
+                "h": 180,
+                "label": "River\nStour",
+                "tone": "water"
+              },
+              {
+                "x": 170,
+                "y": 10,
+                "w": 120,
+                "h": 80,
+                "label": "Woodland",
+                "tone": "green"
+              },
+              {
+                "x": 10,
+                "y": 102,
+                "w": 120,
+                "h": 88,
+                "label": "Farmland\n(Animals)",
+                "tone": "green"
+              },
+              {
+                "x": 170,
+                "y": 102,
+                "w": 120,
+                "h": 88,
+                "label": "Brindell\nMarket Town",
+                "tone": "building"
+              }
+            ]
+          },
+          {
+            "label": "Brindell — 1900",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 120,
+                "h": 80,
+                "label": "Farmland\n(Crops)",
+                "tone": "green"
+              },
+              {
+                "x": 138,
+                "y": 10,
+                "w": 24,
+                "h": 180,
+                "label": "River\nStour",
+                "tone": "water"
+              },
+              {
+                "x": 170,
+                "y": 10,
+                "w": 120,
+                "h": 80,
+                "label": "Woodland",
+                "tone": "green"
+              },
+              {
+                "x": 10,
+                "y": 102,
+                "w": 120,
+                "h": 88,
+                "label": "Industry &\nBun Hill",
+                "tone": "accent"
+              },
+              {
+                "x": 170,
+                "y": 102,
+                "w": 120,
+                "h": 88,
+                "label": "Brindell\nTown & Rail",
+                "tone": "building"
+              }
+            ]
+          },
+          {
+            "label": "Brindell — 2000",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 120,
+                "h": 80,
+                "label": "Farmland\n(Crops)",
+                "tone": "green"
+              },
+              {
+                "x": 138,
+                "y": 10,
+                "w": 24,
+                "h": 180,
+                "label": "River\nStour",
+                "tone": "water"
+              },
+              {
+                "x": 170,
+                "y": 10,
+                "w": 120,
+                "h": 80,
+                "label": "Woodland\n& Park",
+                "tone": "green"
+              },
+              {
+                "x": 10,
+                "y": 102,
+                "w": 120,
+                "h": 88,
+                "label": "Industrial Park\n& Bun Hill",
+                "tone": "accent"
+              },
+              {
+                "x": 170,
+                "y": 102,
+                "w": 120,
+                "h": 88,
+                "label": "Expanded Town\n& Ring Road",
+                "tone": "building"
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Three maps showing Brindell and surroundings across River Stour in 1800, 1900, and 2000. In 1800, the west side was split between crop farmland (NW) and animal farmland (SW), while the east held woodland (NE) and the small market town of Brindell (SE). By 1900, animal farmland in the SW was replaced by Industry and the new village of Bun Hill, and rail arrived in Brindell. By 2000, the SW expanded into an Industrial Park, part of the NE woodland became a public park, and Brindell expanded with a ring road; only the NW crop farmland stayed unchanged."
+    },
+    {
+      "id": "t1-earnings-2000-2010",
+      "title": "Average Earnings by Sector (2000 & 2010)",
+      "category": "Mixed Chart",
+      "prompt": "The chart below shows the average earnings of people in various areas of work in one country in 2000 and 2010. The table shows the average salary for all sectors in the same years. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "combo",
+        "title": "Annual Earnings by Sector & National Average (2000 vs 2010)",
+        "items": [
+          {
+            "kind": "bar",
+            "title": "Average Annual Salary by Sector (USD Thousands)",
+            "unit": "k",
+            "categories": [
+              "Finance",
+              "Health",
+              "Education",
+              "Retail",
+              "Hospitality"
+            ],
+            "series": [
+              {
+                "name": "2000",
+                "values": [
+                  64,
+                  48,
+                  36,
+                  26,
+                  22
+                ]
+              },
+              {
+                "name": "2010",
+                "values": [
+                  82,
+                  62,
+                  43,
+                  30,
+                  24
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "title": "Overall National Average Salary (All Sectors)",
+            "headers": [
+              "Metric",
+              "2000",
+              "2010",
+              "Change"
+            ],
+            "rows": [
+              [
+                "All-Sector Average",
+                "$39,200",
+                "$48,600",
+                "+24%"
+              ]
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Bar chart of average annual salaries ($k) across 5 sectors in 2000 vs 2010, plus table of all-sector average. All sectors rose: Finance remained highest ($64k to $82k), Health second ($48k to $62k), Education ($36k to $43k), Retail ($26k to $30k), Hospitality lowest ($22k to $24k). The all-sector national average rose 24% from $39,200 to $48,600 — only Finance and Health stayed above the national average in both years."
+    },
+    {
+      "id": "t1-dalton-1815-2015",
+      "title": "Changes in the Town of Dalton (1815–2015)",
+      "category": "Map",
+      "prompt": "The two maps below show the changes in a town called Dalton from 1815 to 2015. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "map",
+        "title": "Town of Dalton (1815 vs 2015)",
+        "showCompass": true,
+        "panels": [
+          {
+            "label": "Dalton — 1815",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 120,
+                "h": 66,
+                "label": "Forest &\nHills",
+                "tone": "green"
+              },
+              {
+                "x": 140,
+                "y": 10,
+                "w": 150,
+                "h": 66,
+                "label": "Farmland",
+                "tone": "green"
+              },
+              {
+                "x": 10,
+                "y": 86,
+                "w": 280,
+                "h": 24,
+                "label": "River Dalton",
+                "tone": "water"
+              },
+              {
+                "x": 10,
+                "y": 120,
+                "w": 100,
+                "h": 70,
+                "label": "Dalton\nVillage",
+                "tone": "building"
+              },
+              {
+                "x": 120,
+                "y": 120,
+                "w": 80,
+                "h": 70,
+                "label": "Water\nMill",
+                "tone": "accent"
+              },
+              {
+                "x": 210,
+                "y": 120,
+                "w": 80,
+                "h": 70,
+                "label": "Harbour\n& Boats",
+                "tone": "plain"
+              }
+            ]
+          },
+          {
+            "label": "Dalton — 2015",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 120,
+                "h": 66,
+                "label": "Nature\nReserve",
+                "tone": "green"
+              },
+              {
+                "x": 140,
+                "y": 10,
+                "w": 150,
+                "h": 66,
+                "label": "Residential\nSuburbs",
+                "tone": "building"
+              },
+              {
+                "x": 10,
+                "y": 86,
+                "w": 280,
+                "h": 24,
+                "label": "River Dalton + Bridge",
+                "tone": "water"
+              },
+              {
+                "x": 10,
+                "y": 120,
+                "w": 100,
+                "h": 70,
+                "label": "Town Centre\n& Shops",
+                "tone": "building"
+              },
+              {
+                "x": 120,
+                "y": 120,
+                "w": 80,
+                "h": 70,
+                "label": "Heritage\nMuseum",
+                "tone": "accent"
+              },
+              {
+                "x": 210,
+                "y": 120,
+                "w": 80,
+                "h": 70,
+                "label": "Marina &\nHotels",
+                "tone": "plain"
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two maps of Dalton in 1815 and 2015 divided by River Dalton. North of the river: Forest & Hills became a protected Nature Reserve, while Farmland was replaced by Residential Suburbs linked by a new bridge. South of the river: Dalton Village grew into a Town Centre with shops, the Water Mill was converted into a Heritage Museum, and the old Harbour was redeveloped into a Marina & Hotels."
+    },
+    {
+      "id": "t1-led-flashlight",
+      "title": "How an LED Flashlight Works",
+      "category": "Process",
+      "prompt": "The diagram shows how an LED (light emitting diode) flashlight works. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "process",
+        "title": "Internal Structure & Operation of an LED Flashlight",
+        "subtitle": "Closed-circuit electrical flow from batteries to light emission",
+        "steps": [
+          {
+            "title": "1. Power Source (Batteries)",
+            "detail": "Two dry-cell batteries sit end-to-end inside an insulated plastic casing, storing chemical energy."
+          },
+          {
+            "title": "2. Spring Contact",
+            "detail": "A coiled metal spring at the tail cap presses the negative battery terminal against a side metal strip."
+          },
+          {
+            "title": "3. Slide Switch (Off / On)",
+            "detail": "When slid to 'Off', an air gap breaks the circuit. Sliding to 'On' bridges the metal contacts."
+          },
+          {
+            "title": "4. Current Flow",
+            "detail": "Closing the switch allows direct electrical current to travel along the metal strip toward the lamp head."
+          },
+          {
+            "title": "5. LED Semiconductor",
+            "detail": "Electricity passes through the LED diode, emitting bright light with minimal wasted heat."
+          },
+          {
+            "title": "6. Reflector & Protective Lens",
+            "detail": "A curved reflector focuses light forward through a clear front lens into a directed beam."
+          }
+        ]
+      },
+      "dataSummary": "Six-part diagram explaining how an LED flashlight operates: 1. Two batteries inside a plastic casing supply power. 2. Metal tail spring connects negative terminal to a conductive strip. 3. Slide switch breaks (Off) or completes (On) the circuit. 4. Current flows to the front assembly when switched On. 5. LED emits bright, efficient light. 6. Curved reflector and clear lens focus light into a beam."
+    },
+    {
+      "id": "t1-volcano-village",
+      "title": "Volcano & Village Before and After Eruption",
+      "category": "Map",
+      "prompt": "The pictures illustrate the position of a volcano, and a village before and after a volcanic eruption. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "map",
+        "title": "Volcanic Island Village (Before vs After Eruption)",
+        "showCompass": true,
+        "panels": [
+          {
+            "label": "Before Eruption",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 96,
+                "h": 78,
+                "label": "Dormant\nVolcano",
+                "tone": "accent"
+              },
+              {
+                "x": 116,
+                "y": 10,
+                "w": 174,
+                "h": 78,
+                "label": "Dense Forest\n& Palm Trees",
+                "tone": "green"
+              },
+              {
+                "x": 10,
+                "y": 98,
+                "w": 120,
+                "h": 52,
+                "label": "Village\nHouses (x16)",
+                "tone": "building"
+              },
+              {
+                "x": 140,
+                "y": 98,
+                "w": 150,
+                "h": 52,
+                "label": "Farmland &\nLivestock",
+                "tone": "green"
+              },
+              {
+                "x": 10,
+                "y": 160,
+                "w": 280,
+                "h": 30,
+                "label": "Coastal Road & Sea",
+                "tone": "water"
+              }
+            ]
+          },
+          {
+            "label": "After Eruption",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 96,
+                "h": 78,
+                "label": "Active Crater\n& Ash Cloud",
+                "tone": "accent"
+              },
+              {
+                "x": 116,
+                "y": 10,
+                "w": 174,
+                "h": 78,
+                "label": "Scorched Slope\n& Lava Flows",
+                "tone": "accent"
+              },
+              {
+                "x": 10,
+                "y": 98,
+                "w": 120,
+                "h": 52,
+                "label": "Rebuilt Houses\n(x6, Elevated)",
+                "tone": "building"
+              },
+              {
+                "x": 140,
+                "y": 98,
+                "w": 150,
+                "h": 52,
+                "label": "Hardened Lava\n& Ash Field",
+                "tone": "road"
+              },
+              {
+                "x": 10,
+                "y": 160,
+                "w": 280,
+                "h": 30,
+                "label": "Evacuation Pier & Sea",
+                "tone": "water"
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two maps of an island village situated south of a volcano before and after an eruption. Before: a dormant volcano sat in the NW bordered by dense forest/palm trees (NE), 16 village houses (SW), farmland/livestock (SE), and a coastal road along the southern sea. After: an active crater and ash cloud covered the NW, lava destroyed the NE forest and SE farmland (leaving scorched ground and hardened lava), housing shrank from 16 to 6 rebuilt elevated homes, and an evacuation pier was added along the southern shore."
+    },
+    {
+      "id": "t1-advertising-qualifications",
+      "title": "Staff Qualifications in an Advertising Company (1990 & 2010)",
+      "category": "Pie Chart",
+      "prompt": "The charts below show the qualifications of staff in an advertising company in 1990 and 2010. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "pie",
+        "title": "Staff Qualifications at an Advertising Company",
+        "subtitle": "Percentage of total staff by highest qualification",
+        "unit": "%",
+        "charts": [
+          {
+            "label": "1990",
+            "slices": [
+              {
+                "name": "First Degree",
+                "value": 42
+              },
+              {
+                "name": "High School",
+                "value": 31
+              },
+              {
+                "name": "Master's Degree",
+                "value": 14
+              },
+              {
+                "name": "Diploma",
+                "value": 9
+              },
+              {
+                "name": "PhD",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "label": "2010",
+            "slices": [
+              {
+                "name": "First Degree",
+                "value": 48
+              },
+              {
+                "name": "Master's Degree",
+                "value": 29
+              },
+              {
+                "name": "High School",
+                "value": 10
+              },
+              {
+                "name": "PhD",
+                "value": 8
+              },
+              {
+                "name": "Diploma",
+                "value": 5
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two pie charts comparing staff qualifications at an advertising company in 1990 vs 2010: Overall qualification levels rose substantially. First Degree remained largest (42% to 48%). Master's Degree more than doubled (14% to 29%) and PhD doubled (4% to 8%). Meanwhile, High School-only staff plunged from 31% to 10%, and Diploma holders fell from 9% to 5%."
+    },
+    {
+      "id": "t1-uk-uni-reasons",
+      "title": "Reasons for Choosing a UK University (1997 & 2007)",
+      "category": "Pie Chart",
+      "prompt": "The charts below show the main reasons why students chose a particular university in the UK in 1997 and 2007. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "pie",
+        "title": "Main Reasons for Choosing a UK University",
+        "subtitle": "Percentage of surveyed students",
+        "unit": "%",
+        "charts": [
+          {
+            "label": "1997",
+            "slices": [
+              {
+                "name": "Suitable Courses",
+                "value": 35
+              },
+              {
+                "name": "Close to Home",
+                "value": 24
+              },
+              {
+                "name": "Teaching Quality",
+                "value": 18
+              },
+              {
+                "name": "Resources",
+                "value": 13
+              },
+              {
+                "name": "Sports & Social",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "label": "2007",
+            "slices": [
+              {
+                "name": "Suitable Courses",
+                "value": 37
+              },
+              {
+                "name": "Resources",
+                "value": 21
+              },
+              {
+                "name": "Teaching Quality",
+                "value": 19
+              },
+              {
+                "name": "Close to Home",
+                "value": 16
+              },
+              {
+                "name": "Sports & Social",
+                "value": 7
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two pie charts showing why students chose a UK university in 1997 vs 2007: Suitable Courses stayed the top factor (35% to 37%). Quality of Resources jumped sharply from 13% to 21%, and Teaching Quality edged up from 18% to 19%. Conversely, proximity ('Close to Home') dropped from 24% to 16%, and Sports & Social activities fell from 10% to 7%."
+    },
+    {
+      "id": "t1-solar-water-filter",
+      "title": "Solar-Powered Water Pump & Filtration Process",
+      "category": "Process",
+      "prompt": "The diagram below illustrates the process of producing drinking water using a solar-powered water pump and water filter. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "process",
+        "title": "Solar-Powered Drinking Water System",
+        "subtitle": "Six-stage off-grid pumping, filtration, and storage cycle",
+        "steps": [
+          {
+            "title": "1. Solar Panel Absorption",
+            "detail": "Photovoltaic panels absorb sunlight and generate direct-current (DC) electricity."
+          },
+          {
+            "title": "2. Power Converter",
+            "detail": "Electrical power passes through a converter that regulates current to drive the bore pump."
+          },
+          {
+            "title": "3. Underground Bore Pump",
+            "detail": "A submersible pump lifts raw groundwater from an underground well up through a vertical pipe."
+          },
+          {
+            "title": "4. Elevated Tank & Filter",
+            "detail": "Pumped water enters a raised tank mounted on a wooden platform containing sand/charcoal filter layers."
+          },
+          {
+            "title": "5. Gravity Filtration",
+            "detail": "Impurities are trapped as water percolates downward through the filter media into a clean base chamber."
+          },
+          {
+            "title": "6. Tap Dispensing",
+            "detail": "Clean drinking water flows via a pipe to an external tap where villagers fill portable containers."
+          }
+        ]
+      },
+      "dataSummary": "Six-stage process of solar-powered drinking water production: 1. Solar panel captures sunlight to create DC electricity. 2. Converter powers an underground pump. 3. Pump draws groundwater up from a well. 4. Water enters an elevated tank with built-in sand/charcoal filter. 5. Gravity filters impurities out. 6. Clean drinking water is dispensed via an external tap."
+    },
+    {
+      "id": "t1-housing-estate-redev",
+      "title": "Housing Estate Redevelopment (Now vs Planned)",
+      "category": "Map",
+      "prompt": "The two maps below show a housing estate now, and how it will look after redevelopment. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "map",
+        "title": "Housing Estate Redevelopment Plan",
+        "showCompass": true,
+        "panels": [
+          {
+            "label": "Housing Estate — Now",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 128,
+                "h": 58,
+                "label": "4-Storey Flats\n(Block A)",
+                "tone": "building"
+              },
+              {
+                "x": 152,
+                "y": 10,
+                "w": 138,
+                "h": 58,
+                "label": "Open Car Park\n(Surface)",
+                "tone": "road"
+              },
+              {
+                "x": 10,
+                "y": 78,
+                "w": 280,
+                "h": 22,
+                "label": "Central Access Road",
+                "tone": "road"
+              },
+              {
+                "x": 10,
+                "y": 110,
+                "w": 96,
+                "h": 80,
+                "label": "4-Storey Flats\n(Block B)",
+                "tone": "building"
+              },
+              {
+                "x": 116,
+                "y": 110,
+                "w": 80,
+                "h": 80,
+                "label": "Unused\nWaste Ground",
+                "tone": "plain"
+              },
+              {
+                "x": 206,
+                "y": 110,
+                "w": 84,
+                "h": 80,
+                "label": "Small\nCorner Shop",
+                "tone": "accent"
+              }
+            ]
+          },
+          {
+            "label": "After Redevelopment",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 128,
+                "h": 58,
+                "label": "Modern Flats\n(Underground Parking)",
+                "tone": "building"
+              },
+              {
+                "x": 152,
+                "y": 10,
+                "w": 138,
+                "h": 58,
+                "label": "Community Park\n& Playground",
+                "tone": "green"
+              },
+              {
+                "x": 10,
+                "y": 78,
+                "w": 280,
+                "h": 22,
+                "label": "Pedestrian Walkway & Cycle Lane",
+                "tone": "green"
+              },
+              {
+                "x": 10,
+                "y": 110,
+                "w": 96,
+                "h": 80,
+                "label": "Townhouses\nwith Gardens",
+                "tone": "building"
+              },
+              {
+                "x": 116,
+                "y": 110,
+                "w": 80,
+                "h": 80,
+                "label": "Community\nCentre & Gym",
+                "tone": "accent"
+              },
+              {
+                "x": 206,
+                "y": 110,
+                "w": 84,
+                "h": 80,
+                "label": "Supermarket\n& Café",
+                "tone": "accent"
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two maps of a housing estate now vs after redevelopment. Block A flats are upgraded with underground parking, freeing the NE surface car park to become a Community Park & Playground. The central vehicle road becomes a pedestrian walkway & cycle lane. In the south, Block B is replaced by Townhouses with Gardens, the unused waste ground becomes a Community Centre & Gym, and the small corner shop expands into a Supermarket & Café."
+    },
+    {
+      "id": "t1-sea-fishing-industries",
+      "title": "Large-Scale vs Small-Scale Sea Fishing Industries",
+      "category": "Table",
+      "prompt": "The table below compares data for the world's large-scale and small-scale sea fishing industries. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "table",
+        "title": "Global Sea Fishing: Large-Scale vs Small-Scale",
+        "subtitle": "Key annual workforce, catch, and efficiency figures",
+        "headers": [
+          "Indicator",
+          "Large-Scale",
+          "Small-Scale"
+        ],
+        "rows": [
+          [
+            "Number of Fishers",
+            "0.5 million",
+            "12 million"
+          ],
+          [
+            "Annual Catch (Food)",
+            "29 million tonnes",
+            "24 million tonnes"
+          ],
+          [
+            "Annual Catch (Industrial)",
+            "22 million tonnes",
+            "Nearly 0 tonnes"
+          ],
+          [
+            "Fuel Consumed / Year",
+            "14–19 million tonnes",
+            "1–2.5 million tonnes"
+          ],
+          [
+            "Catch per Tonne of Fuel",
+            "2–5 tonnes",
+            "10–20 tonnes"
+          ],
+          [
+            "Cost per Job Created",
+            "$30,000–$300,000",
+            "$250–$2,500"
+          ]
+        ]
+      },
+      "dataSummary": "Table comparing global large-scale vs small-scale sea fishing: Small-scale employs 24x more fishers (12M vs 0.5M) at vastly lower capital cost per job ($250–$2,500 vs $30,000–$300,000), uses far less fuel (1–2.5M vs 14–19M tonnes/year) with 4x better fuel efficiency (10–20 vs 2–5 tonnes caught per tonne of fuel), and catches nearly as much fish for human food (24M vs 29M tonnes), while large-scale also catches 22M tonnes for industrial use vs almost none for small-scale."
+    },
+    {
+      "id": "t1-australian-parents-2013",
+      "title": "Australian Parents Helping Children with Activities (2013)",
+      "category": "Bar Chart",
+      "prompt": "The graph below compares the proportion of time Australian parents spent helping their children with different activities in the year 2013. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "bar",
+        "title": "Time Spent by Australian Parents Helping Children (2013)",
+        "subtitle": "Percentage share by parent involvement across four activities",
+        "unit": "%",
+        "categories": [
+          "Dressing",
+          "Homework",
+          "Games",
+          "Bedtime Prep"
+        ],
+        "series": [
+          {
+            "name": "Mother Only",
+            "values": [
+              72,
+              46,
+              26,
+              51
+            ]
+          },
+          {
+            "name": "Father Only",
+            "values": [
+              4,
+              14,
+              15,
+              11
+            ]
+          },
+          {
+            "name": "Both Parents",
+            "values": [
+              24,
+              40,
+              59,
+              38
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Grouped bar chart of Australian parents' time helping children in 2013 across 4 activities: Dressing: Mother Only 72%, Both 24%, Father Only 4%. Homework: Mother Only 46%, Both 40%, Father Only 14%. Playing Games: Both Parents 59% (highest shared activity), Mother Only 26%, Father Only 15%. Preparing for Bed: Mother Only 51%, Both 38%, Father Only 11%. Mothers alone handled most routine care, while fathers participated primarily jointly with mothers."
+    },
+    {
+      "id": "t1-bangladesh-clothing-exports",
+      "title": "Bangladesh Clothing Exports & 2012 Destinations",
+      "category": "Mixed Chart",
+      "prompt": "The first chart illustrates the value of clothing exported from Bangladesh from 1990 to 2012, and the second chart shows the destinations and value of exported clothing in the year 2012. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "combo",
+        "title": "Bangladesh Clothing Exports (1990–2012)",
+        "items": [
+          {
+            "kind": "bar",
+            "title": "Total Annual Clothing Export Value (USD Billions)",
+            "unit": "B",
+            "categories": [
+              "1990",
+              "1996",
+              "2002",
+              "2006",
+              "2010",
+              "2012"
+            ],
+            "series": [
+              {
+                "name": "Export Value",
+                "values": [
+                  0.6,
+                  2.5,
+                  4.6,
+                  7.9,
+                  14.9,
+                  19.9
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "pie",
+            "title": "Export Destinations in 2012 (Total: $19.9B)",
+            "unit": "%",
+            "charts": [
+              {
+                "label": "2012 Share",
+                "slices": [
+                  {
+                    "name": "European Union ($11.9B)",
+                    "value": 60
+                  },
+                  {
+                    "name": "United States ($4.6B)",
+                    "value": 23
+                  },
+                  {
+                    "name": "Canada ($1.0B)",
+                    "value": 5
+                  },
+                  {
+                    "name": "Japan ($0.6B)",
+                    "value": 3
+                  },
+                  {
+                    "name": "Others ($1.8B)",
+                    "value": 9
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two charts on Bangladesh clothing exports. Bar chart (total export value in USD billions): surged over 30-fold from $0.6B (1990) to $2.5B (1996), $4.6B (2002), $7.9B (2006), $14.9B (2010), and $19.9B (2012). Pie chart (2012 export destinations): European Union took 60% ($11.9B), United States 23% ($4.6B), Canada 5% ($1.0B), Japan 3% ($0.6B), and Other countries 9% ($1.8B)."
+    },
+    {
+      "id": "t1-us-car-manufacturing-time",
+      "title": "Vehicle Manufacturing Time by US Carmakers (1998–2002)",
+      "category": "Line Graph",
+      "prompt": "The chart below gives information on the amount of time taken to manufacture a vehicle by four US-based car producers between 1998 and 2002. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "line",
+        "title": "Hours Required to Manufacture One Vehicle (1998–2002)",
+        "subtitle": "Average assembly hours per vehicle at four US plants",
+        "unit": "h",
+        "xLabels": [
+          "1998",
+          "1999",
+          "2000",
+          "2001",
+          "2002"
+        ],
+        "series": [
+          {
+            "name": "General Motors",
+            "values": [
+              32,
+              30,
+              28,
+              26,
+              24
+            ]
+          },
+          {
+            "name": "Ford",
+            "values": [
+              28,
+              29,
+              31,
+              28,
+              26
+            ]
+          },
+          {
+            "name": "Toyota (US)",
+            "values": [
+              22,
+              23,
+              21,
+              20,
+              21
+            ]
+          },
+          {
+            "name": "Honda (US)",
+            "values": [
+              21,
+              22,
+              20,
+              22,
+              20
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Line graph of hours taken per vehicle by 4 US-based producers (1998–2002): General Motors improved steadily every year, dropping from 32h (slowest) to 24h. Ford rose from 28h to a peak of 31h in 2000 before falling to 26h (slowest in 2002). Toyota (22h -> 21h) and Honda (21h -> 20h) remained consistently faster throughout the five-year period."
+    },
+    {
+      "id": "t1-paper-production-recycling",
+      "title": "Paper Production & Recycling Process",
+      "category": "Process",
+      "prompt": "The diagram below shows the process for producing and recycling paper. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "process",
+        "title": "Making and Recycling Paper",
+        "subtitle": "Dual-track virgin pulp production and closed-loop recycling",
+        "steps": [
+          {
+            "title": "1. Debarking & Pulping",
+            "detail": "Radiata pine logs are stripped of bark, chipped, and cooked in a thermomechanical pulper."
+          },
+          {
+            "title": "2. Paper Making Machine",
+            "detail": "Wet pulp is pressed, drained, and dried through heated rollers to form giant rolls of newspaper."
+          },
+          {
+            "title": "3. Printing & Collection",
+            "detail": "Printed newspapers are sold to readers and later gathered from recycling bins after use."
+          },
+          {
+            "title": "4. De-inking",
+            "detail": "Collected waste paper is mixed with water and mild soap chemicals to lift ink from the fibres."
+          },
+          {
+            "title": "5. Cleaning & Re-pulping",
+            "detail": "Screens filter out staples and glue while fine recycled fibres are blended back into fresh pulp."
+          },
+          {
+            "title": "6. Re-rolling New Paper",
+            "detail": "Cleaned recycled pulp re-enters the paper-making machine to manufacture new rolls."
+          }
+        ]
+      },
+      "dataSummary": "Six-stage cycle of paper production and recycling: 1. Pine logs are debarked, chipped, and pulped. 2. Pulp is pressed and dried into paper rolls. 3. Printed newspapers are read and collected for recycling. 4. Waste paper undergoes de-inking to remove ink. 5. Cleaned fibres are screened and re-pulped. 6. Recycled pulp returns to the paper machine to make new paper rolls."
+    },
+    {
+      "id": "t1-nz-leisure-time",
+      "title": "Daily Leisure Time by Age Group in New Zealand",
+      "category": "Line Graph",
+      "prompt": "The graphs illustrate the average amount of time per day spent on popular leisure activities for different age groups in New Zealand. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "line",
+        "title": "Average Daily Leisure Time by Age Group (New Zealand)",
+        "subtitle": "Minutes per day across four popular activities",
+        "unit": "m",
+        "xLabels": [
+          "15–24",
+          "25–34",
+          "35–44",
+          "45–54",
+          "55–64",
+          "65+"
+        ],
+        "series": [
+          {
+            "name": "Watching TV",
+            "values": [
+              95,
+              110,
+              120,
+              135,
+              165,
+              210
+            ]
+          },
+          {
+            "name": "Reading",
+            "values": [
+              20,
+              28,
+              35,
+              45,
+              65,
+              95
+            ]
+          },
+          {
+            "name": "Socialising",
+            "values": [
+              85,
+              62,
+              48,
+              44,
+              46,
+              52
+            ]
+          },
+          {
+            "name": "Sport & Exercise",
+            "values": [
+              68,
+              52,
+              42,
+              36,
+              32,
+              24
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Line graph of average daily minutes on 4 leisure activities by age in New Zealand: Watching TV dominated all groups and climbed sharply with age from 95 min (15–24) to 210 min (65+). Reading also rose steadily with age from 20 min to 95 min. Conversely, Socialising peaked among 15–24s (85 min), dipped to 44 min (45–54), and rose slightly to 52 min (65+), while Sport & Exercise declined continuously from 68 min (15–24) to 24 min (65+)."
+    },
+    {
+      "id": "t1-nz-employment-gender",
+      "title": "Employment Patterns in New Zealand by Gender",
+      "category": "Table",
+      "prompt": "The table below gives information about employment patterns for men and women in New Zealand in two separate years. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "table",
+        "title": "New Zealand Employment by Sector & Gender (1996 vs 2006)",
+        "subtitle": "Percentage of employed men and women in each sector",
+        "headers": [
+          "Sector",
+          "Men 1996",
+          "Men 2006",
+          "Women 1996",
+          "Women 2006"
+        ],
+        "rows": [
+          [
+            "Services & Retail",
+            "34%",
+            "39%",
+            "49%",
+            "54%"
+          ],
+          [
+            "Health & Education",
+            "10%",
+            "11%",
+            "29%",
+            "31%"
+          ],
+          [
+            "Manufacturing",
+            "23%",
+            "19%",
+            "12%",
+            "8%"
+          ],
+          [
+            "Construction",
+            "15%",
+            "18%",
+            "2%",
+            "3%"
+          ],
+          [
+            "Agriculture",
+            "18%",
+            "13%",
+            "8%",
+            "4%"
+          ]
+        ]
+      },
+      "dataSummary": "Table of employment share (%) for men and women in New Zealand in 1996 vs 2006: Services & Retail was the largest employer for both genders and grew (Men 34%->39%, Women 49%->54%). Health & Education was strongly female-dominated (Women 29%->31% vs Men 10%->11%). Construction was heavily male (Men 15%->18% vs Women 2%->3%). Both Manufacturing (Men 23%->19%, Women 12%->8%) and Agriculture (Men 18%->13%, Women 8%->4%) declined for both sexes."
+    },
+    {
+      "id": "t1-us-internet-searches",
+      "title": "US Internet Searches & Top Search Engines (2004–2010)",
+      "category": "Mixed Chart",
+      "prompt": "The table and graph below give information on internet searches in the US between 2004 and 2010. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "combo",
+        "title": "US Internet Search Volume & Market Share (2004–2010)",
+        "items": [
+          {
+            "kind": "line",
+            "title": "Monthly US Search Queries (Billions)",
+            "unit": "B",
+            "xLabels": [
+              "2004",
+              "2005",
+              "2006",
+              "2007",
+              "2008",
+              "2009",
+              "2010"
+            ],
+            "series": [
+              {
+                "name": "Total Searches",
+                "values": [
+                  4.5,
+                  6,
+                  7.8,
+                  10.2,
+                  12.6,
+                  14.5,
+                  16.2
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "table",
+            "title": "Search Engine Market Share (2004 vs 2010)",
+            "headers": [
+              "Search Engine",
+              "2004 Share",
+              "2010 Share"
+            ],
+            "rows": [
+              [
+                "Google",
+                "35%",
+                "66%"
+              ],
+              [
+                "Yahoo",
+                "32%",
+                "17%"
+              ],
+              [
+                "MSN / Bing",
+                "16%",
+                "11%"
+              ],
+              [
+                "AOL",
+                "10%",
+                "2%"
+              ],
+              [
+                "Ask / Others",
+                "7%",
+                "4%"
+              ]
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Line graph and table on US internet searches (2004–2010). Line graph: monthly search volume more than tripled from 4.5B (2004) to 16.2B (2010). Table (market share 2004 vs 2010): Google nearly doubled its share from 35% to 66%, while every rival lost ground — Yahoo fell from 32% to 17%, MSN/Bing from 16% to 11%, AOL from 10% to 2%, and Ask/Others from 7% to 4%."
+    },
+    {
+      "id": "t1-os-market-share",
+      "title": "Global Operating System Market Share (2012–2015)",
+      "category": "Bar Chart",
+      "prompt": "The charts below illustrate the global market share of three computer operating systems (OS) compared to other systems from 2012 to 2015. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "bar",
+        "title": "Global Computer OS Market Share (2012–2015)",
+        "subtitle": "Percentage of global desktop and mobile OS installations",
+        "unit": "%",
+        "categories": [
+          "2012",
+          "2013",
+          "2014",
+          "2015"
+        ],
+        "series": [
+          {
+            "name": "OS 1 (Windows)",
+            "values": [
+              54,
+              46,
+              39,
+              34
+            ]
+          },
+          {
+            "name": "OS 2 (Android)",
+            "values": [
+              18,
+              26,
+              34,
+              40
+            ]
+          },
+          {
+            "name": "OS 3 (macOS/iOS)",
+            "values": [
+              16,
+              18,
+              19,
+              20
+            ]
+          },
+          {
+            "name": "Others",
+            "values": [
+              12,
+              10,
+              8,
+              6
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Grouped bar chart of global OS market share (%) from 2012 to 2015: OS 1 (Windows) fell steadily from 54% (dominant in 2012) to 34% in 2015. OS 2 (Android) surged from 18% to 26%, 34%, and overtook OS 1 in 2015 at 40%. OS 3 (macOS/iOS) climbed modestly from 16% to 20%. Other systems halved from 12% to 6%."
+    },
+    {
+      "id": "t1-youth-spending-2010-2014",
+      "title": "Spending by 18–20-Year-Olds on Five Products (2010 & 2014)",
+      "category": "Bar Chart",
+      "prompt": "The chart below shows the spending by 18-20-year-olds in one country on five different products in 2010 and 2014. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "bar",
+        "title": "Annual Spending by 18–20-Year-Olds (2010 vs 2014)",
+        "subtitle": "Total expenditure in millions of USD ($M)",
+        "unit": "M",
+        "categories": [
+          "Food",
+          "Clothes",
+          "Smartphones",
+          "Books",
+          "Music"
+        ],
+        "series": [
+          {
+            "name": "2010",
+            "values": [
+              3700,
+              2500,
+              1900,
+              4400,
+              1200
+            ]
+          },
+          {
+            "name": "2014",
+            "values": [
+              4400,
+              2600,
+              3200,
+              3800,
+              800
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Grouped bar chart of spending ($M) by 18–20-year-olds in 2010 vs 2014: Food rose from $3,700M to $4,400M (becoming #1 in 2014). Books dropped from #1 ($4,400M) to $3,800M. Smartphones saw the sharpest growth ($1,900M to $3,200M). Clothes barely changed ($2,500M to $2,600M). Music was lowest and declined ($1,200M to $800M)."
+    },
+    {
+      "id": "t1-education-gender-2000",
+      "title": "Secondary & Higher Education by Gender Across Four Regions (2000)",
+      "category": "Mixed Chart",
+      "prompt": "The first chart below shows the proportion of school-aged girls and boys who were at secondary school in four world regions in 2000. The second chart shows the percentages of college-aged men and women in higher education in the same year. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "combo",
+        "title": "Secondary & Higher Education Enrolment by Gender (2000)",
+        "items": [
+          {
+            "kind": "bar",
+            "title": "Secondary School Enrolment (% of Age Group)",
+            "unit": "%",
+            "categories": [
+              "Europe",
+              "Latin America",
+              "East Asia",
+              "Sub-Sah. Africa"
+            ],
+            "series": [
+              {
+                "name": "Boys",
+                "values": [
+                  96,
+                  60,
+                  62,
+                  31
+                ]
+              },
+              {
+                "name": "Girls",
+                "values": [
+                  98,
+                  66,
+                  56,
+                  24
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "bar",
+            "title": "Higher Education Enrolment (% of Age Group)",
+            "unit": "%",
+            "categories": [
+              "Europe",
+              "Latin America",
+              "East Asia",
+              "Sub-Sah. Africa"
+            ],
+            "series": [
+              {
+                "name": "Men",
+                "values": [
+                  51,
+                  21,
+                  18,
+                  5
+                ]
+              },
+              {
+                "name": "Women",
+                "values": [
+                  57,
+                  25,
+                  14,
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two grouped bar charts for 2000 across Europe, Latin America, East Asia, and Sub-Saharan Africa. Secondary school: Europe highest (Boys 96%, Girls 98%), Latin America (Boys 60%, Girls 66%), East Asia (Boys 62%, Girls 56%), Sub-Saharan Africa lowest (Boys 31%, Girls 24%). Higher education: Europe highest (Men 51%, Women 57%), Latin America (Men 21%, Women 25%), East Asia (Men 18%, Women 14%), Sub-Saharan Africa lowest (Men 5%, Women 3%). Female participation exceeded male in Europe and Latin America, while male participation was higher in East Asia and Sub-Saharan Africa."
+    },
+    {
+      "id": "t1-college-resources-rating",
+      "title": "First-Year Student 'Very Good' Ratings of College Resources",
+      "category": "Table",
+      "prompt": "The table below shows the percentage of first-year students who gave 'very good' rating to the resources provided by their college, for three courses. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "table",
+        "title": "First-Year 'Very Good' Ratings by Course",
+        "subtitle": "Percentage of surveyed students rating each resource 'very good'",
+        "headers": [
+          "Resource",
+          "Economics",
+          "Law",
+          "Commerce"
+        ],
+        "rows": [
+          [
+            "Pre-course Information",
+            "59%",
+            "72%",
+            "95%"
+          ],
+          [
+            "Teaching Quality",
+            "95%",
+            "62%",
+            "95%"
+          ],
+          [
+            "Tutor Support",
+            "90%",
+            "76%",
+            "93%"
+          ],
+          [
+            "Print Resources",
+            "81%",
+            "70%",
+            "86%"
+          ],
+          [
+            "Other Resources",
+            "60%",
+            "80%",
+            "81%"
+          ]
+        ]
+      },
+      "dataSummary": "Table of percentage of first-year students rating five college resources 'very good' across Economics, Law, and Commerce: Commerce received the highest ratings overall (95% pre-course info, 95% teaching, 93% tutor support, 86% print, 81% other). Economics scored very high on teaching (95%) and tutor support (90%) but lower on pre-course info (59%) and other resources (60%). Law scored lowest on teaching (62%), print (70%), and tutor support (76%), though solid on other resources (80%)."
+    },
+    {
+      "id": "t1-uk-visitors-spain",
+      "title": "Age of UK Visitors to Spain (1983 & 2003)",
+      "category": "Pie Chart",
+      "prompt": "The graphs below show the age of visitors from the UK to Spain in 1983 and 2003. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "pie",
+        "title": "Age Distribution of UK Visitors to Spain",
+        "subtitle": "Percentage share by age bracket",
+        "unit": "%",
+        "charts": [
+          {
+            "label": "1983",
+            "slices": [
+              {
+                "name": "35–54",
+                "value": 48
+              },
+              {
+                "name": "25–34",
+                "value": 21
+              },
+              {
+                "name": "55+",
+                "value": 16
+              },
+              {
+                "name": "16–24",
+                "value": 10
+              },
+              {
+                "name": "0–15",
+                "value": 5
+              }
+            ]
+          },
+          {
+            "label": "2003",
+            "slices": [
+              {
+                "name": "35–54",
+                "value": 34
+              },
+              {
+                "name": "55+",
+                "value": 28
+              },
+              {
+                "name": "25–34",
+                "value": 16
+              },
+              {
+                "name": "16–24",
+                "value": 14
+              },
+              {
+                "name": "0–15",
+                "value": 8
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two pie charts comparing age groups of UK visitors to Spain in 1983 vs 2003: 35–54 remained the largest group but fell sharply from 48% to 34%. Visitors aged 55+ surged from 16% to 28% (largest increase). 25–34 declined from 21% to 16%, while younger travellers grew modestly (16–24 from 10% to 14%; 0–15 from 5% to 8%)."
+    },
+    {
+      "id": "t1-co2-emissions-2040",
+      "title": "Regional CO2 Emissions (2000–2040 Forecast)",
+      "category": "Line Graph",
+      "prompt": "The graph below shows the CO2 emissions of five regions from 2000 to 2020, and predictions up to the year 2040. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "line",
+        "title": "CO2 Emissions by Region (2000–2040)",
+        "subtitle": "Billions of metric tonnes (2025–2040 projected)",
+        "unit": "B",
+        "xLabels": [
+          "2000",
+          "2010",
+          "2020",
+          "2030*",
+          "2040*"
+        ],
+        "series": [
+          {
+            "name": "Asia-Pacific",
+            "values": [
+              7.8,
+              13.5,
+              17.2,
+              18.8,
+              17.6
+            ]
+          },
+          {
+            "name": "North America",
+            "values": [
+              6.5,
+              6.2,
+              5.4,
+              4.3,
+              3.1
+            ]
+          },
+          {
+            "name": "Europe",
+            "values": [
+              4.6,
+              4.3,
+              3.4,
+              2.5,
+              1.7
+            ]
+          },
+          {
+            "name": "Middle East",
+            "values": [
+              1.3,
+              1.9,
+              2.4,
+              2.9,
+              3.2
+            ]
+          },
+          {
+            "name": "Africa",
+            "values": [
+              0.9,
+              1.2,
+              1.4,
+              2,
+              2.7
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Line graph of CO2 emissions (billion tonnes) for 5 regions from 2000 to 2020 with projections for 2030 and 2040: Asia-Pacific dominated, surging from 7.8B (2000) to 17.2B (2020), projected to peak at 18.8B (2030) and ease to 17.6B (2040). North America (6.5B -> 5.4B -> 3.1B) and Europe (4.6B -> 3.4B -> 1.7B) decline steadily. Middle East (1.3B -> 2.4B -> 3.2B) and Africa (0.9B -> 1.4B -> 2.7B) rise continuously, with Middle East overtaking North America by 2040."
+    },
+    {
+      "id": "t1-australia-tourists-1995-2005",
+      "title": "Tourists Visiting Australia & Travel Types (1995–2005)",
+      "category": "Mixed Chart",
+      "prompt": "The following charts illustrate the number of tourists visiting Australia from three different countries in 1995 and 2005, as well as the trends in types of travel chosen by tourists between 1995 and 2005. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "combo",
+        "title": "Inbound Tourism to Australia (1995–2005)",
+        "items": [
+          {
+            "kind": "bar",
+            "title": "Visitors by Country of Origin (Thousands)",
+            "unit": "k",
+            "categories": [
+              "United Kingdom",
+              "United States",
+              "Japan"
+            ],
+            "series": [
+              {
+                "name": "1995",
+                "values": [
+                  810,
+                  480,
+                  1450
+                ]
+              },
+              {
+                "name": "2005",
+                "values": [
+                  1520,
+                  1490,
+                  1080
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "line",
+            "title": "Visitors by Type of Stay (Thousands)",
+            "unit": "k",
+            "xLabels": [
+              "1995",
+              "1997",
+              "1999",
+              "2001",
+              "2003",
+              "2005"
+            ],
+            "series": [
+              {
+                "name": "Staying at Resorts",
+                "values": [
+                  1400,
+                  1550,
+                  1780,
+                  2100,
+                  2380,
+                  2450
+                ]
+              },
+              {
+                "name": "Backpacking",
+                "values": [
+                  220,
+                  340,
+                  580,
+                  820,
+                  740,
+                  620
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Two charts on tourism to Australia (1995–2005). Bar chart (thousands of visitors): UK nearly doubled (810k to 1,520k) and US more than tripled (480k to 1,490k), while Japan declined from #1 (1,450k) to lowest (1,080k). Line graph (travel type, thousands): Staying at Resorts grew steadily from 1,400k to 2,450k; Backpacking surged from 220k to a peak of 820k in 2001 before declining to 620k in 2005."
+    },
+    {
+      "id": "t1-lawyers-fields-2001-2016",
+      "title": "Lawyers Choosing Jobs Across Fields (2001–2016)",
+      "category": "Table",
+      "prompt": "The table below shows the percentage of lawyers choosing jobs in different fields in a specific country between 2001 and 2016. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "table",
+        "title": "Distribution of Lawyers by Employment Field",
+        "subtitle": "Percentage of male and female lawyers in 2001 vs 2016",
+        "headers": [
+          "Field",
+          "Male 2001",
+          "Male 2016",
+          "Female 2001",
+          "Female 2016"
+        ],
+        "rows": [
+          [
+            "Private Law Firms",
+            "72%",
+            "64%",
+            "58%",
+            "53%"
+          ],
+          [
+            "Business / Corporate",
+            "14%",
+            "21%",
+            "12%",
+            "22%"
+          ],
+          [
+            "Government",
+            "11%",
+            "12%",
+            "24%",
+            "20%"
+          ],
+          [
+            "Other Sectors",
+            "3%",
+            "3%",
+            "6%",
+            "5%"
+          ]
+        ]
+      },
+      "dataSummary": "Table of percentage of male and female lawyers across 4 fields in 2001 vs 2016: Private Law Firms remained the top choice for both genders but declined (Male 72%->64%, Female 58%->53%). Business/Corporate grew significantly for both (Male 14%->21%, Female 12%->22%). Government remained much more popular with female lawyers (24%->20%) than male lawyers (11%->12%). Other sectors remained small (3% male, 5–6% female)."
+    },
+    {
+      "id": "t1-library-1975-present",
+      "title": "Changes in a Public Library (1975 vs Present)",
+      "category": "Map",
+      "prompt": "The diagrams below show the changes in a library from 1975 to the present. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "map",
+        "title": "Central Public Library Floor Plan",
+        "subtitle": "Layout comparison: 1975 vs Present Day",
+        "panels": [
+          {
+            "label": "Library — 1975",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 96,
+                "h": 58,
+                "label": "Newspapers\n& Magazines",
+                "tone": "plain"
+              },
+              {
+                "x": 114,
+                "y": 10,
+                "w": 176,
+                "h": 58,
+                "label": "Main Book\nShelves",
+                "tone": "building"
+              },
+              {
+                "x": 10,
+                "y": 78,
+                "w": 72,
+                "h": 58,
+                "label": "Librarian\nDesk",
+                "tone": "accent"
+              },
+              {
+                "x": 92,
+                "y": 78,
+                "w": 116,
+                "h": 58,
+                "label": "Reading Tables\n& Chairs",
+                "tone": "green"
+              },
+              {
+                "x": 216,
+                "y": 78,
+                "w": 74,
+                "h": 58,
+                "label": "Reference\nBooks",
+                "tone": "building"
+              },
+              {
+                "x": 10,
+                "y": 146,
+                "w": 96,
+                "h": 44,
+                "label": "Storage\nRoom",
+                "tone": "plain"
+              },
+              {
+                "x": 116,
+                "y": 146,
+                "w": 174,
+                "h": 44,
+                "label": "Entrance",
+                "tone": "road"
+              }
+            ]
+          },
+          {
+            "label": "Library — Present",
+            "zones": [
+              {
+                "x": 10,
+                "y": 10,
+                "w": 96,
+                "h": 58,
+                "label": "Children's\nPlay & Books",
+                "tone": "green"
+              },
+              {
+                "x": 114,
+                "y": 10,
+                "w": 176,
+                "h": 58,
+                "label": "Computer Zone\n& E-Library",
+                "tone": "water"
+              },
+              {
+                "x": 10,
+                "y": 78,
+                "w": 72,
+                "h": 58,
+                "label": "Self-Service\nKiosks",
+                "tone": "accent"
+              },
+              {
+                "x": 92,
+                "y": 78,
+                "w": 116,
+                "h": 58,
+                "label": "Book Shelves\n& Study Pods",
+                "tone": "building"
+              },
+              {
+                "x": 216,
+                "y": 78,
+                "w": 74,
+                "h": 58,
+                "label": "Event &\nLecture Room",
+                "tone": "accent"
+              },
+              {
+                "x": 10,
+                "y": 146,
+                "w": 96,
+                "h": 44,
+                "label": "Café",
+                "tone": "green"
+              },
+              {
+                "x": 116,
+                "y": 146,
+                "w": 174,
+                "h": 44,
+                "label": "Entrance + Info Desk",
+                "tone": "road"
+              }
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Floor plans comparing a public library in 1975 and today. Major modernisation: Newspapers/Magazines (NW) became a Children's area, Main Book Shelves (NE) were replaced by a Computer Zone & E-Library, and Reference Books (E) became an Event/Lecture Room. In the centre, Reading Tables became Book Shelves & Study Pods, while the staffed Librarian Desk became Self-Service Kiosks. At the bottom, the Storage Room turned into a Café and an Info Desk was added at the Entrance."
+    },
+    {
+      "id": "t1-charity-donations-2012-2014",
+      "title": "Corporate Donations to Six Charity Types (2012–2014)",
+      "category": "Bar Chart",
+      "prompt": "The chart below shows the donations given to six different types of charity by one company from 2012 to 2014. Provide an overview of the information by identifying and describing the key details, and include comparisons where appropriate.",
+      "visual": {
+        "kind": "bar",
+        "title": "Company Donations by Charity Sector (2012–2014)",
+        "subtitle": "Annual contributions in thousands of USD ($k)",
+        "unit": "k",
+        "categories": [
+          "Social",
+          "Health",
+          "Education",
+          "Wildlife",
+          "Arts",
+          "Environ."
+        ],
+        "series": [
+          {
+            "name": "2012",
+            "values": [
+              22,
+              7,
+              6,
+              4,
+              5,
+              3
+            ]
+          },
+          {
+            "name": "2013",
+            "values": [
+              20,
+              8,
+              6,
+              5,
+              4,
+              3
+            ]
+          },
+          {
+            "name": "2014",
+            "values": [
+              24,
+              11,
+              7,
+              5,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "dataSummary": "Grouped bar chart of one company's annual charity donations ($k) across 6 sectors in 2012, 2013, and 2014: Social Welfare received by far the largest share every year ($22k, $20k, $24k). Health ranked second and grew noticeably ($7k -> $8k -> $11k). Education rose slightly ($6k -> $6k -> $7k), Wildlife ($4k -> $5k -> $5k) and Environment ($3k -> $3k -> $4k) remained modest, while Arts was the only category to decline steadily ($5k -> $4k -> $3k)."
+    }
+  ],
+  "task2": [
+    {
+      "id": "t2-young-job-hopping",
+      "title": "Young People Changing Careers Frequently",
+      "essayType": "Two-Part",
+      "prompt": "A growing number of young people are changing their jobs and career paths. What are the reasons behind this phenomenon? Do the benefits of this trend outweigh the drawbacks?"
+    },
+    {
+      "id": "t2-renewable-vs-fossil",
+      "title": "Shift from Fossil Fuels to Renewable Energy",
+      "essayType": "Advantages & Disadvantages",
+      "prompt": "While fossil fuels are still the main source of energy for most countries, others have started to rely on renewable options such as wind and solar power. Is this an advantageous or disadvantageous trend?"
+    },
+    {
+      "id": "t2-moving-places-life",
+      "title": "Relocating Multiple Times in Life",
+      "essayType": "Two-Part",
+      "prompt": "People once lived their whole lives in one place, but nowadays it is common for people to move to various places at different stages of life. Why has this become more common? Is this an advantageous or disadvantageous trend?"
+    },
+    {
+      "id": "t2-ban-extreme-sports",
+      "title": "Prohibiting Extreme Sports",
+      "essayType": "Opinion",
+      "prompt": "Some people believe that extreme sports like skydiving and skiing are too dangerous and should therefore be prohibited. Do you agree or disagree with this belief? Explain your viewpoint with reasons and include appropriate examples based on your knowledge or experiences."
+    },
+    {
+      "id": "t2-elderly-technology",
+      "title": "Mobile Phones & Internet for Older Adults",
+      "essayType": "Two-Part",
+      "prompt": "Mobile phones and the Internet offer many benefits for elderly people, yet they remain the group that uses these technologies the least. In what ways can these tools be helpful for older adults? What can be done to encourage them to adopt modern technology?"
+    },
+    {
+      "id": "t2-imported-vs-local-food",
+      "title": "Imported Food vs Locally Sourced Products",
+      "essayType": "Problem & Solution",
+      "prompt": "In many parts of the world, a growing proportion of the population is buying food from overseas instead of locally sourced products. What explains this trend? What actions can be taken to motivate consumers to choose local food?"
+    },
+    {
+      "id": "t2-cyclist-road-test",
+      "title": "Mandatory Road Test for Cyclists",
+      "essayType": "Opinion",
+      "prompt": "Some experts propose that cyclists should be required to pass a test before they are permitted to use public roads. Do you agree or disagree with this belief?"
+    },
+    {
+      "id": "t2-global-env-body",
+      "title": "Global Organization vs National Environmental Policy",
+      "essayType": "Opinion",
+      "prompt": "Some believe that tackling environmental issues should be managed by a global organization instead of being handled individually by national governments. Do you agree or disagree with this belief?"
+    },
+    {
+      "id": "t2-free-university-right",
+      "title": "Free University Education for All",
+      "essayType": "Opinion",
+      "prompt": "Since university education is seen as a basic right, some people believe the government should make it free for all, regardless of each student's economic status. Do you agree or disagree with this belief?"
+    },
+    {
+      "id": "t2-trees-vs-housing",
+      "title": "Planting Trees vs Building Houses on Empty Urban Land",
+      "essayType": "Opinion",
+      "prompt": "Some people believe it is better to plant trees in empty areas of towns and cities instead of using the land for more houses. Do you agree or disagree with this belief?"
+    },
+    {
+      "id": "t2-urban-zoning",
+      "title": "Separating Urban Zones (Shops, Schools, Homes)",
+      "essayType": "Advantages & Disadvantages",
+      "prompt": "In many urban areas, planners tend to arrange shops, schools, offices, and homes in specific areas and separate them from one another. Do the benefits of this trend outweigh its drawbacks?"
+    },
+    {
+      "id": "t2-small-family-units",
+      "title": "Living Alone or in Nuclear Families in Cities",
+      "essayType": "Advantages & Disadvantages",
+      "prompt": "Today, in many countries, people in big cities live either alone or in small family units, rather than large, extended family groups. Is this an advantageous or disadvantageous trend?"
+    },
+    {
+      "id": "t2-cheap-flights",
+      "title": "Low-Cost Air Travel vs Environmental Taxes",
+      "essayType": "Discussion",
+      "prompt": "Some people say that low-cost air travel should be promoted as it enables average individuals to travel long distances. Others, however, believe it contributes to environmental problems and that higher prices should be imposed to limit its use. Consider both viewpoints and provide your own opinion."
+    },
+    {
+      "id": "t2-teaching-recycling",
+      "title": "Teaching Children to Recycle: School vs Home",
+      "essayType": "Discussion",
+      "prompt": "Some people believe that children should learn how to recycle and reduce waste at school, while others think these lessons should be taught at home. Consider both viewpoints and provide your own opinion."
+    },
+    {
+      "id": "t2-free-housing-right",
+      "title": "Free Government Housing for Low-Income Citizens",
+      "essayType": "Opinion",
+      "prompt": "Housing is considered a basic human right, and some believe the government should provide free housing to all citizens who are unable to pay for it. Do you agree or disagree with this belief?"
+    },
+    {
+      "id": "t2-subsidise-fruit-vs-junk-tax",
+      "title": "Subsidising Healthy Food vs Taxing Junk Food",
+      "essayType": "Discussion",
+      "prompt": "While some argue that subsidising fruits and vegetables is a good way for governments to make nutritious food cheaper, others maintain that taxing junk food would be a more effective approach. Consider both these viewpoints and provide your own perspective."
+    },
+    {
+      "id": "t2-measuring-national-success",
+      "title": "Measuring a Country's Success Beyond GDP",
+      "essayType": "Two-Part",
+      "prompt": "Economic progress is a measure of a country's success, but others argue that there are other factors. Besides economic progress, what factors can be used to measure a country's success? Out of these, do you think one factor is more important than the others?"
+    },
+    {
+      "id": "t2-public-libraries-internet",
+      "title": "Funding Public Libraries in the Internet Age",
+      "essayType": "Discussion",
+      "prompt": "Some people think that the government should provide free public libraries in every town, while others think that this is a waste of money because people can access information on the internet. Consider both viewpoints and provide your own opinion."
+    },
+    {
+      "id": "t2-fresh-water-control",
+      "title": "Government Restrictions on Fresh Water Use",
+      "essayType": "Discussion",
+      "prompt": "Some people think that the government should strictly control the supply of fresh water, while others say we can use as much water as we want. Consider both these viewpoints and provide your own perspective. Explain your viewpoint with reasons and include appropriate examples based on your knowledge or experiences."
+    },
+    {
+      "id": "t2-international-cooperation",
+      "title": "Solving Urgent Problems via International Cooperation",
+      "essayType": "Opinion",
+      "prompt": "Most of the urgent problems can only be solved with international cooperation. Do you agree or disagree with this belief? Explain your viewpoint with reasons and include appropriate examples based on your knowledge or experiences."
+    },
+    {
+      "id": "t2-teachers-vs-parents",
+      "title": "Influence of Teachers vs Parents on Development",
+      "essayType": "Opinion",
+      "prompt": "Once students go to school, teachers have a greater influence on their intellectual and social development than parents. Do you agree or disagree with this belief?"
+    },
+    {
+      "id": "t2-elite-vs-public-sports",
+      "title": "Elite Athlete Centres vs Public Sports Facilities",
+      "essayType": "Discussion",
+      "prompt": "Some people believe governments should build more sports facilities for the training of top athletes. Others, however, think it is better to build public facilities that everyone can use. Consider both viewpoints and provide your own opinion. Explain your viewpoint with reasons and include appropriate examples based on your knowledge or experiences."
+    },
+    {
+      "id": "t2-science-funding",
+      "title": "Investing More in Science Than Other Subjects",
+      "essayType": "Opinion",
+      "prompt": "Some people say that more money should be invested in science than in other subjects. Do you agree or disagree with this belief? Explain your viewpoint with reasons and include appropriate examples based on your knowledge or experiences."
+    },
+    {
+      "id": "t2-individuals-vs-gov-env",
+      "title": "Environmental Action: Individuals vs Governments",
+      "essayType": "Opinion",
+      "prompt": "People on their own can't do much to improve the environment. In contrast, only governments and big companies can make real changes. Do you agree or disagree with this belief? Explain your viewpoint with reasons and include appropriate examples based on your knowledge or experiences."
+    },
+    {
+      "id": "t2-animal-products-unnecessary",
+      "title": "Use of Animals for Food, Medicine & Clothing",
+      "essayType": "Opinion",
+      "prompt": "In today's world, the use of animals for food or other products, like medicine or clothing, is no longer necessary. Do you agree or disagree with this belief? Explain your viewpoint with reasons and include appropriate examples based on your knowledge or experiences."
+    },
+    {
+      "id": "t2-no-outdoor-space",
+      "title": "Urban Homes with Little or No Outdoor Space",
+      "essayType": "Advantages & Disadvantages",
+      "prompt": "With a growing population in cities, more and more people live in homes with small or no outdoor areas. Is this an advantageous or disadvantageous trend?"
+    },
+    {
+      "id": "t2-protecting-species",
+      "title": "Protecting Endangered Plants & Animals",
+      "essayType": "Discussion",
+      "prompt": "It is true that some human activities have negative effects on plant and animal species. Some people say it is too late to address this problem. Others, however, argue that effective measures can be taken to improve this situation. Consider both viewpoints and provide your own opinion."
+    },
+    {
+      "id": "t2-children-more-freedom",
+      "title": "Giving Children Greater Freedom Today",
+      "essayType": "Advantages & Disadvantages",
+      "prompt": "In many countries, children are given more freedom than in the past. Is this an advantageous or disadvantageous trend? Explain your viewpoint with reasons and include appropriate examples based on your knowledge or experiences."
+    },
+    {
+      "id": "t2-mandatory-parenting-courses",
+      "title": "Annual Parenting Courses for Mothers & Fathers",
+      "essayType": "Opinion",
+      "prompt": "The best way to ensure a happy family life for children is to make mothers and fathers take part in parenting courses every year. Do you agree or disagree with this idea?"
+    },
+    {
+      "id": "t2-women-leaders",
+      "title": "Women as Leaders in Business & Government",
+      "essayType": "Opinion",
+      "prompt": "It is believed by some that women make better leaders than men, such as in companies or government. Do you agree or disagree with this belief?"
+    },
+    {
+      "id": "t2-youth-crime-punishment",
+      "title": "Rising Youth Crime & Appropriate Punishment",
+      "essayType": "Two-Part",
+      "prompt": "In many countries, children and teenagers are committing more crimes. Why is this? How should they be punished?"
+    },
+    {
+      "id": "t2-universal-higher-ed",
+      "title": "Making University Available to All Young Citizens",
+      "essayType": "Opinion",
+      "prompt": "Some people claim that it is neither possible nor beneficial for governments to make university education available to all young citizens. Do you agree or disagree with this claim?"
+    },
+    {
+      "id": "t2-newspapers-public-opinion",
+      "title": "Influence of Newspapers on Public Opinion",
+      "essayType": "Advantages & Disadvantages",
+      "prompt": "Newspapers play a significant role in shaping public opinions and beliefs. Do you consider this to be a positive or negative development? Explain your viewpoint with reasons and include appropriate examples based on your knowledge or experiences."
+    },
+    {
+      "id": "t2-space-exploration-spending",
+      "title": "Space Exploration vs Solving Problems on Earth",
+      "essayType": "Opinion",
+      "prompt": "Many individuals say that spending on space exploration is a waste of money. This, instead, should be better used to solve current problems on Earth. To what degree do you support or oppose this idea?"
+    },
+    {
+      "id": "t2-celebrities-vs-history",
+      "title": "Pop Stars vs National Historical Figures",
+      "essayType": "Problem & Solution",
+      "prompt": "Many young people today know more about international pop and movie stars than about famous people in the history of their country. Why is this? What can be done to increase young people's interest in famous people in the history of their country?"
+    },
+    {
+      "id": "t2-ban-unhealthy-food",
+      "title": "Banning Scientifically Proven Unhealthy Foods",
+      "essayType": "Opinion",
+      "prompt": "Shops should be banned from selling any food or drink that has been scientifically proven to be damaging to public health. Do you agree or disagree with this opinion?"
+    },
+    {
+      "id": "t2-advertising-effects",
+      "title": "Impact of Advertising on Decisions & Behaviour",
+      "essayType": "Problem & Solution",
+      "prompt": "Advertising today has a strong impact on people's decisions and behavior. What are the effects of advertising on individuals? What measures can be taken to minimize its harmful influence?"
+    },
+    {
+      "id": "t2-sports-sponsorship",
+      "title": "Corporate Sponsorship of Sports",
+      "essayType": "Discussion",
+      "prompt": "Some businesses nowadays use sports sponsorship as a form of advertisement. While some believe this benefits the sports industry, others argue it brings certain drawbacks. Discuss both perspectives and share your own view."
+    },
+    {
+      "id": "t2-rural-to-urban-youth",
+      "title": "Young People Moving from Countryside to Cities",
+      "essayType": "Advantages & Disadvantages",
+      "prompt": "In many countries, young people are moving from the countryside to cities for work or study. Do the benefits of this shift outweigh its drawbacks?"
+    },
+    {
+      "id": "t2-ideal-society",
+      "title": "Creating an Ideal Society",
+      "essayType": "Two-Part",
+      "prompt": "People have always imagined living in a perfect society, but there is no clear agreement on what that would look like. What do you think is the most important factor in creating a perfect society? How can we make this ideal society a reality?"
+    },
+    {
+      "id": "t2-global-scientific-research",
+      "title": "International Collaboration in Scientific Research",
+      "essayType": "Discussion",
+      "prompt": "Some people say that scientists worldwide should work together to do scientific research, but others worry this may cause problems. Consider both arguments and present your viewpoint."
+    },
+    {
+      "id": "t2-prison-sentences",
+      "title": "Longer Prison Sentences vs Alternative Solutions",
+      "essayType": "Discussion",
+      "prompt": "Many people say that the most effective way to deal with crime is to give longer prison sentences. However, others think there are better ways to do so. Consider both arguments and present your viewpoint. Explain your viewpoint with reasons and include appropriate examples based on your knowledge or experiences."
+    },
+    {
+      "id": "t2-less-time-at-home",
+      "title": "Spending Less Time at Home",
+      "essayType": "Two-Part",
+      "prompt": "Today, many people spend less and less time at home. What are the reasons for this? What are the effects of this on individuals and on society? Explain your viewpoint with reasons and include appropriate examples based on your knowledge or experiences."
+    },
+    {
+      "id": "t2-packaging-responsibility",
+      "title": "Reducing Packaging: Companies vs Consumers",
+      "essayType": "Discussion",
+      "prompt": "Some people think that companies and supermarkets should use less packaging for their products. Others say that customers themselves should avoid buying products with too much packaging. Consider both arguments and present your viewpoint."
+    },
+    {
+      "id": "t2-intergenerational-gap",
+      "title": "Declining Interaction Between Young & Old",
+      "essayType": "Problem & Solution",
+      "prompt": "Today, in many countries, younger people do not interact with older people as often as they used to. What are the reasons for this? How can we improve the situation?"
+    },
+    {
+      "id": "t2-younger-vs-older-leaders",
+      "title": "Younger vs Older Directors & Managers",
+      "essayType": "Opinion",
+      "prompt": "Directors and managers in organizations are usually older people. However, some believe that younger people would make better leaders. To what degree do you support or oppose this idea?"
+    },
+    {
+      "id": "t2-growth-and-pollution",
+      "title": "Economic Growth & Unavoidable Pollution",
+      "essayType": "Opinion",
+      "prompt": "Pollution and damage to the environment always happen when a country grows and becomes richer, and these problems cannot be stopped. To what degree do you support or oppose this idea?"
+    },
+    {
+      "id": "t2-rail-vs-roads",
+      "title": "Building Rail & Subway Lines vs Wider Roads",
+      "essayType": "Discussion",
+      "prompt": "Some people believe governments should spend money on building train and subway lines to reduce traffic congestion. Others think that building more and wider roads is the better way to reduce traffic congestion. Consider both arguments and present your viewpoint."
+    },
+    {
+      "id": "t2-modern-vs-traditional-games",
+      "title": "Modern Games vs Traditional Games for Children",
+      "essayType": "Opinion",
+      "prompt": "Many people believe that modern games are not better than traditional games in helping children develop their abilities. To what degree do you support or oppose this idea?"
+    }
+  ]
+}

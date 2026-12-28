@@ -4,6 +4,7 @@ import type {
   CEFRLevel,
   SpeakingHistoryEntry,
   SpeakingSettings,
+  WritingHistoryEntry,
 } from "../types";
 
 export interface UserSettings {
@@ -43,6 +44,8 @@ const GEMINI_KEY_STORAGE = "ortho_gemini_api_key";
 const SPELL_BEST_KEY = "ortho_spell_best";
 const SPEAKING_HISTORY_KEY = "ortho_speaking_history";
 const MAX_SPEAKING_HISTORY = 50;
+const WRITING_HISTORY_KEY = "ortho_writing_history";
+const MAX_WRITING_HISTORY = 50;
 
 export const loadSettings = async (userId?: string): Promise<UserSettings> => {
   if (userId) {
@@ -345,6 +348,132 @@ export async function deleteSpeakingHistoryEntry(
       await setDoc(userRef, { speakingHistory: next }, { merge: true });
     } catch (error) {
       console.error("Error deleting speaking history entry:", error);
+    }
+  }
+
+  return next;
+}
+
+function normalizeWritingHistoryList(items: unknown): WritingHistoryEntry[] {
+  if (!Array.isArray(items)) return [];
+  const byId = new Map<string, WritingHistoryEntry>();
+  for (const raw of items) {
+    if (!raw || typeof raw !== "object") continue;
+    const item = raw as Partial<WritingHistoryEntry>;
+    if (
+      typeof item.id !== "string" ||
+      typeof item.date !== "string" ||
+      typeof item.overallBand !== "number" ||
+      !Number.isFinite(item.overallBand)
+    ) {
+      continue;
+    }
+    byId.set(item.id, {
+      id: item.id,
+      date: item.date,
+      task: item.task === 1 ? 1 : 2,
+      title: typeof item.title === "string" ? item.title : "",
+      wordCount:
+        typeof item.wordCount === "number" && Number.isFinite(item.wordCount)
+          ? item.wordCount
+          : 0,
+      overallBand: item.overallBand,
+      criteria: {
+        task: Number(item.criteria?.task) || item.overallBand,
+        coherence: Number(item.criteria?.coherence) || item.overallBand,
+        vocabulary: Number(item.criteria?.vocabulary) || item.overallBand,
+        grammar: Number(item.criteria?.grammar) || item.overallBand,
+      },
+    });
+  }
+  return Array.from(byId.values())
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, MAX_WRITING_HISTORY);
+}
+
+export function getLocalWritingHistory(): WritingHistoryEntry[] {
+  try {
+    const raw = localStorage.getItem(WRITING_HISTORY_KEY);
+    return raw ? normalizeWritingHistoryList(JSON.parse(raw)) : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function loadWritingHistory(
+  userId?: string,
+): Promise<WritingHistoryEntry[]> {
+  const local = getLocalWritingHistory();
+  if (!userId) return local;
+
+  try {
+    const userRef = doc(db, "users", userId);
+    const snapshot = await getDoc(userRef);
+    const cloud = snapshot.exists()
+      ? normalizeWritingHistoryList(snapshot.data().writingHistory)
+      : [];
+
+    const merged = normalizeWritingHistoryList([...local, ...cloud]);
+
+    try {
+      localStorage.setItem(WRITING_HISTORY_KEY, JSON.stringify(merged));
+    } catch {
+      // ignore storage failure
+    }
+
+    if (merged.length !== cloud.length) {
+      await setDoc(userRef, { writingHistory: merged }, { merge: true });
+    }
+
+    return merged;
+  } catch (error) {
+    console.error("Error loading writing history:", error);
+    return local;
+  }
+}
+
+export async function saveWritingHistoryEntry(
+  entry: WritingHistoryEntry,
+  userId?: string,
+): Promise<WritingHistoryEntry[]> {
+  const next = normalizeWritingHistoryList([entry, ...getLocalWritingHistory()]);
+
+  try {
+    localStorage.setItem(WRITING_HISTORY_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage failure
+  }
+
+  if (userId) {
+    try {
+      const userRef = doc(db, "users", userId);
+      await setDoc(userRef, { writingHistory: next }, { merge: true });
+    } catch (error) {
+      console.error("Error saving writing history:", error);
+    }
+  }
+
+  return next;
+}
+
+export async function deleteWritingHistoryEntry(
+  id: string,
+  userId?: string,
+): Promise<WritingHistoryEntry[]> {
+  const next = getLocalWritingHistory().filter((item) => item.id !== id);
+
+  try {
+    localStorage.setItem(WRITING_HISTORY_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage failure
+  }
+
+  if (userId) {
+    try {
+      const userRef = doc(db, "users", userId);
+      await setDoc(userRef, { writingHistory: next }, { merge: true });
+    } catch (error) {
+      console.error("Error deleting writing history entry:", error);
     }
   }
 

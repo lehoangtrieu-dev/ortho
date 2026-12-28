@@ -43,7 +43,7 @@ const CEFR_LEVELS: CEFRLevel[] = ["A1", "A2", "B1", "B2", "C1"];
 const SPEECH_RATES = [0.85, 0.95, 1.0, 1.1];
 const TABS: { id: SettingsTab; label: string }[] = [
   { id: "vocab", label: "Vocab" },
-  { id: "speaking", label: "Speaking" },
+  { id: "speaking", label: "AI & Voice" },
 ];
 
 interface Props {
