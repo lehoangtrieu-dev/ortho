@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type {
   CEFRLevel,
+  WritingAttachedImage,
   WritingDatabase,
   WritingEvaluation,
   WritingHistoryEntry,
@@ -27,6 +28,7 @@ export interface ActiveWritingPrompt {
   badge: string;
   prompt: string;
   visual?: WritingTask1Visual;
+  attachedImage?: WritingAttachedImage;
   dataSummary?: string;
 }
 
@@ -93,7 +95,7 @@ export function useWritingSession() {
     staleTime: Infinity,
   });
 
-  const [task, setTask] = useState<WritingTask>(2);
+  const [task, setTask] = useState<WritingTask>(1);
   const [phase, setPhase] = useState<WritingPhase>("setup");
   const [promptSource, setPromptSource] = useState<WritingPromptSource>("bank");
   const [selectedTask1Id, setSelectedTask1Id] = useState<string | "random">(
@@ -104,6 +106,9 @@ export function useWritingSession() {
   );
   const [customPrompt, setCustomPrompt] = useState("");
   const [customDataNotes, setCustomDataNotes] = useState("");
+  const [customImage, setCustomImage] = useState<WritingAttachedImage | null>(
+    null,
+  );
   const [timerEnabled, setTimerEnabled] = useState(true);
   const [timerPaused, setTimerPaused] = useState(false);
 
@@ -111,7 +116,7 @@ export function useWritingSession() {
     null,
   );
   const [essayText, setEssayText] = useState("");
-  const [secondsLeft, setSecondsLeft] = useState(TASK_DURATION_SECONDS[2]);
+  const [secondsLeft, setSecondsLeft] = useState(TASK_DURATION_SECONDS[1]);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
 
   const [evaluation, setEvaluation] = useState<WritingEvaluation | null>(null);
@@ -163,6 +168,42 @@ export function useWritingSession() {
     }
   }, [database, task]);
 
+  const attachCustomImageFile = useCallback((file: File) => {
+    if (!file.type.startsWith("image/")) {
+      setError("Please select or paste an image file (PNG, JPG, or WebP).");
+      return;
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      setError("Image is too large (max 8 MB).");
+      return;
+    }
+
+    setError(null);
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = typeof reader.result === "string" ? reader.result : "";
+      const commaIdx = dataUrl.indexOf(",");
+      if (!dataUrl || commaIdx < 0) {
+        setError("Could not read image file.");
+        return;
+      }
+      setCustomImage({
+        dataUrl,
+        base64: dataUrl.slice(commaIdx + 1),
+        mimeType: file.type || "image/png",
+        name: file.name || "pasted-chart.png",
+      });
+    };
+    reader.onerror = () => {
+      setError("Could not read image file.");
+    };
+    reader.readAsDataURL(file);
+  }, []);
+
+  const clearCustomImage = useCallback(() => {
+    setCustomImage(null);
+  }, []);
+
   const startWriting = useCallback(() => {
     setError(null);
 
@@ -177,8 +218,9 @@ export function useWritingSession() {
         title: deriveCustomTitle(trimmedPrompt, task),
         badge: "Custom",
         prompt: trimmedPrompt,
+        attachedImage: task === 1 && customImage ? customImage : undefined,
         dataSummary:
-          task === 1 && customDataNotes.trim()
+          task === 1 && !customImage && customDataNotes.trim()
             ? customDataNotes.trim()
             : undefined,
       });
@@ -223,6 +265,7 @@ export function useWritingSession() {
     promptSource,
     customPrompt,
     customDataNotes,
+    customImage,
     task,
     database,
     selectedTask1Id,
@@ -248,6 +291,12 @@ export function useWritingSession() {
         task: activePrompt.task,
         promptText: activePrompt.prompt,
         dataSummary: activePrompt.dataSummary,
+        attachedImage: activePrompt.attachedImage
+          ? {
+              base64: activePrompt.attachedImage.base64,
+              mimeType: activePrompt.attachedImage.mimeType,
+            }
+          : undefined,
         essayText,
         wordCount: words,
       });
@@ -317,6 +366,9 @@ export function useWritingSession() {
     setCustomPrompt,
     customDataNotes,
     setCustomDataNotes,
+    customImage,
+    attachCustomImageFile,
+    clearCustomImage,
     timerEnabled,
     setTimerEnabled,
     timerPaused,

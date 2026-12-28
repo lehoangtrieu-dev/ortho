@@ -571,11 +571,20 @@ export async function evaluateWritingTask(params: {
   task: WritingTask;
   promptText: string;
   dataSummary?: string;
+  attachedImage?: { base64: string; mimeType: string };
   essayText: string;
   wordCount: number;
 }): Promise<WritingEvaluation> {
-  const { apiKey, model, task, promptText, dataSummary, essayText, wordCount } =
-    params;
+  const {
+    apiKey,
+    model,
+    task,
+    promptText,
+    dataSummary,
+    attachedImage,
+    essayText,
+    wordCount,
+  } = params;
 
   const trimmedKey = apiKey.trim();
   if (!trimmedKey) {
@@ -591,6 +600,9 @@ export async function evaluateWritingTask(params: {
 
   const userContent = [
     `TASK ${task} PROMPT:\n${promptText.trim()}`,
+    attachedImage
+      ? "REFERENCE VISUAL: Inspect the attached chart, table, map, or diagram image carefully and verify the candidate's figures, trends, and comparisons directly against it."
+      : null,
     dataSummary?.trim()
       ? `REFERENCE DATA / VISUAL DETAILS (verify candidate figures against this):\n${dataSummary.trim()}`
       : null,
@@ -598,6 +610,20 @@ export async function evaluateWritingTask(params: {
   ]
     .filter(Boolean)
     .join("\n\n");
+
+  const parts: GeminiPart[] = [
+    { text: buildWritingSystemInstruction(task, wordCount) },
+    { text: userContent },
+  ];
+
+  if (attachedImage) {
+    parts.push({
+      inline_data: {
+        mime_type: attachedImage.mimeType,
+        data: attachedImage.base64,
+      },
+    });
+  }
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
@@ -608,14 +634,7 @@ export async function evaluateWritingTask(params: {
       "x-goog-api-key": trimmedKey,
     },
     body: JSON.stringify({
-      contents: [
-        {
-          parts: [
-            { text: buildWritingSystemInstruction(task, wordCount) },
-            { text: userContent },
-          ],
-        },
-      ],
+      contents: [{ parts }],
       generationConfig: {
         response_mime_type: "application/json",
         response_schema: WRITING_EVALUATION_SCHEMA,

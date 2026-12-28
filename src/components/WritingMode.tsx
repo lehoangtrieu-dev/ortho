@@ -1,4 +1,10 @@
-import { useState, useMemo } from "react";
+import {
+  useState,
+  useMemo,
+  useRef,
+  useEffect,
+  type DragEvent,
+} from "react";
 import {
   PenLine,
   Shuffle,
@@ -9,6 +15,8 @@ import {
   Clock,
   Check,
   Send,
+  ImagePlus,
+  Maximize2,
 } from "lucide-react";
 import type {
   WritingTask,
@@ -68,6 +76,9 @@ function formatShortDate(iso: string): string {
 export const WritingMode = ({ session, onOpenSettings }: Props) => {
   const [showAllHistory, setShowAllHistory] = useState(false);
   const [spellcheck, setSpellcheck] = useState(false);
+  const [isDragOver, setIsDragOver] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const imageDialogRef = useRef<HTMLDialogElement>(null);
 
   const {
     database,
@@ -85,6 +96,9 @@ export const WritingMode = ({ session, onOpenSettings }: Props) => {
     setCustomPrompt,
     customDataNotes,
     setCustomDataNotes,
+    customImage,
+    attachCustomImageFile,
+    clearCustomImage,
     timerEnabled,
     setTimerEnabled,
     activePrompt,
@@ -105,6 +119,33 @@ export const WritingMode = ({ session, onOpenSettings }: Props) => {
     backToSetup,
     removeHistoryEntry,
   } = session;
+
+  useEffect(() => {
+    if (phase !== "setup" || promptSource !== "custom" || task !== 1) return;
+    const onWindowPaste = (e: globalThis.ClipboardEvent) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          if (file) {
+            e.preventDefault();
+            attachCustomImageFile(file);
+            return;
+          }
+        }
+      }
+    };
+    window.addEventListener("paste", onWindowPaste);
+    return () => window.removeEventListener("paste", onWindowPaste);
+  }, [phase, promptSource, task, attachCustomImageFile]);
+
+  const handleDropImage = (e: DragEvent) => {
+    e.preventDefault();
+    setIsDragOver(false);
+    const file = e.dataTransfer?.files?.[0];
+    if (file) attachCustomImageFile(file);
+  };
 
   const hasApiKey = Boolean(getSpeakingSettings().geminiApiKey.trim());
 
@@ -281,14 +322,75 @@ export const WritingMode = ({ session, onOpenSettings }: Props) => {
                 className="writing-prompt-input p-3 rounded-md border border-blue-950/20 bg-white text-xs sm:text-sm text-blue-950 placeholder:text-blue-950/35 focus:border-blue-950/50 focus:outline-none leading-relaxed"
               />
               {task === 1 && (
-                <textarea
-                  value={customDataNotes}
-                  onChange={(e) => setCustomDataNotes(e.target.value)}
-                  placeholder="Optional: paste chart numbers or key data so AI can check your figures..."
-                  aria-label="Optional chart or table data"
-                  rows={2}
-                  className="w-full p-2.5 rounded-md border border-dashed border-blue-950/20 bg-blue-950/2 text-xs text-blue-950 placeholder:text-blue-950/35 focus:border-blue-950/45 focus:outline-none leading-relaxed"
-                />
+                <>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) attachCustomImageFile(file);
+                      e.target.value = "";
+                    }}
+                  />
+
+                  {customImage ? (
+                    <div className="p-2.5 rounded-md border border-blue-950/20 bg-white flex items-center gap-3">
+                      <img
+                        src={customImage.dataUrl}
+                        alt="Attached chart preview"
+                        className="h-14 w-20 object-contain rounded-xs border border-blue-950/10 bg-slate-50 shrink-0"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-medium text-blue-950 truncate">
+                          {customImage.name}
+                        </p>
+                        <p className="text-[10px] text-blue-950/45">
+                          Chart attached for AI grading
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={clearCustomImage}
+                        aria-label="Remove attached image"
+                        className="p-1.5 rounded text-blue-950/40 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer shrink-0"
+                      >
+                        <X size={14} />
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          setIsDragOver(true);
+                        }}
+                        onDragLeave={() => setIsDragOver(false)}
+                        onDrop={handleDropImage}
+                        className={`w-full px-3.5 py-2.5 rounded-md border border-dashed text-xs transition-colors cursor-pointer flex items-center justify-center gap-2 ${
+                          isDragOver
+                            ? "border-blue-950 bg-blue-950/5 text-blue-950"
+                            : "border-blue-950/25 bg-blue-950/2 text-blue-950/60 hover:border-blue-950/50 hover:text-blue-950"
+                        }`}
+                      >
+                        <ImagePlus size={14} aria-hidden="true" />
+                        <span>Paste (Ctrl+V) or upload chart image</span>
+                      </button>
+
+                      <textarea
+                        value={customDataNotes}
+                        onChange={(e) => setCustomDataNotes(e.target.value)}
+                        placeholder="Or paste key chart numbers / notes (optional)..."
+                        aria-label="Optional chart or table data"
+                        rows={2}
+                        className="w-full p-2.5 rounded-md border border-dashed border-blue-950/20 bg-blue-950/2 text-xs text-blue-950 placeholder:text-blue-950/35 focus:border-blue-950/45 focus:outline-none leading-relaxed"
+                      />
+                    </>
+                  )}
+                </>
               )}
             </div>
           )}
@@ -455,7 +557,7 @@ export const WritingMode = ({ session, onOpenSettings }: Props) => {
   if (!activePrompt) return null;
 
   const reachedGoal = wordCount >= minWords;
-  const hasVisual = Boolean(activePrompt.visual);
+  const hasVisual = Boolean(activePrompt.visual || activePrompt.attachedImage);
 
   return (
     <div
@@ -470,7 +572,7 @@ export const WritingMode = ({ session, onOpenSettings }: Props) => {
             : "space-y-5"
         }
       >
-        {/* Prompt + Optional Task 1 Visual */}
+        {/* Prompt + Optional Task 1 Visual or Uploaded Image */}
         <div
           className={`space-y-4 ${
             hasVisual ? "lg:sticky lg:top-2" : ""
@@ -493,6 +595,61 @@ export const WritingMode = ({ session, onOpenSettings }: Props) => {
 
           {activePrompt.visual && (
             <WritingVisual visual={activePrompt.visual} />
+          )}
+
+          {!activePrompt.visual && activePrompt.attachedImage && (
+            <>
+              <figure className="p-4 rounded-md border border-blue-950/15 bg-blue-950/[0.015] space-y-3">
+                <figcaption className="flex items-center justify-between gap-3">
+                  <span className="text-xs font-bold text-blue-950 truncate">
+                    Reference Chart
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => imageDialogRef.current?.showModal()}
+                    aria-label="Expand reference chart"
+                    title="Expand"
+                    className="p-1.5 rounded-md border border-blue-950/15 bg-white text-blue-950/55 hover:text-blue-950 hover:border-blue-950/40 transition-colors cursor-pointer shrink-0"
+                  >
+                    <Maximize2 size={13} />
+                  </button>
+                </figcaption>
+                <img
+                  src={activePrompt.attachedImage.dataUrl}
+                  alt="Uploaded IELTS Task 1 chart"
+                  className="w-full h-auto max-h-[55vh] object-contain rounded-xs border border-blue-950/10 bg-white"
+                />
+              </figure>
+
+              <dialog
+                ref={imageDialogRef}
+                onClick={(e) => {
+                  if (e.target === imageDialogRef.current) {
+                    imageDialogRef.current.close();
+                  }
+                }}
+                className="m-auto w-[min(60rem,calc(100vw-2rem))] max-h-[90dvh] rounded-md border border-blue-950/20 bg-white p-5 sm:p-6 shadow-2xl backdrop:bg-blue-950/35 backdrop:backdrop-blur-[2px] overflow-y-auto"
+              >
+                <div className="flex items-center justify-between gap-4 pb-3 mb-4 border-b border-blue-950/10">
+                  <span className="text-sm font-bold text-blue-950 truncate">
+                    {activePrompt.attachedImage.name}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => imageDialogRef.current?.close()}
+                    aria-label="Close expanded chart"
+                    className="p-1.5 rounded-md border border-blue-950/15 text-blue-950/60 hover:text-blue-950 hover:bg-blue-950/5 transition-colors cursor-pointer shrink-0"
+                  >
+                    <X size={15} />
+                  </button>
+                </div>
+                <img
+                  src={activePrompt.attachedImage.dataUrl}
+                  alt="Expanded IELTS Task 1 chart"
+                  className="w-full h-auto object-contain rounded-xs"
+                />
+              </dialog>
+            </>
           )}
         </div>
 

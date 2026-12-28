@@ -189,6 +189,13 @@ export interface SpeakingSettings {
 
 export type WritingTask = 1 | 2;
 
+export interface WritingAttachedImage {
+  dataUrl: string;
+  base64: string;
+  mimeType: string;
+  name: string;
+}
+
 export type WritingMapZoneTone =
   | "building"
   | "green"
